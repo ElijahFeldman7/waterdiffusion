@@ -5,28 +5,35 @@
 \citation{*}
 \citation{llama3herd2024}
 \citation{nie2025large,google2025gemini,ye2025dream7b}
+\citation{gloaguen2025dlm}
+\citation{hong2026dgmark}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{gloaguen2025dlm}
+\citation{hong2026dgmark}
 \citation{devlin2019bertpretrainingdeepbidirectional}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Background}{2}{section.2}\protected@file@percent }
 \citation{kirchenbauer2023}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Approach}{3}{section.3}\protected@file@percent }
+\citation{kirchenbauer2023watermark}
+\citation{gloaguen2025blackbox}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Approach}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}DLM decoding trajectory}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Defining watermark signal}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{eq:power}{{5}{4}{Defining watermark signal}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Quality cost}{4}{subsection.3.3}\protected@file@percent }
+\citation{gloaguen2025blackbox}
 \citation{nie2025large}
 \citation{fan2019eli5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Pair Rule}{5}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Our Watermark}{5}{subsection.3.2}\protected@file@percent }
-\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Watermark Generation}}{5}{algorithm.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Our watermark (Left) Generation algorithm (Right) Detection algorithm}}{6}{figure.caption.2}\protected@file@percent }
-\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:genalgoformal}{{1}{6}{Our watermark (Left) Generation algorithm (Right) Detection algorithm}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Deriving optimal tilts}{5}{subsection.3.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {4}Evaluation}{6}{section.4}\protected@file@percent }
-\newlabel{fig:roc_length}{{\caption@xref {??}{ on input line 13}}{7}{Evaluation}{figure.caption.3}{}}
-\newlabel{sub@fig:roc_length}{{}{7}{Evaluation}{figure.caption.3}{}}
-\newlabel{fig:roc_delta}{{\caption@xref {??}{ on input line 19}}{7}{Evaluation}{figure.caption.3}{}}
-\newlabel{sub@fig:roc_delta}{{}{7}{Evaluation}{figure.caption.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Watermark Performance: ROC Curves Across Deltas and Token Lengths. TPR=FPR plotted in red. (Left) TPR plotted with FPR (1000 samples per length, fixed $\delta =2.0$). (Right) Varying deltas (fixed $N=400$).}}{7}{figure.caption.3}\protected@file@percent }
-\newlabel{fig:roc_curve}{{2}{7}{Watermark Performance: ROC Curves Across Deltas and Token Lengths. TPR=FPR plotted in red. (Left) TPR plotted with FPR (1000 samples per length, fixed $\delta =2.0$). (Right) Varying deltas (fixed $N=400$)}{figure.caption.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Signal Analysis (N=1000). Correlation between satisfaction rate and cosine similarity for outputs of length 400 ($\delta =2.0$). The concentration of samples is shown within the detection region (cos>0.7, $\hat  {p}>0.529$), with contour rings at concentrations \{0.99, 0.9, 0.5\}.}}{7}{figure.caption.4}\protected@file@percent }
-\newlabel{fig:signal_analysis}{{3}{7}{Signal Analysis (N=1000). Correlation between satisfaction rate and cosine similarity for outputs of length 400 ($\delta =2.0$). The concentration of samples is shown within the detection region (cos>0.7, $\hat {p}>0.529$), with contour rings at concentrations \{0.99, 0.9, 0.5\}}{figure.caption.4}{}}
+\newlabel{fig:roc_length}{{\caption@xref {??}{ on input line 13}}{6}{Evaluation}{figure.caption.1}{}}
+\newlabel{sub@fig:roc_length}{{}{6}{Evaluation}{figure.caption.1}{}}
+\newlabel{fig:roc_delta}{{\caption@xref {??}{ on input line 19}}{6}{Evaluation}{figure.caption.1}{}}
+\newlabel{sub@fig:roc_delta}{{}{6}{Evaluation}{figure.caption.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Watermark Performance: ROC Curves Across Deltas and Token Lengths. TPR=FPR plotted in red. (Left) TPR plotted with FPR (1000 samples per length, fixed $\delta =2.0$). (Right) Varying deltas (fixed $N=400$).}}{6}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:roc_curve}{{1}{6}{Watermark Performance: ROC Curves Across Deltas and Token Lengths. TPR=FPR plotted in red. (Left) TPR plotted with FPR (1000 samples per length, fixed $\delta =2.0$). (Right) Varying deltas (fixed $N=400$)}{figure.caption.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Signal Analysis (N=1000). Correlation between satisfaction rate and cosine similarity for outputs of length 400 ($\delta =2.0$). The concentration of samples is shown within the detection region (cos>0.7, $\hat  {p}>0.529$), with contour rings at concentrations \{0.99, 0.9, 0.5\}.}}{7}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:signal_analysis}{{2}{7}{Signal Analysis (N=1000). Correlation between satisfaction rate and cosine similarity for outputs of length 400 ($\delta =2.0$). The concentration of samples is shown within the detection region (cos>0.7, $\hat {p}>0.529$), with contour rings at concentrations \{0.99, 0.9, 0.5\}}{figure.caption.2}{}}
 \bibstyle{plainnat}
 \bibdata{references}
 \bibcite{aaronson2023watermarking}{{1}{2023}{{Aaronson}}{{}}}
@@ -52,6 +59,6 @@
 \bibcite{song2020denoising}{{21}{2020}{{Song et~al.}}{{Song, Meng, and Ermon}}}
 \bibcite{wen2023treering}{{22}{2023}{{Wen et~al.}}{{Wen, Kirchenbauer, Geiping, and Goldstein}}}
 \bibcite{ye2025dream7b}{{23}{2025}{{Ye et~al.}}{{Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and Kong}}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens).}}{11}{figure.caption.7}\protected@file@percent }
-\newlabel{fig:accuracy}{{4}{11}{Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens)}{figure.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens).}}{11}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:accuracy}{{3}{11}{Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens)}{figure.caption.5}{}}
 \gdef \@abspage@last{15}

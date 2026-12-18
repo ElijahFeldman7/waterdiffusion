@@ -1,0 +1,25 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final,preprint]{nips2023}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath, amsfonts, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{algpseudocode}
+\usepackage{algorithm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+\makeatletter\let\@notice\relax\makeatother
+\title{Method draft: Joint Token + Order Watermark}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Method}
+\input{sections/method_joint}
+\bibliographystyle{plainnat}
+\bibliography{references,preview_extra}
+\end{document}

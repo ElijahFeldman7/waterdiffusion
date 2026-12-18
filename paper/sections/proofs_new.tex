@@ -1,0 +1,81 @@
+\subsection{Proofs}
+
+\paragraph{Optimizing the token cost.}
+
+Locally, we have
+\begin{equation}
+    J(b)=\sum_{t\in R}b_{t-1}^TGb_t,
+\end{equation}
+so just the sum of the green values of all adjacent tokens.
+For a fixed $t$,
+\begin{equation}
+    J(b)=b_t^T(G^Tb_{t-1}+Gb_{t+1})+C.
+\end{equation}
+
+Let $a_t=G^Tb_{t-1}+Gb_{t+1}$, which is the green
+value at position $t$. So,
+\begin{equation}
+    \Delta J=\langle b'_t-b_t,a_t\rangle.
+\end{equation}
+
+For the token channel,
+\begin{equation}
+    \Delta J_{\text{token}}=\langle q_t-p_t,a_t\rangle.
+\end{equation}
+
+So we just maximize
+\begin{equation}
+    \max_{q_t}\left(
+        \langle q_t,a_t\rangle
+        -\frac{1}{\delta}\mathrm{KL}(q_t\|p_t)
+    \right).
+\end{equation}
+
+Expanding this,
+\begin{equation}
+    \max_{q_t}\left(
+        \sum_v q_t(v)a_t(v)
+        -\frac{1}{\delta}\sum_v q_t(v)
+        \log\frac{q_t(v)}{p_t(v)}
+    \right).
+\end{equation}
+
+Since $q_t$ is a probability distribution,
+\begin{equation}
+    \sum_v q_t(v)=1, \qquad q_t(v)\geq 0.
+\end{equation}
+
+Let $f(q_t)$ be our objective. Using Lagrange
+multipliers,
+\begin{equation}
+    \mathcal{L}(q_t,\mu)
+    =f(q_t)-\mu\left(\sum_v q_t(v)-1\right).
+\end{equation}
+
+Differentiating with respect to $q_t(v)$,
+\begin{equation}
+    \frac{\partial\mathcal{L}}{\partial q_t(v)}
+    =a_t(v)-\frac{1}{\delta}
+    \left(\log\frac{q_t(v)}{p_t(v)}+1\right)-\mu.
+\end{equation}
+
+Setting this equal to zero,
+\begin{equation}
+    \log\frac{q_t(v)}{p_t(v)}
+    =\delta a_t(v)-\delta\mu-1.
+\end{equation}
+
+So,
+\begin{equation}
+    q_t(v)=p_t(v)e^{\delta a_t(v)}e^{-\delta\mu-1}.
+\end{equation}
+
+Since $\sum_v q_t(v)=1$, we get
+\begin{equation}
+    q_t^*(v)=
+    \frac{p_t(v)e^{\delta a_t(v)}}
+    {\sum_{v'}p_t(v')e^{\delta a_t(v')}}.
+\end{equation}
+
+This is equivalent to adding $\delta a_t(v)$ to
+the logits of the model.

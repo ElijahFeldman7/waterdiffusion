@@ -1,0 +1,438 @@
+% ============================================================================
+%  sections/method_joint.tex  --  Joint token + order watermark: formulation
+%  Notation follows Gloaguen et al. (ICLR 2026) where possible.
+% ============================================================================
+\makeatletter
+\@ifundefined{lemma}{\newtheorem{lemma}[theorem]{Lemma}}{}
+\@ifundefined{corollary}{\newtheorem{corollary}[theorem]{Corollary}}{}
+\@ifundefined{definition}{\newtheorem{definition}[theorem]{Definition}}{}
+\@ifundefined{assumption}{\newtheorem{assumption}{Assumption}}{}
+\@ifundefined{remark}{\newtheorem{remark}[theorem]{Remark}}{}
+\@ifundefined{example}{\newtheorem{example}[theorem]{Example}}{}
+\makeatother
+\providecommand{\KL}{\mathrm{KL}}
+\providecommand{\E}{\mathbb{E}}
+\providecommand{\Var}{\mathrm{Var}}
+\providecommand{\mask}{\texttt{[M]}}
+\providecommand{\ind}{\mathbb{1}}
+
+This section develops our watermark from first principles, in five steps.
+\begin{enumerate}
+  \item Describe DLM decoding as a sequence of decisions, a \emph{trajectory} (\S\ref{sec:decoding}).
+  \item Define the watermark signal, and show that detection power is governed by one number: the expected green rate (\S\ref{sec:signal}).
+  \item Define the quality cost as a KL divergence, and state the watermarking problem (\S\ref{sec:problem}).
+  \item Decompose that cost, term by term, into a \emph{token channel} and an \emph{order channel} (\S\ref{sec:decomp}).
+  \item Solve for the optimal use of each channel, and quantify how much the second channel can add (\S\ref{sec:solution}).
+\end{enumerate}
+We then give the algorithm (\S\ref{sec:algorithm}) and analyze when the order channel helps in practice (\S\ref{sec:interpretation}). We follow the framing of \citet{gloaguen2026watermarking}, whose watermark is recovered exactly when the order channel is switched off.
+
+% ----------------------------------------------------------------------------
+\subsection{DLM Decoding as a Trajectory}
+\label{sec:decoding}
+
+Let $\Sigma$ be the vocabulary, $\mask$ the mask token and $\tilde\Sigma = \Sigma \cup \{\mask\}$. A masked DLM generates a response $\omega \in \Sigma^L$ of length $L$ by starting from the all-mask sequence $\tilde\omega^{(0)} = \mask^L$ and revealing tokens over $N$ steps. At step $n$, the partially revealed sequence is $\tilde\omega^{(n)} \in \tilde\Sigma^L$. Its masked positions are $M_n = \{t : \tilde\omega^{(n)}_t = \mask\}$.
+
+A single forward pass returns, for \emph{every} masked position at once, a distribution over what that position should contain:
+\begin{equation}
+  p^{(n)}_t(v) \;=\; p_\theta\big(\,\omega_t = v \,\big|\, \tilde\omega^{(n)}\big), \qquad t \in M_n,\; v \in \Sigma .
+\end{equation}
+LLaDA-style decoding then makes two decisions per step.
+\begin{enumerate}
+  \item \textbf{What to write.} Each masked position draws a \emph{proposal} $v_t \sim p^{(n)}_t$. With temperature $T$ the draw is from $p^{T}_t \propto (p^{(n)}_t)^{1/T}$, and at $T = 0$ it is $v_t = \arg\max_v p^{(n)}_t(v)$.
+  \item \textbf{Where to write it.} A \emph{scheduler} $\pi_0$ chooses a set $S_n \subseteq M_n$ of $k_n$ positions. Their proposals are committed: $\tilde\omega^{(n+1)}_t = v_t$ for $t \in S_n$. Every other proposal is discarded, and those positions stay masked.
+\end{enumerate}
+
+\paragraph{Confidence scheduling.}
+The standard scheduler (\emph{low-confidence remasking}, \citealp{nie2025large}) scores each candidate by how sure the model is of its own proposal,
+\begin{equation}
+  u_t \;=\; \log p^{(n)}_t(v_t),
+\end{equation}
+and commits the $k_n$ highest-scoring positions. It will be convenient to also use a stochastic version, the Plackett--Luce scheduler $\pi^\tau_0$. It adds independent Gumbel noise $g_t$ to $u_t/\tau$ and takes the top $k_n$. For $k_n = 1$ this is simply a softmax over candidates,
+\begin{equation}
+  \pi^\tau_0(t) \;=\; \frac{\exp(u_t/\tau)}{\sum_{s \in M_n} \exp(u_s/\tau)}, \qquad t \in M_n ,
+  \label{eq:pl}
+\end{equation}
+and as $\tau \to 0$ it puts all its mass on the most confident position, recovering the deterministic scheduler. In our experiments $N = L$, so $k_n = 1$: \emph{exactly one position is revealed per step}. For clarity, we present everything for $k_n = 1$ and note the general case where it differs. Block (semi-autoregressive) decoding only restricts candidates to the current block, which we absorb into $M_n$.
+
+\paragraph{Trajectories.}
+A full run of the decoder is described by its \emph{trajectory}
+\begin{equation}
+  \xi \;=\; \big(v^{(0)}, S_0,\; v^{(1)}, S_1,\; \dots,\; v^{(N-1)}, S_{N-1}\big),
+\end{equation}
+the list of all proposals and all scheduling choices. The response $\omega = \omega(\xi)$ is a deterministic function of $\xi$: read off the committed proposals. The probability the unwatermarked model assigns to a trajectory is the product of every decision it made:
+\begin{equation}
+  P(\xi) \;=\; \prod_{n=0}^{N-1} \underbrace{\Big[\prod_{t \in M_n} p^{(n)}_t\big(v^{(n)}_t\big)\Big]}_{\text{proposals at step } n} \cdot \underbrace{\pi_0\big(S_n \mid \tilde\omega^{(n)}, v^{(n)}\big)}_{\text{schedule at step } n}.
+  \label{eq:traj_law}
+\end{equation}
+A watermarked decoder may change either factor. It replaces $p^{(n)}_t$ by a watermarked distribution $q^{(n)}_t$, and $\pi_0$ by a watermarked scheduler $\pi$. This induces a trajectory law $Q(\xi)$ of the same form.
+
+\begin{example}[Many trajectories, one text]
+\label{ex:traj}
+Take $L = 3$ and $k_n = 1$. One run might commit ``cat'' at position 2, then ``The'' at position 1, then ``sat'' at position 3. Another might commit them in the order 1, 3, 2. Both trajectories produce the same text, ``The cat sat''. In general the $L!$ possible commit orders, together with the discarded proposals, all map onto one response. Hence the probability of a \emph{text} is a sum over trajectories:
+\begin{equation}
+  P_\omega(\omega) \;=\; \sum_{\xi \,:\, \omega(\xi) = \omega} P(\xi).
+  \label{eq:marginal}
+\end{equation}
+\end{example}
+
+The scheduler never appears in the text, but it shapes it: a token committed early becomes context for every later prediction. This is the lever an order-based watermark pulls.
+
+% ----------------------------------------------------------------------------
+\subsection{The Watermark Signal: Expected Green Rate}
+\label{sec:signal}
+
+\paragraph{Green lists.}
+We use the red-green scheme of \citet{kirchenbauer2023watermark}, as adapted to DLMs by \citet{gloaguen2026watermarking}. A secret key seeds a binary \emph{green matrix} $G \in \{0,1\}^{|\Sigma| \times |\Sigma|}$ whose entries are i.i.d.\ $\mathrm{Bernoulli}(\gamma)$, with $\gamma = 0.25$. Entry $G[h, v] = 1$ means that token $v$ is \emph{green} when it follows token $h$. We use the single-token context $C = \{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. The \emph{green count} and \emph{green rate} of a response are
+\begin{equation}
+  \mathcal G(\omega) \;=\; \sum_{t \in R} G\big[\omega_{t-1}, \omega_t\big], \qquad \hat\gamma(\omega) \;=\; \frac{\mathcal G(\omega)}{|R|},
+\end{equation}
+where $R$ is the set of scored positions (response positions whose left neighbour is also in the response, after removing repeated $(\omega_{t-1}, \omega_t)$ pairs).
+
+\paragraph{Detection.}
+If a text was written without the key, each scored pair is green with probability $\gamma$, independently. The detector tests this null hypothesis $H_0$ with the one-sided statistic
+\begin{equation}
+  z(\omega) \;=\; \frac{\mathcal G(\omega) - \gamma\, n}{\sqrt{n\,\gamma(1-\gamma)}}, \qquad n = |R| ,
+\end{equation}
+or the equivalent exact binomial tail $p = \Pr[\mathrm{Bin}(n,\gamma) \ge \mathcal G(\omega)]$. It flags the text as watermarked when $z > z_\alpha$, where $z_\alpha$ is the $(1-\alpha)$ normal quantile.
+
+\paragraph{Why maximize the expected green rate.}
+Suppose a watermark raises the probability that a scored pair is green from $\gamma$ to $\gamma + \eta$. We call $\eta$ the \emph{green lift}. Then $\mathcal G$ is approximately normal with mean $n(\gamma+\eta)$ and variance $n(\gamma+\eta)(1-\gamma-\eta)$.
+
+\begin{proposition}[Power is governed by the green lift]
+\label{prop:power}
+Under the approximation above, the true positive rate at false positive rate $\alpha$ is
+\begin{equation}
+  \mathrm{TPR}(\eta) \;\approx\; \Phi\!\left(\frac{\eta\sqrt{n} \;-\; z_\alpha\sqrt{\gamma(1-\gamma)}}{\sqrt{(\gamma+\eta)(1-\gamma-\eta)}}\right),
+  \label{eq:power}
+\end{equation}
+which is increasing in $\eta$ for $\gamma + \eta \le 1/2$, and in $n$.
+\end{proposition}
+\begin{proof}
+The detector fires when $\mathcal G > \gamma n + z_\alpha\sqrt{n\gamma(1-\gamma)}$. Standardizing $\mathcal G$ under the watermarked distribution gives~\eqref{eq:power}. For monotonicity, write the argument as $f(\eta) = (\eta\sqrt n - c)/\sigma(x)$ with $x = \gamma+\eta$, $c = z_\alpha\sqrt{\gamma(1-\gamma)} \ge 0$ and $\sigma(x) = \sqrt{x(1-x)}$. Then $\sigma^2 f'(\eta) = \sqrt n\,\sigma - (\eta\sqrt n - c)\,\sigma'$, with $\sigma' = (1-2x)/(2\sigma)$. Multiplying by $\sigma$ gives
+$\sigma^3 f' \ge \sqrt n\,\big(x(1-x) - \tfrac{\eta}{2}(1-2x)\big) \ge \sqrt n\,\big(x(1-x) - \tfrac{x}{2}(1-2x)\big) = \sqrt n\,\tfrac{x}{2} > 0$, using $\eta \le x$ and $1-2x \ge 0$. Monotonicity in $n$ is immediate when the argument is positive.
+\end{proof}
+
+So, at fixed length, \emph{every} watermark that uses this detector is ranked by a single number: the expected green rate $\E[\hat\gamma]$ it achieves. This justifies taking the expected green count as the objective. It also means that the token channel and the order channel do not produce two different kinds of evidence. Both act on $\eta$.
+
+\begin{remark}[Sanity check against our measurements]
+\label{rem:power_check}
+With $n \approx 220$ deduplicated pairs per response and $\alpha = 0.01$, equation~\eqref{eq:power} predicts TPR $0.64$ at the green rate $0.329$ that the token-only watermark of \citet{gloaguen2026watermarking} reaches in our runs ($\delta=2$, LLaDA-8B-Instruct, $T=0$). We measure $0.58$. For our joint watermark at $\delta=2, \lambda=1$ (green rate $0.371$), it predicts $0.95$ and we measure $0.90$. The small, consistent overestimate comes from variation of $\eta$ and $n$ across prompts: the measured TPR is an \emph{average} of~\eqref{eq:power} over prompts. Methods with the same mean green rate achieve the same TPR, regardless of which channel produced it.
+\end{remark}
+
+% ----------------------------------------------------------------------------
+\subsection{The Quality Cost and the Watermarking Problem}
+\label{sec:problem}
+
+\paragraph{KL as quality cost.}
+Any change to $q$ or $\pi$ moves the distribution of texts away from the model's. We measure this by the KL divergence between the watermarked and unwatermarked \emph{text} distributions, $\KL(Q_\omega \,\|\, P_\omega)$. It has a concrete reading in terms of the model's own likelihood:
+\begin{equation}
+  \underbrace{\E_{\omega\sim Q_\omega}\big[-\log P_\omega(\omega)\big]}_{\text{model NLL of watermarked text}}
+  \;=\; \underbrace{H(Q_\omega)}_{\text{entropy of watermarked text}} \;+\; \KL\big(Q_\omega \,\|\, P_\omega\big).
+  \label{eq:nll}
+\end{equation}
+The KL is the part of the rise in negative log-likelihood (i.e.\ in self-perplexity) that is \emph{not} explained by a change in diversity. The quantity we report, $\Delta\log\mathrm{PPL}$ under an external judge model, is an empirical proxy for it.
+
+\paragraph{The problem.}
+We seek the decoder that maximizes the expected green count subject to a quality budget $\varepsilon$:
+\begin{equation}
+  \boxed{\;\max_{q,\,\pi}\;\; \E_{\omega \sim Q_\omega}\big[\mathcal G(\omega)\big]
+  \qquad \text{s.t.} \qquad \KL\big(Q_\omega \,\|\, P_\omega\big) \;\le\; \varepsilon .\;}
+  \tag{P}\label{eq:P}
+\end{equation}
+Program~\eqref{eq:P} cannot be solved directly. By~\eqref{eq:marginal}, $Q_\omega$ and $P_\omega$ are sums over all trajectories that yield the same text. Already for $L = 300$ there are $300!$ commit orders, so neither the objective nor the constraint can be evaluated. Both must be replaced by quantities that are local to a single decoding step. We do this for the constraint in \S\ref{sec:decomp} and for the objective in \S\ref{sec:solution}.
+
+% ----------------------------------------------------------------------------
+\subsection{Decomposing the Quality Cost}
+\label{sec:decomp}
+
+\begin{proposition}[Trajectory decomposition]
+\label{prop:decomp}
+For any watermarked decoder $(q, \pi)$ with $k_n = 1$,
+\begin{equation}
+  \KL\big(Q_\omega \,\|\, P_\omega\big) \;\le\;
+  \sum_{n=0}^{N-1} \E_{Q}\Bigg[\, \underbrace{\sum_{t \in M_n} \sum_{v \in \Sigma} q^{(n)}_t(v) \log\frac{q^{(n)}_t(v)}{p^{(n)}_t(v)}}_{\text{token channel: } \KL(q_t\|p_t)}
+  \;+\; \underbrace{\sum_{t \in M_n} \pi(t) \log\frac{\pi(t)}{\pi_0(t)}}_{\text{order channel: } \KL(\pi\|\pi_0)} \Bigg].
+  \label{eq:decomp}
+\end{equation}
+\end{proposition}
+
+We prove this in three steps, because each step says something about the problem.
+
+\paragraph{Step 1: Forgetting the order can only hide differences.}
+The text is a function of the trajectory, so its two distributions are obtained by merging trajectories into groups that share a text, as in~\eqref{eq:marginal}. By the log-sum inequality, for each text $\omega$,
+\begin{equation}
+  Q_\omega(\omega)\log\frac{Q_\omega(\omega)}{P_\omega(\omega)} \;=\;
+  \Big(\sum_{\xi \mapsto \omega} Q(\xi)\Big)\log\frac{\sum_{\xi\mapsto\omega} Q(\xi)}{\sum_{\xi\mapsto\omega}P(\xi)}
+  \;\le\; \sum_{\xi \mapsto \omega} Q(\xi) \log\frac{Q(\xi)}{P(\xi)} .
+\end{equation}
+Summing over $\omega$ gives $\KL(Q_\omega\|P_\omega) \le \KL(Q_\xi\|P_\xi)$. The gap is exactly the information about \emph{how} the text was produced that is lost when we only look at the text. This is good news for an order watermark: reordering is charged at most its trajectory cost, and possibly much less if different orders lead to similar texts.
+
+\paragraph{Step 2: The trajectory cost is a sum over decisions.}
+Both trajectory laws are products of per-decision probabilities~\eqref{eq:traj_law}, so their log-ratio is a sum:
+\begin{equation}
+  \log\frac{Q(\xi)}{P(\xi)} \;=\; \sum_{n=0}^{N-1}\Bigg[\sum_{t\in M_n} \log\frac{q^{(n)}_t(v^{(n)}_t)}{p^{(n)}_t(v^{(n)}_t)} \;+\; \log\frac{\pi(S_n \mid \tilde\omega^{(n)}, v^{(n)})}{\pi_0(S_n\mid\tilde\omega^{(n)}, v^{(n)})}\Bigg].
+\end{equation}
+Taking the expectation under $Q$ gives $\KL(Q_\xi\|P_\xi)$ on the left.
+
+\paragraph{Step 3: Each term is a local KL.}
+Consider one step $n$ and condition on everything that happened before it, which fixes $\tilde\omega^{(n)}$, $p^{(n)}$ and $q^{(n)}$. The proposal $v_t$ is drawn from $q^{(n)}_t$, so
+\begin{equation}
+  \E\Big[\log \tfrac{q_t(v_t)}{p_t(v_t)} \,\Big|\, \tilde\omega^{(n)}\Big] \;=\; \sum_v q_t(v)\log\tfrac{q_t(v)}{p_t(v)} \;=\; \KL(q_t\|p_t).
+\end{equation}
+Similarly, $S_n$ is drawn from $\pi$ given the proposals, so the expected scheduling log-ratio is $\KL(\pi\|\pi_0)$. The tower rule then turns the conditional expectations into the outer $\E_Q$ in~\eqref{eq:decomp}. \hfill$\blacksquare$
+
+\paragraph{Reading the decomposition.}
+Equation~\eqref{eq:decomp} says that a DLM watermark has \emph{two} separate places to spend its quality budget. It can change \emph{what} a position writes (token channel), or \emph{when} each position is written (order channel). An autoregressive model has only the first: its scheduler always commits the leftmost position, so $\pi = \pi_0$ is forced. Two refinements matter in practice.
+\begin{itemize}
+  \item \textbf{Only committed proposals cost anything.} Discarded proposals never reach $\omega$, so their token-KL terms are slack in the bound. Since our method tilts only the scores that the scheduler reads, we account token KL at committed positions only.
+  \item \textbf{For $k_n > 1$,} the order term becomes $\sum_{S} \pi(S)\log\frac{\pi(S)}{\pi_0(S)}$ over sets $S$ of size $k_n$. Nothing else changes.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\subsection{Optimal Tilts and the Value of a Second Channel}
+\label{sec:solution}
+
+We now make the objective local as well, and solve the resulting per-step problem.
+
+\paragraph{Energy: expected green count under the current belief.}
+At step $n$, what the model currently believes the final text will be is captured by the \emph{belief}
+\begin{equation}
+  b_t \;=\; \begin{cases} e_{\tilde\omega_t} & \text{if } t \text{ is already committed (a one-hot vector)}, \\ q_t & \text{if } t \text{ is still masked}. \end{cases}
+\end{equation}
+Following \citet{gloaguen2026watermarking}, if the final tokens were drawn independently from these beliefs, the expected green count would be
+\begin{equation}
+  J(b) \;=\; \sum_{t \in R} \sum_{h, v} b_{t-1}(h)\, G[h, v]\, b_t(v) \;=\; \sum_{t \in R} b_{t-1}^{\top} G\, b_t .
+  \label{eq:energy}
+\end{equation}
+We call $J$ the \emph{energy}. Each term is the probability that the pair $(t-1, t)$ ends up green. We use $J$ as the per-step stand-in for $\E[\mathcal G(\omega)]$. This rests on two assumptions.
+\begin{assumption}[Mean field]
+\label{as:meanfield}
+Given $\tilde\omega^{(n)}$, the final tokens at different masked positions are approximately independent.
+\end{assumption}
+\begin{assumption}[Belief persistence]
+\label{as:martingale}
+If a masked position $t$ is not committed at step $n$, its eventual token is distributed as $b_t$.
+\end{assumption}
+Assumption~\ref{as:martingale} holds exactly for a perfect denoiser sampled at $T=1$. In that case the model's prediction for position $t$ is a martingale as more tokens are revealed. It fails under greedy decoding, which we return to in \S\ref{sec:interpretation}.
+
+\paragraph{What one token is worth.}
+$J$ is \emph{multilinear}: holding all other beliefs fixed, it is linear in $b_t$. The coefficient is the vector
+\begin{equation}
+  a_t(v) \;=\; \frac{\partial J}{\partial b_t(v)} \;=\; \underbrace{\sum_h b_{t-1}(h)\, G[h, v]}_{\substack{\text{chance } v \text{ is green}\\ \text{given its left neighbour}}} \;+\; \underbrace{\sum_y G[v, y]\, b_{t+1}(y)}_{\substack{\text{chance } v \text{ makes its}\\ \text{right neighbour green}}} \;\in\; [0, 2],
+  \label{eq:grad}
+\end{equation}
+dropping either term when the corresponding pair is not scored. We call $a_t(v)$ the \emph{green value} of writing $v$ at position $t$: the expected number of green pairs it participates in. The two terms are the ``expectation boost'' and ``predictive bias'' of \citet{gloaguen2026watermarking}. With this notation,
+\begin{equation}
+  J(b) \;=\; \langle b_t, a_t\rangle \;+\; \big(\text{terms not involving } b_t\big) \qquad \text{for every } t .
+  \label{eq:affine}
+\end{equation}
+
+\paragraph{Per-step problem.}
+Combining the energy with the decomposition~\eqref{eq:decomp}, at each step we solve
+\begin{equation}
+  \max_{q,\,\pi}\;\; \underbrace{\E\big[J(b^{(n+1)})\big] - J(b^{(n)})}_{\text{expected green gained this step}} \;-\; \frac{1}{\delta}\,\Big(\underbrace{\textstyle\sum_{t} \KL(q_t \| p_t)}_{\text{token cost}} + \underbrace{\KL(\pi \| \pi_0)}_{\text{order cost}}\Big),
+  \label{eq:lagrangian}
+\end{equation}
+which is the Lagrangian of~\eqref{eq:P} restricted to one step. The multiplier $1/\delta$ is the exchange rate between green count and KL, and it is \emph{the same for both channels}.
+
+\paragraph{The token channel.}
+Moving belief mass at a masked position from $p_t$ to $q_t$ changes the energy by $\langle q_t - p_t, a_t\rangle$, by~\eqref{eq:affine}. The token part of~\eqref{eq:lagrangian} is therefore $\max_{q_t} \langle q_t, a_t\rangle - \frac1\delta\KL(q_t\|p_t)$.
+
+\begin{proposition}[Optimal token tilt; \citealp{gloaguen2026watermarking}]
+\label{prop:token}
+The maximizer is the exponential tilt
+\begin{equation}
+  q^\star_t(v) \;=\; \frac{p_t(v)\, e^{\delta a_t(v)}}{\sum_{v'} p_t(v')\, e^{\delta a_t(v')}},
+\end{equation}
+i.e.\ adding $\delta\, a_t(v)$ to the logit of every token $v$.
+\end{proposition}
+\begin{proof}
+Write $\langle q, a\rangle - \frac1\delta \KL(q\|p) = -\frac1\delta \KL(q \,\|\, q^\star) + \frac1\delta \log \sum_v p(v)e^{\delta a(v)}$, which is maximized by setting $q = q^\star$.
+\end{proof}
+Here $a_t$ is computed from the untilted beliefs, as in one iteration of the fixed-point scheme of \citet{gloaguen2026watermarking}.
+
+\paragraph{The order channel.}
+Committing position $t$ replaces its belief $b_t$ by the one-hot vector $e_{v_t}$. By~\eqref{eq:affine} the energy changes by an exact amount, with no approximation.
+
+\begin{lemma}[Exact commitment gain]
+\label{lem:gain}
+Committing proposal $v_t$ at position $t$ changes the energy by
+\begin{equation}
+  \Delta_t \;=\; a_t(v_t) \;-\; \langle b_t, a_t\rangle ,
+  \label{eq:gain}
+\end{equation}
+the green value of the realized proposal minus the average green value under the belief. For a set $S$ of commits, the gains add up, except for an interaction term $(e_{v_t} - b_t)^{\top} G\, (e_{v_{t+1}} - b_{t+1})$ for each adjacent pair $t, t+1 \in S$. With $k_n=1$ there is no interaction.
+\end{lemma}
+\begin{proof}
+Replace $b_t$ by $e_{v_t}$ in~\eqref{eq:affine}; $\langle e_{v_t}, a_t\rangle = a_t(v_t)$. For adjacent commits, expand the shared term $b_t^\top G\, b_{t+1}$.
+\end{proof}
+
+Written out for the single-token context, the gain has an \emph{own} term (is $v_t$ green after its left neighbour?) and a \emph{neighbour} term (does $v_t$ make its right neighbour green?):
+\begin{equation}
+  \Delta_t \;=\; \sum_{h} b_{t-1}(h)\Big[G[h, v_t] - \E_{v' \sim b_t} G[h, v']\Big]
+  \;+\; \sum_{y} b_{t+1}(y)\Big[G[v_t, y] - \E_{v' \sim b_t} G[v', y]\Big].
+  \label{eq:gain_expanded}
+\end{equation}
+The order part of~\eqref{eq:lagrangian} is $\max_\pi \sum_t \pi(t)\Delta_t - \frac1\delta\KL(\pi\|\pi_0)$, a problem of the same form as the token channel.
+
+\begin{proposition}[Optimal order tilt]
+\label{prop:order}
+The maximizer is $\pi^\star(t) \propto \pi_0(t)\, e^{\delta \Delta_t}$. For the Plackett--Luce scheduler~\eqref{eq:pl} this is again a Plackett--Luce scheduler, with shifted scores:
+\begin{equation}
+  \pi^\star(t) \;=\; \frac{\exp\big((u_t + \lambda\Delta_t)/\tau\big)}{\sum_s \exp\big((u_s + \lambda\Delta_s)/\tau\big)}, \qquad \lambda \;=\; \tau\,\delta .
+  \label{eq:order_tilt}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Same argument as Proposition~\ref{prop:token}, with $a_t$ replaced by $\Delta_t$. Then substitute $\pi_0(t) \propto e^{u_t/\tau}$.
+\end{proof}
+
+So the order watermark is a one-line change to the scheduler: add $\lambda\Delta_t$ to each candidate's confidence before ranking. The coupling $\lambda = \tau\delta$ is what the shared multiplier prescribes. When $\tau$ is small, scores are compared on a sharp scale, and a small shift already moves the schedule a lot.
+
+\begin{example}[Both tilts on numbers]
+\label{ex:tilts}
+\emph{Token channel.} Let a position have $p_t = (0.50, 0.30, 0.15, 0.05)$ over four tokens, with a committed left neighbour under which only the second token is green, so $a_t = (0, 1, 0, 0)$. With $\delta = 2$, the tilt multiplies the second probability by $e^2$, and $q^\star_t = (0.17, 0.76, 0.05, 0.02)$. The chance of green rises from $0.30$ to $0.76$, at a cost of $\KL(q^\star_t\|p_t) = 0.45$ nats.
+
+\emph{Order channel.} Let two positions be candidates, $A$ with confidence $u_A = -0.1$ and $B$ with $u_B = -0.5$, and $\tau = 0.5$. The base scheduler~\eqref{eq:pl} commits $A$ with probability $0.69$. Suppose $B$'s proposal is green ($\Delta_B = +0.75$) and $A$'s is not ($\Delta_A = -0.25$). With $\delta = 2$ ($\lambda = 1$), the tilted scheduler commits $B$ with probability $0.77$. The expected gain rises from $0.06$ to $0.52$, at a cost of $\KL(\pi^\star\|\pi_0) = 0.44$ nats. That is about the same exchange rate as the token channel, obtained without changing a single token.
+\end{example}
+
+\paragraph{How much can a second channel add?}
+The example suggests that both channels trade green for KL at similar rates. The next result makes this precise for small tilts. It shows that the rate is governed by one quantity per channel: how much the green value varies under the base distribution.
+
+\begin{proposition}[Small-tilt behaviour of an exponential tilt]
+\label{prop:smalltilt}
+Let $r^\star \propto r\, e^{\beta f}$ be the tilt of a distribution $r$ by a score $f$. As $\beta \to 0$,
+\begin{equation}
+  \E_{r^\star}[f] - \E_r[f] \;=\; \beta\, \Var_r(f) + O(\beta^2), \qquad
+  \KL(r^\star \| r) \;=\; \tfrac{\beta^2}{2}\, \Var_r(f) + O(\beta^3).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\psi(\beta) = \log \E_r[e^{\beta f}]$, the cumulant generating function. Then $\E_{r^\star}[f] = \psi'(\beta)$ and $\KL(r^\star\|r) = \beta\psi'(\beta) - \psi(\beta)$. Expand $\psi(\beta) = \beta\E_r[f] + \frac{\beta^2}{2}\Var_r(f) + O(\beta^3)$.
+\end{proof}
+
+For the token channel, $r = p_t$, $f = a_t$ and $\beta = \delta$. Write $V_{\mathrm{tok}} = \Var_{p_t}(a_t)$: it is large at positions where the model is unsure \emph{and} its options differ in color. For the order channel, $r = \pi_0$, $f = \Delta$ and $\beta = \delta$. Write $V_{\mathrm{ord}} = \Var_{\pi_0}(\Delta)$: it is large when the scheduler is unsure which position to commit \emph{and} the candidates' proposals differ in green value. (In Example~\ref{ex:tilts}, $V_{\mathrm{tok}} = 0.21$ and $V_{\mathrm{ord}} = 0.21$.)
+
+\begin{theorem}[Value of the order channel]
+\label{thm:allocation}
+In the small-tilt regime, with a per-step budget $\varepsilon$ to split between the two channels, the largest expected green gain is
+\begin{equation}
+  \text{token channel only:}\;\; \sqrt{2\varepsilon\, V_{\mathrm{tok}}}, \qquad\qquad
+  \text{both channels:}\;\; \sqrt{2\varepsilon\,(V_{\mathrm{tok}} + V_{\mathrm{ord}})} .
+\end{equation}
+The optimum uses the same tilt strength $\delta$ in both channels, in KL units. The joint watermark therefore improves the green lift at matched KL by a factor of $\sqrt{1 + V_{\mathrm{ord}}/V_{\mathrm{tok}}}$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:smalltilt}, strengths $\beta_1, \beta_2$ yield gain $\beta_1 V_{\mathrm{tok}} + \beta_2 V_{\mathrm{ord}}$ at cost $\frac12(\beta_1^2 V_{\mathrm{tok}} + \beta_2^2 V_{\mathrm{ord}})$. Maximize the gain subject to cost $\le \varepsilon$. The Lagrange conditions give $\beta_1 = \beta_2 = \beta$, and the budget gives $\beta = \sqrt{2\varepsilon/(V_{\mathrm{tok}} + V_{\mathrm{ord}})}$. Substitute back. With only the token channel, set $V_{\mathrm{ord}} = 0$.
+\end{proof}
+
+Theorem~\ref{thm:allocation} is the formal reason to expect the joint watermark to dominate: in the regime where KL measures quality, adding a second channel \emph{never} hurts and helps in proportion to its variance. It also pinpoints how the argument can fail in practice. (i) The KL bound~\eqref{eq:decomp} may misprice reordering relative to the actual quality cost. (ii) The gain $\Delta_t$ may be computed under a belief that does not hold. (iii) The two channels may interact so that their costs do not simply add. Section~\ref{sec:interpretation} shows that all three occur under greedy decoding.
+
+% ----------------------------------------------------------------------------
+\subsection{Algorithm}
+\label{sec:algorithm}
+
+\begin{algorithm}[t]
+\caption{One decoding step of the joint watermark}
+\label{alg:joint}
+\begin{algorithmic}[1]
+\Require state $\tilde\omega$, masked set $M$, budget $k$, green matrix $G$, strengths $\delta, \lambda$, temperature $T$, scheduler temperature $\tau$
+\State $\ell \gets \mathrm{DLM}(\tilde\omega)$ \Comment{logits; $p_t = \mathrm{softmax}(\ell_t)$}
+\State $b_t \gets e_{\tilde\omega_t}$ for $t \notin M$;\;\; $b_t \gets \mathrm{top}\text{-}K(p_t)$ for $t \in M$ \Comment{belief, $K=50$}
+\For{$t \in M$} \Comment{token channel}
+  \State $a_t \gets G^\top b_{t-1} + G\, b_{t+1}$ \Comment{green value, eq.~\eqref{eq:grad}}
+  \State $\tilde\ell_t \gets \ell_t + \delta\, a_t$;\;\; $q_t \gets \mathrm{softmax}(\tilde\ell_t)$
+  \State $v_t \gets \arg\max_v \big(\tilde\ell_t(v)/T + g_{t,v}\big)$ \Comment{Gumbel-max; $T=0$ is greedy}
+\EndFor
+\For{$t \in M$} \Comment{order channel}
+  \State $u_t \gets \log q_t(v_t)$ \Comment{confidence}
+  \State $\tilde a_t \gets G^\top \tilde b_{t-1} + G\,\tilde b_{t+1}$ \Comment{$\tilde b$: beliefs with $b_s \gets q_s$ on $M$}
+  \State $\Delta_t \gets \tilde a_t(v_t) - \langle q_t, \tilde a_t\rangle$ \Comment{Lemma~\ref{lem:gain}}
+  \State $s_t \gets u_t + \lambda\, \Delta_t + \tau\, g_t$
+\EndFor
+\State $S \gets \mathrm{top}\text{-}k_{t\in M}(s_t)$;\;\; $\tilde\omega_t \gets v_t$ for $t \in S$
+\State \Return $\tilde\omega$
+\end{algorithmic}
+\end{algorithm}
+
+Algorithm~\ref{alg:joint} gives one step. Following \citet{gloaguen2026watermarking}, beliefs are truncated to their top $K = 50$ tokens and renormalized. This makes $a_t$ and $\Delta_t$ cost $O(K^2)$ per position, so the order channel adds negligible compute. At $T = 0$, the energy terms are computed from the $T=1$ marginals, because the $T = 0$ marginal is a point mass. Detection is unchanged (\S\ref{sec:signal}). Since it never looks at the schedule, the order channel cannot affect the null distribution or the false-positive rate. We nonetheless calibrate thresholds empirically on unwatermarked generations. Table~\ref{tab:special_cases} lists the special cases of the algorithm.
+
+\begin{table}[t]
+\centering
+\caption{Special cases of the joint watermark. All use the same green matrix and detector, except dgMARK.}
+\label{tab:special_cases}
+\small
+\begin{tabular}{lccl}
+\toprule
+Method & $\delta$ & $\lambda$ & Signal carried by \\
+\midrule
+Unwatermarked & $0$ & $0$ & --- \\
+\citet{gloaguen2026watermarking} & $>0$ & $0$ & token choice \\
+Order only (ours) & $0$ & $>0$ & which proposals get committed \\
+Joint (ours) & $>0$ & $>0$ & both \\
+dgMARK~\citep{hong2026dgmark} & $0$ & $\to\infty$ & order, with a context-free parity rule \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{When Does the Order Channel Help?}
+\label{sec:interpretation}
+
+\paragraph{The order channel is a selection effect.}
+The order channel never changes \emph{what} a position would write. It only changes \emph{which} positions are written now.
+
+\begin{proposition}[Zero-mean gain]
+\label{prop:zeromean}
+If the proposal is drawn from the belief used in the energy, $v_t \sim b_t$, then $\E_{v_t}[\Delta_t] = 0$.
+\end{proposition}
+\begin{proof}
+$\E_{v_t \sim b_t}[a_t(v_t)] = \langle b_t, a_t\rangle$; substitute into~\eqref{eq:gain}.
+\end{proof}
+
+Committing a position does not raise the expected green count on average. The order channel gains signal only by committing positions whose \emph{realized} proposal happened to be favourable, and deferring the rest so they are re-proposed later with more context. Its potential is $V_{\mathrm{ord}}$ from Theorem~\ref{thm:allocation}: the spread of $\Delta_t$ across candidates, weighted by how undecided the scheduler is. In low-entropy text both are small, which is consistent with the weak order-only frontier we observe.
+
+\paragraph{Greedy decoding breaks belief persistence.}
+Under greedy decoding, $v_t = \arg\max q_t$ is \emph{not} a sample from $b_t = q_t$. Proposition~\ref{prop:zeromean} no longer applies, and $\Delta_t$ is positive whenever $v_t$ is green. However, Assumption~\ref{as:martingale} also fails: a deferred position will, with high probability, commit the \emph{same} token $v_t$ later. A better model of the eventual token is
+\begin{equation}
+  b^{\infty}_t \;=\; (1-\rho_t)\, e_{v_t} \;+\; \rho_t\, r_t ,
+\end{equation}
+where $\rho_t$ is the probability that the argmax changes before $t$ is committed, and $r_t$ is the distribution of the replacement. Substituting $b^\infty_t$ into Lemma~\ref{lem:gain} gives the corrected gain
+\begin{equation}
+  \Delta^{\infty}_t \;=\; \rho_t\,\big(a_t(v_t) - \langle r_t, a_t\rangle\big),
+  \label{eq:gain_corrected}
+\end{equation}
+which vanishes for stable positions ($\rho_t \to 0$). The uncorrected gain~\eqref{eq:gain} over-credits committing confident green proposals that would have been committed green anyway, spending reordering budget for no detection benefit. A practical estimate takes $r_t$ to be $q_t$ restricted to $v \ne v_t$, and $\rho_t$ a decreasing function of the top-2 margin $\tilde\ell_t^{(1)} - \tilde\ell_t^{(2)}$, calibrated on unwatermarked runs.
+
+\paragraph{The KL price of reordering is infinite at $\tau = 0$.}
+For the deterministic scheduler, $\pi_0$ is a point mass, so any reordering has infinite KL, and $V_{\mathrm{ord}} = 0$. Consistently, Proposition~\ref{prop:order} gives $\lambda = \tau\delta \to 0$: under the KL budget, the order channel is unusable at $\tau = 0$. Yet its actual cost to the text is finite, because of the slack in Step~1 of \S\ref{sec:decomp}. In this regime the KL accounting, and Theorem~\ref{thm:allocation} with it, says nothing. We therefore (i) measure cost empirically by $\Delta\log\mathrm{PPL}$ and downstream quality, and (ii) log the per-step \emph{confidence regret} $u_{(1)} - u_{S_n}$, the log-confidence given up by not committing the scheduler's first choice, as a cost proxy.
+
+\paragraph{Channel interaction.}
+In Algorithm~\ref{alg:joint}, the order channel reads the \emph{tilted} quantities $v_t$, $u_t = \log q_t(v_t)$ and $\Delta_t$ (computed under $q_t$). Let $F = \{t : \arg\max q_t \neq \arg\max p_t\}$ be the positions whose proposal was flipped by the token tilt. These are near-tie positions where $v_t$ is green by construction, so $\Delta_t$ is large. Confidence decoding would normally defer them until more context is available. The order channel instead commits them \emph{early}, and every later position conditions on a token the base model did not prefer. The costs then compound rather than add, violating the additive-cost premise of Theorem~\ref{thm:allocation}. Empirically, adding $\lambda = 1$ on top of $\delta = 2$ raises the green rate by about as much as $\lambda = 1$ alone does, but at roughly three times the $\Delta\log\mathrm{PPL}$.
+
+\paragraph{Base-anchored order channel.}
+To restore additivity, we anchor the order channel to the \emph{base} model:
+\begin{equation}
+  s_t \;=\; \underbrace{\log p_t(v_t)}_{\text{base confidence}} \;+\; \lambda\, \ind\big[t \notin F\big]\, \Delta^{\infty}_t\big(b = p\big) \;+\; \tau g_t .
+  \label{eq:anchored}
+\end{equation}
+The token channel then owns near-tie positions, while the order channel only accelerates green tokens that the base model already prefers and that are at risk of drifting. Under~\eqref{eq:anchored}, the order channel never commits a token that the unwatermarked model would not have proposed at that position. Its cost is therefore limited to the change of conditioning order.
+
+% ============================================================================
+% Bibliography entries to add to references.bib:
+%
+% @inproceedings{gloaguen2026watermarking,
+%   title     = {Watermarking Diffusion Language Models},
+%   author    = {Gloaguen, Thibaud and Jovanovi{\'c}, Nikola and Staab, Robin and Vechev, Martin},
+%   booktitle = {The Fourteenth International Conference on Learning Representations},
+%   year      = {2026},
+%   note      = {arXiv:2509.24368}
+% }
+% @inproceedings{hong2026dgmark,
+%   title     = {dgMARK},   % TODO: fill in full title / authors
+%   author    = {Hong and No},
+%   booktitle = {International Conference on Machine Learning},
+%   year      = {2026},
+%   note      = {arXiv:2601.22985}
+% }
+% ============================================================================

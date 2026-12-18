@@ -1,0 +1,31 @@
+\begin{thebibliography}{4}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Gloaguen et~al.(2026)Gloaguen, Jovanovi{\'c}, Staab, and Vechev]{gloaguen2026watermarking}
+Thibaud Gloaguen, Nikola Jovanovi{\'c}, Robin Staab, and Martin Vechev.
+\newblock Watermarking diffusion language models.
+\newblock In \emph{The Fourteenth International Conference on Learning Representations}, 2026.
+\newblock arXiv:2509.24368.
+
+\bibitem[Hong and No(2026)]{hong2026dgmark}
+Hong and No.
+\newblock {dgMARK}: Order-based watermarking for diffusion language models.
+\newblock In \emph{International Conference on Machine Learning}, 2026.
+\newblock arXiv:2601.22985. TODO: verify title and authors.
+
+\bibitem[Kirchenbauer et~al.(2023)Kirchenbauer, Geiping, Wen, Katz, Miers, and Goldstein]{kirchenbauer2023watermark}
+John Kirchenbauer, Jonas Geiping, Yuxin Wen, Jonathan Katz, Ian Miers, and Tom Goldstein.
+\newblock A watermark for large language models.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
+
+\bibitem[Nie et~al.(2025)]{nie2025large}
+Shaoliang Nie et~al.
+\newblock Large language diffusion models.
+\newblock \emph{arXiv preprint arXiv:2502.09992}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.09992}.
+
+\end{thebibliography}

@@ -1,0 +1,122 @@
+We define the DLM decoding as a sequence of decisions, which we call a trajectory. We define the watermark signal, and show its relation to the expected green rate. We then define the quality cost as a KL divergence, and formalize the watermarking problem. We decompose that cost into both a token and order channel, and then solve for the optimal use of each of channel. 
+
+We then give the algorithm and analyze whether the order channel helps in practice.
+
+\subsection{DLM decoding trajectory}
+Let $\Sigma$ be the vocabulary. A masked DLM generates a response $\omega \in \Sigma^L$ of length $L$, starting from the all mask sequence and revealing tokens over $N$ steps. At step $n$, the sequence is $\tilde{\omega} \in \Sigma^L$. A forward pass returns for every masked position, a distribution over what that position should contain. During decoding, LLaDA, the model that we apply our watermark to, draws both a proposal $v_t \sim p_t$. A scheduler $\pi_0$ chooses a set $S_n \subset M_n$, where $M_n$ is the masked tokens. Their proposals are commited. Every other proposal is discarded, and those positions stay masked.
+
+The standard scheduler scores each candidate by how sure the model is of its own proposal, 
+\begin{equation}
+    u_t = \log{p_t}(v_t)
+\end{equation}
+and commits the $k_n$ highest scoring positions. We describe the full run of the decoder by its trajectory
+\begin{equation}
+    \xi \;=\; \big(v^{(0)}, S_0,\; v^{(1)}, S_1,\; \dots,\; v^{(N-1)}, S_{N-1}\big),
+\end{equation}
+the list of all proposals and scheduling choices. The probability the unwatermarked model assigns to a trajectory can be represented as the product of every decision it made:
+\begin{equation}
+  P(\xi) \;=\; \prod_{n=0}^{N-1} \underbrace{\Big[\prod_{t \in M_n} p^{(n)}_t\big(v^{(n)}_t\big)\Big]}_{\text{proposals at step } n} \cdot \underbrace{\pi_0\big(S_n \mid \tilde\omega^{(n)}, v^{(n)}\big)}_{\text{schedule at step } n}.
+\end{equation}
+For our purposes of watermarking, we are able to change either factor. It replaces the $p_t^(n)$ by a watermarked distribution we call $q_t^(n)$, and perturb the scheduler. This creates a trajectory of $Q(\xi)$ of the same form.
+\subsection{Defining watermark signal}
+We use the red-green scheme of \cite{kirchenbauer2023watermark}, as adapted to DLMs by \cite{gloaguen2025blackbox}. A secret key seeds a binary green matrix $G\in\{0,1\}^{|\Sigma|\times|\Sigma|}$. Entry $G[h,v]=1$ means that token $v$ is green when it follows token $h$. We use the context $C=\{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. If a text was written without the key, each scored pair is green with probability $\gamma$. The detector tests this hypothesis with:
+\begin{equation}
+  z(\omega) \;=\; \frac{\mathcal G(\omega) - \gamma\, n}{\sqrt{n\,\gamma(1-\gamma)}}, \qquad n = |R| ,
+\end{equation}
+, where R is the set of scored positions. We use a one sided binomial z-score test.
+
+If a watermark raises the probability that a scored pair is green from $\gamma$ to $\gamma + \eta$, $\eta$ is the green lift. $\mathcal{G}$ is approximately normal with mean $n(\gamma+\eta)(1-\gamma-\eta)$. The true positive rate at false positive rate $\alpha$ is
+\begin{equation}
+  \mathrm{TPR}(\eta) \;\approx\; \Phi\!\left(\frac{\eta\sqrt{n} \;-\; z_\alpha\sqrt{\gamma(1-\gamma)}}{\sqrt{(\gamma+\eta)(1-\gamma-\eta)}}\right),
+  \label{eq:power}
+\end{equation}
+\subsection{Quality cost}
+A change to $q$ or $\pi$ moves the distribution from the unwatermarked model's, which we measure by the KL divergence between the text distributions $KL(Q_\omega \parallel P_\omega)$. The core problem is in seeking hte decoder that maximizes the expected green count subject to a quality budget $\epsilon$
+
+\begin{equation} 
+\max_{q,\,\pi}\;\; \mathbb{E}_{\omega \sim q}\big[\mathcal{G}(\omega)\big] \qquad \text{s.t.} \qquad \mathrm{KL}\big(q \,\|\, p\big) \;\le\; \varepsilon
+\end{equation}
+
+We cannot solve this problem directly since $q$ and $p$ are sums over all trajectories that yield the same text. For $L=300$ there are then $300!$ commit orders. We decompose the trajectory, so for any watermarked decoder $q,\pi$, 
+%ok remember to prove how we got this too in appendix
+\begin{equation}
+\mathrm{KL}(Q_\omega\|P_\omega)
+\leq
+\sum_{n=0}^{N-1}\mathbb{E}_Q\left[
+\underbrace{\sum_{t\in M_n}\mathrm{KL}(q_t^{(n)}\|p_t^{(n)})}_{\text{Token channel}}
++
+\underbrace{\mathrm{KL}(\pi\|\pi_0)}_{\text{Order channel}}
+\right]
+\end{equation}
+The DLM watermark can change the logits that a position writes with the token channel or when a position is written with the order channel.
+
+\subsection{Deriving optimal tilts}
+At step $n$, what the model believes the final text will be is captured by the belief at a position. Following \cite{gloaguen2025blackbox}, the expected green count is
+\begin{equation}
+    J(b)=\sum_{t\in R}\sum_{h,v}b_{t-1}(h)G[h,v]b_t(v)=\sum_{t\in R}b^T_{t-1}Gb_t
+\end{equation}
+, where $b_t$ is the belief, and we call $J$ the energy, where each term is the probability that $(t-1,t)$ ends up green.
+%VERY messy lagrange multiplier derivation check appendix
+At each step, we solve at each step
+\begin{equation}
+    \max{\left(
+    \mathbb{E}\left[
+        J(b^{n+1}) - J(b^n) \right]
+        - \frac{1}{\delta}\sum\left(
+            \mathrm{KL}(q_t \parallel p_t)
+            + \mathrm{KL}(\pi \parallel \pi_0)
+        \right)\right)}
+\end{equation}
+
+Adding $\delta a_t(v)$ to the logit of each token, gives the optimal token tilt:
+\begin{equation}
+q_t(v) = \frac{p_t(v)e^{\delta a_t(v)}}{\sum_{v'}p_t(v')e^{\delta a_t(v')}}
+\end{equation}
+
+For the order channel, commiting position $t$ replaces its belief with a one-hot vector we call $e_{v_t}$. This changes the energy by an exact amount. The maximizer is 
+\begin{equation}
+    \pi^*(t)=\frac{e^{(u_t+\lambda\Delta_t)/\tau}}{\sum_s e^{(u_s+\lambda\Delta_s)/\tau}}, \quad \lambda=\tau\delta.
+\end{equation}
+%must prove this more
+The amount of signal we can gain from each channel
+depends on the variance of its reward under the
+original distribution. For an exponential tilt
+$r_\delta \propto r e^{\delta f}$, using a Taylor
+expansion around $\delta=0$, we get
+\begin{equation}
+    \mathbb{E}_{r_\delta}[f]-\mathbb{E}_r[f]
+    =\delta\mathrm{Var}_r(f)+O(\delta^2),
+\end{equation}
+and
+\begin{equation}
+    \mathrm{KL}(r_\delta\|r)
+    =\frac{\delta^2}{2}\mathrm{Var}_r(f)
+    +O(\delta^3).
+\end{equation}
+
+We define the variance of the token and order channels
+as
+\begin{equation}
+    V_{\mathrm{tok}}=
+    \sum_{t\in M_n}\mathrm{Var}_{p_t}(a_t),
+    \quad
+    V_{\mathrm{ord}}=\mathrm{Var}_{\pi_0}(\Delta).
+\end{equation}
+
+The total expected green gain and KL cost are
+\begin{equation}
+    \text{Gain}=\delta(V_{\mathrm{tok}}+V_{\mathrm{ord}})
+\end{equation}
+and
+\begin{equation}
+    \text{Cost}=
+    \frac{\delta^2}{2}(V_{\mathrm{tok}}+V_{\mathrm{ord}}).
+\end{equation}
+
+The value of the order channel  with a per-step budget $\epsilon$ has a maximum expected green gain of
+\begin{equation}
+    \text{token channel only:}\;\; \sqrt{2\varepsilon\, V_{\mathrm{tok}}}, \qquad\qquad
+    \text{both channels:}\;\; \sqrt{2\varepsilon\,(V_{\mathrm{tok}} + V_{\mathrm{ord}})} .
+\end{equation}
+
+Thus, we have found the main idea behind our algorithm. The signal is greatest when variance is higher. If we can exploit this to give a greater local green boost at the same fixed KL, in theory we will provide stronger detection.

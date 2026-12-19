@@ -23,7 +23,18 @@
 \usepackage{latexsym}
 \usepackage{abstract}
 \usepackage{float}
-\title{A Confidence-Based Watermark for Diffusion Language Models}
+\usepackage{xcolor}
+
+% ---------------------------------------------------------------
+% Edit marking. New text is wrapped in \add{...} (short pieces)
+% or {\color{\editcolor} ...} (whole paragraphs).
+% Change \showeditstrue to \showeditsfalse to print everything in black.
+% ---------------------------------------------------------------
+\newif\ifshowedits
+\showeditstrue
+\ifshowedits \def\editcolor{red} \else \def\editcolor{black} \fi
+\newcommand{\add}[1]{\textcolor{\editcolor}{#1}}
+\title{A Joint Token-and-Order Watermark for Diffusion Language Models}
 \makeatletter
 \let\@notice\relax
 \makeatother
@@ -65,6 +76,7 @@ Annandale, USA \\
 \input{sections/introduction}
 \section{Background}
 \input{sections/background}
+\clearpage
 \section{Approach}
 \input{sections/method}
 \section{Evaluation}

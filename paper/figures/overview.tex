@@ -1,0 +1,133 @@
+% Overview figure. Mirrors the Canva design: (a) one denoising step, (b) the two watermark
+% channels, (c) detection with the null distribution of the green count.
+\definecolor{ovGreen}{HTML}{85FC7F}
+\definecolor{ovGreenDark}{HTML}{57BD49}
+\definecolor{ovRed}{HTML}{ED7470}
+\definecolor{ovGray}{HTML}{D8D7D7}
+\definecolor{ovBlue}{HTML}{7796F8}
+\definecolor{ovDLM}{HTML}{B8C8FB}
+\definecolor{ovEdge}{HTML}{404040}
+\definecolor{ovPanel}{HTML}{FAFAFA}
+\definecolor{ovLabel}{HTML}{6B6B6B}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily, yscale=0.85,
+  >={Latex[length=2mm]},
+  tok/.style={draw=ovEdge, rounded corners=1.5pt, minimum height=6mm, minimum width=9mm,
+              inner sep=1pt, text height=1.8ex, text depth=0.5ex, fill=white, font=\sffamily\bfseries},
+  msk/.style={tok, fill=ovGray},
+  gtok/.style={tok, fill=ovGreen},
+  rtok/.style={tok, fill=ovRed},
+  title/.style={font=\sffamily\bfseries\large, anchor=north west},
+  head/.style={font=\sffamily\bfseries, anchor=west},
+  note/.style={font=\sffamily\small, ovLabel},
+  flow/.style={->, thick, black},
+]
+
+% ------------------------------------------------------------------ panels
+\foreach \a/\b in {0/5.5, 5.9/12.6, 13.0/18.7}{
+  \draw[ovEdge, fill=ovPanel, rounded corners=3pt, line width=0.8pt] (\a,0) rectangle (\b,7.4);
+}
+\node[title] at (0.3,7.25)  {(a) Denoising Step};
+\node[title] at (6.2,7.25)  {(b) Joint Watermark};
+\node[title] at (13.3,7.25) {(c) Detection};
+
+% ------------------------------------------------------------------ (a)
+\node[tok] at (0.85,6.0) {The};
+\node[tok] at (1.8,6.0) {sky};
+\foreach \x in {2.75,3.7,4.65}{ \node[msk] at (\x,6.0) {?}; }
+
+\node[draw=ovEdge, fill=ovDLM, minimum width=4.55cm, minimum height=8mm, font=\sffamily\bfseries]
+  (dlm) at (2.775,4.55) {DLM};
+\draw[flow] (2.75,5.68) -- (2.75,4.95);
+\foreach \x in {2.75,3.7,4.65}{ \draw[flow] (\x,4.15) -- (\x,3.5); }
+
+% proposals sit under their masked slots; bar = confidence
+\foreach \x/\w/\c in {2.75/is/0.9, 3.7/very/0.4, 4.65/blue/0.7}{
+  \node[tok] at (\x,3.15) {\w};
+  \fill[ovGray] (\x-0.45,2.4) rectangle (\x+0.45,2.62);
+  \fill[ovBlue] (\x-0.45,2.4) rectangle ({\x-0.45+0.9*\c},2.62);
+}
+\node[note, anchor=east] at (2.2,3.15) {token $v_i$};
+\node[note, anchor=east] at (2.2,2.51) {confidence $c_i$};
+
+\begin{scope}[xshift=0.3cm]
+% ------------------------------------------------------------------ (b) token boost
+\node[head, font=\sffamily\bfseries\large] at (5.9,6.12) {Token Boost};
+\node[anchor=west] at (6.0,5.5) {$q_i \propto p_i\, e^{\delta \alpha_i}$};
+\draw[black] (8.75,4.5) -- (11.8,4.5);
+\foreach \i/\h/\g in {0/0.75/0, 1/0.75/1, 2/1.05/0, 3/0.5/1, 4/0.55/0, 5/0.2/0, 6/0.5/1}{
+  \pgfmathsetmacro{\x}{8.9+0.41*\i}
+  \pgfmathsetmacro{\H}{1.35*\h}
+  \ifnum\g=1
+    \fill[ovGreenDark] (\x,4.5) rectangle (\x+0.3,4.5+\H+0.4);
+    \draw[white, line width=1pt, dash pattern=on 1.6pt off 1.3pt] (\x+0.02,4.5+\H) -- (\x+0.28,4.5+\H);
+  \else
+    \fill[ovGray] (\x,4.5) rectangle (\x+0.3,4.5+\H);
+  \fi
+}
+\node[font=\sffamily\bfseries\footnotesize] at (10.28,4.22) {Tokens};
+\draw[ovGray!80!black, line width=0.6pt] (5.9,3.85) -- (11.75,3.85);
+
+% (b) order boost
+\node[head, font=\sffamily\bfseries\large] at (5.9,3.35) {Order Boost};
+\node[anchor=west] at (6.0,2.7) {$s_i = \log c_i + \lambda \Delta_i$};
+\foreach \x/\w/\c/\d/\s in {9.4/is/0.9/0/tok, 10.4/very/0.4/0.5/gtok, 11.4/blue/0.7/0/tok}{
+  \node[\s] at (\x,3.4) {\w};
+  \fill[ovGray] (\x-0.47,2.62) rectangle (\x+0.47,2.84);
+  \fill[ovBlue] (\x-0.47,2.62) rectangle ({\x-0.47+0.94*\c},2.84);
+  \ifdim\d pt>0pt
+    \fill[ovGreenDark] ({\x-0.47+0.94*\c},2.62) rectangle ({\x-0.47+0.94*(\c+\d)},2.84);
+  \fi
+}
+\node[font=\sffamily\footnotesize, ovGreenDark] at (10.4,2.32) {$+\lambda\Delta$};
+\draw[flow] (10.4,2.08) -- (10.4,1.42);
+
+% commit: "is" and "very" go in, "blue" stays masked
+\node[tok] at (7.4,1.0) {The};
+\node[tok] at (8.4,1.0) {sky};
+\node[tok] at (9.4,1.0) {is};
+\node[gtok] at (10.4,1.0) {very};
+\node[msk] at (11.4,1.0) {?};
+
+\end{scope}
+
+% (b) -> (c)
+\draw[flow] (12.6,6.0) -- (13.37,6.0);
+
+\begin{scope}[xshift=0.75cm]
+% ------------------------------------------------------------------ (c)
+\node[gtok] at (13.1,6.0) {The};
+\node[rtok] at (14.1,6.0) {sky};
+\node[gtok] at (15.1,6.0) {is};
+\node[gtok] at (16.1,6.0) {very};
+\node[gtok] at (17.1,6.0) {blue};
+
+% null distribution of the green count: Binomial(300, 0.25) ~ N(75, 7.5^2), drawn over [48, 112]
+\begin{scope}[shift={(12.75,2.35)}, xscale=0.0703, yscale=2.6]
+  \fill[ovGray] plot[domain=48:112, samples=120] (\x-48, {exp(-0.5*((\x-75)/7.5)^2)}) -- (64,0) -- (0,0) -- cycle;
+  \fill[ovGreenDark] plot[domain=93:112, samples=40] (\x-48, {exp(-0.5*((\x-75)/7.5)^2)}) -- (64,0) -- (45,0) -- cycle;
+  \draw[ovEdge, line width=1.1pt] plot[domain=48:112, samples=120] (\x-48, {exp(-0.5*((\x-75)/7.5)^2)});
+  \draw[ovEdge, line width=1pt] (0,0) -- (64,0);
+  % observed count
+  \draw[ovGreenDark, line width=2pt] (54,0) -- (54,0.6);
+  \fill[ovGreenDark] (54,0.6) ellipse ({0.1/0.0703} and {0.1/2.6});
+  \node[above, font=\small] at (54,0.66) {$p = 3\times10^{-4}$};
+  % alpha leader
+  \draw[ovEdge, line width=0.6pt] (46.5,0.015) -- (46.5,-0.12);
+  \node[below, font=\small, inner sep=1pt] at (46.5,-0.12) {$\alpha = 0.01$};
+\end{scope}
+
+\node[draw=ovEdge, fill=ovGreen, rounded corners=3pt, line width=0.8pt, minimum width=4.6cm,
+      align=center, inner sep=4pt] at (15.0,0.8)
+  {$p = 3\times10^{-4} < \alpha = 0.01$\\[1pt]$\Rightarrow$ \textbf{watermarked}};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{Overview of watermark. (a) Token prediction during a denoising step. (b) Watermark embedding through biases in token selection and unmasking order. (c) Watermark detection using a binomial test on the number of green tokens.}
+\label{fig:overview}
+\end{figure}

@@ -19,7 +19,7 @@ the list of all proposals and scheduling choices. The probability the unwatermar
 \end{equation}
 For our purposes of watermarking, we are able to change either factor. It replaces the $p_t^(n)$ by a watermarked distribution we call $q_t^(n)$, and perturb the scheduler. This creates a trajectory of $Q(\xi)$ of the same form.
 \subsection{Defining watermark signal}
-We use the red-green scheme of \cite{kirchenbauer2023watermark}, as adapted to DLMs by \cite{gloaguen2025blackbox}. A secret key seeds a binary green matrix $G\in\{0,1\}^{|\Sigma|\times|\Sigma|}$. Entry $G[h,v]=1$ means that token $v$ is green when it follows token $h$. We use the context $C=\{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. If a text was written without the key, each scored pair is green with probability $\gamma$. The detector tests this hypothesis with:
+We use the red-green scheme of \cite{kirchenbauer2023watermark}, as adapted to DLMs by \add{\cite{gloaguen2025dlm}}. A secret key seeds a binary green matrix $G\in\{0,1\}^{|\Sigma|\times|\Sigma|}$. Entry $G[h,v]=1$ means that token $v$ is green when it follows token $h$. We use the context $C=\{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. If a text was written without the key, each scored pair is green with probability $\gamma$. The detector tests this hypothesis with:
 \begin{equation}
   z(\omega) \;=\; \frac{\mathcal G(\omega) - \gamma\, n}{\sqrt{n\,\gamma(1-\gamma)}}, \qquad n = |R| ,
 \end{equation}
@@ -51,7 +51,7 @@ We cannot solve this problem directly since $q$ and $p$ are sums over all trajec
 The DLM watermark can change the logits that a position writes with the token channel or when a position is written with the order channel.
 
 \subsection{Deriving optimal tilts}
-At step $n$, what the model believes the final text will be is captured by the belief at a position. Following \cite{gloaguen2025blackbox}, the expected green count is
+At step $n$, what the model believes the final text will be is captured by the belief at a position. Following \add{\cite{gloaguen2025dlm}}, the expected green count is
 \begin{equation}
     J(b)=\sum_{t\in R}\sum_{h,v}b_{t-1}(h)G[h,v]b_t(v)=\sum_{t\in R}b^T_{t-1}Gb_t
 \end{equation}

@@ -10,7 +10,7 @@ At each generation step, a DLM decides token predictions to replace masked indic
 of which is chosen by a confidence metric. Existing DLM watermarking approaches only modify either the token distribution
 or the unmasking order. Our joint token-and-order DLM watermark alters both to maximize the expected number of green tokens under a
 certain KL per token threshold during generation. On LLaDA-8B with prompts from WaterBench, with matched KL per token, our joint watermark
-raises the true positive rate at $<10^{-4}$ from 0.75 to 0.90 over the token-only watermark of Gloaguen et al., and outperforms the order-only dgMARK.
+raises the true positive rate at 1\% false positive rate from 0.58 to 0.90 over the token-only watermark of Gloaguen et al., and outperforms the order-only dgMARK, while increasing perplexity by less.
 
 
 \endgroup

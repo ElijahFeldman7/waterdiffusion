@@ -3,49 +3,46 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: plainnat.bst
 Database file #1: references.bib
-Warning--I didn't find a database entry for "gloaguen2025dlm"
-Warning--I didn't find a database entry for "hong2026dgmark"
-Warning--I didn't find a database entry for "kirchenbauer2023"
 Warning--empty booktitle in dhariwal2021diffusion
-You've used 23 entries,
+You've used 26 entries,
             2773 wiz_defined-function locations,
-            707 strings with 19813 characters,
-and the built_in function-call counts, 40039 in all, are:
-= -- 2667
-> -- 6002
-< -- 10
-+ -- 2003
-- -- 1980
-* -- 4364
-:= -- 6950
-add.period$ -- 77
-call.type$ -- 23
-change.case$ -- 726
-chr.to.int$ -- 23
-cite$ -- 47
-duplicate$ -- 500
-empty$ -- 846
-format.name$ -- 2011
-if$ -- 7517
-int.to.chr$ -- 1
+            722 strings with 20505 characters,
+and the built_in function-call counts, 41996 in all, are:
+= -- 2846
+> -- 6119
+< -- 14
++ -- 2043
+- -- 2016
+* -- 4522
+:= -- 7223
+add.period$ -- 87
+call.type$ -- 26
+change.case$ -- 747
+chr.to.int$ -- 25
+cite$ -- 53
+duplicate$ -- 592
+empty$ -- 994
+format.name$ -- 2052
+if$ -- 7947
+int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 21
-newline$ -- 130
-num.names$ -- 92
-pop$ -- 1480
+missing$ -- 24
+newline$ -- 146
+num.names$ -- 104
+pop$ -- 1526
 preamble$ -- 1
-purify$ -- 703
+purify$ -- 721
 quote$ -- 0
-skip$ -- 978
+skip$ -- 1060
 stack$ -- 0
-substring$ -- 194
-swap$ -- 53
-text.length$ -- 3
+substring$ -- 288
+swap$ -- 86
+text.length$ -- 6
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 253
+type$ -- 286
 warning$ -- 1
-while$ -- 79
+while$ -- 94
 width$ -- 0
-write$ -- 303
-(There were 4 warnings)
+write$ -- 344
+(There was 1 warning)

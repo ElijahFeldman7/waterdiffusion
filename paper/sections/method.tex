@@ -120,3 +120,24 @@ The value of the order channel  with a per-step budget $\epsilon$ has a maximum 
 \end{equation}
 
 Thus, we have found the main idea behind our algorithm. The signal is greatest when variance is higher. If we can exploit this to give a greater local green boost at the same fixed KL, in theory we will provide stronger detection.
+
+\subsection{Our Algorithm}
+At each decoding step, the model produces logits for each masked position. We use the predicted token distributions as beliefs and one-hot vectors at committed positions. We add $\delta a_t(v)$ to the logit of token $v$ at position $t$, where $a_t(v)$ measures the increase in green energy by placing token $v$ there. This is the sum of the two adjacent pairs it contributes to. We sample one proposal at each candidate position.
+
+The scheduler then computes the gain of commiting each proposal $v_t$. It compares the expected green count when position $t$ is fixed to $v_t$, comparing this to when the token is averaged over the current tilted belief. The beliefs at the other positions are fixed. We add the estimated gain to the proposal's log confidence, which gives each position a score of $u_t + \lambda \Delta_t$, where $\Delta_t$ is the gain of commiting a proposal. The scheduler commits the $k_n$ highest scoring proposals and will discard the rest, then at the next decoding step the model makes the proposals again with the newly commited tokens as context.
+\begin{algorithm}[t]
+\caption{Joint token and order watermark for DLMs}
+\begin{algorithmic}[1]
+\Require DLM, decoding steps $N$, response length $L$,
+         token strength $\delta$, order strength $\lambda$
+\State Initialize $\tilde{\omega}$ to $L$ masks
+\For{$n=0,\ldots,N-1$}
+    \State Compute DLM probabilities $p_t$ at candidate positions
+    \State Set $q_t \gets \operatorname{Normalize}(p_t e^{\delta a_t})$
+           and sample $v_t \sim q_t$
+    \State Estimate the local green gain $\Delta_t$ of committing each $v_t$
+    \State Commit the $k_n$ proposals with highest score $u_t+\lambda\Delta_t$
+\EndFor
+\State \Return $\tilde{\omega}$
+\end{algorithmic}
+\end{algorithm}

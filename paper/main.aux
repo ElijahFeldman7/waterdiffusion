@@ -4,36 +4,40 @@
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \citation{*}
 \citation{llama3herd2024}
-\citation{nie2025large,google2025gemini,ye2025dream7b}
-\citation{gloaguen2025dlm}
-\citation{hong2026dgmark}
+\citation{google2025gemini,nie2025large,ye2025dream7b}
+\citation{aaronson2023watermarking,kirchenbauer2023watermark}
+\citation{dathathri2024scalable}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \citation{gloaguen2025dlm}
 \citation{hong2026dgmark}
+\citation{gloaguen2025dlm}
 \citation{devlin2019bertpretrainingdeepbidirectional}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Background}{2}{section.2}\protected@file@percent }
-\citation{kirchenbauer2023}
-\citation{kirchenbauer2023watermark}
-\citation{gloaguen2025blackbox}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Approach}{4}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}DLM decoding trajectory}{4}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Defining watermark signal}{4}{subsection.3.2}\protected@file@percent }
-\newlabel{eq:power}{{5}{4}{Defining watermark signal}{equation.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Quality cost}{4}{subsection.3.3}\protected@file@percent }
-\citation{gloaguen2025blackbox}
-\citation{nie2025large}
-\citation{fan2019eli5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Deriving optimal tilts}{5}{subsection.3.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Evaluation}{6}{section.4}\protected@file@percent }
-\newlabel{fig:roc_length}{{\caption@xref {??}{ on input line 13}}{6}{Evaluation}{figure.caption.1}{}}
-\newlabel{sub@fig:roc_length}{{}{6}{Evaluation}{figure.caption.1}{}}
-\newlabel{fig:roc_delta}{{\caption@xref {??}{ on input line 19}}{6}{Evaluation}{figure.caption.1}{}}
-\newlabel{sub@fig:roc_delta}{{}{6}{Evaluation}{figure.caption.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Watermark Performance: ROC Curves Across Deltas and Token Lengths. TPR=FPR plotted in red. (Left) TPR plotted with FPR (1000 samples per length, fixed $\delta =2.0$). (Right) Varying deltas (fixed $N=400$).}}{6}{figure.caption.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of watermark. (a) Token prediction during a denoising step. (b) Watermark embedding through biases in token selection and unmasking order. (c) Watermark detection using a binomial test on the number of green tokens.}}{2}{figure.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:roc_curve}{{1}{6}{Watermark Performance: ROC Curves Across Deltas and Token Lengths. TPR=FPR plotted in red. (Left) TPR plotted with FPR (1000 samples per length, fixed $\delta =2.0$). (Right) Varying deltas (fixed $N=400$)}{figure.caption.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Signal Analysis (N=1000). Correlation between satisfaction rate and cosine similarity for outputs of length 400 ($\delta =2.0$). The concentration of samples is shown within the detection region (cos>0.7, $\hat  {p}>0.529$), with contour rings at concentrations \{0.99, 0.9, 0.5\}.}}{7}{figure.caption.2}\protected@file@percent }
-\newlabel{fig:signal_analysis}{{2}{7}{Signal Analysis (N=1000). Correlation between satisfaction rate and cosine similarity for outputs of length 400 ($\delta =2.0$). The concentration of samples is shown within the detection region (cos>0.7, $\hat {p}>0.529$), with contour rings at concentrations \{0.99, 0.9, 0.5\}}{figure.caption.2}{}}
+\newlabel{fig:overview}{{1}{2}{Overview of watermark. (a) Token prediction during a denoising step. (b) Watermark embedding through biases in token selection and unmasking order. (c) Watermark detection using a binomial test on the number of green tokens}{figure.caption.1}{}}
+\citation{nie2025large}
+\citation{google2025gemini}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background}{3}{section.2}\protected@file@percent }
+\citation{kirchenbauer2023watermark}
+\citation{kirchenbauer2023watermark}
+\citation{gloaguen2025dlm}
+\citation{hong2026dgmark}
+\citation{kirchenbauer2023watermark}
+\citation{gloaguen2025dlm}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Approach}{5}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}DLM decoding trajectory}{5}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Defining watermark signal}{5}{subsection.3.2}\protected@file@percent }
+\newlabel{eq:power}{{5}{5}{Defining watermark signal}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Quality cost}{5}{subsection.3.3}\protected@file@percent }
+\citation{gloaguen2025dlm}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Deriving optimal tilts}{6}{subsection.3.4}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Joint token and order watermark for DLMs}}{7}{algorithm.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Detection performance versus mean log-perplexity on WaterBench. Shaded bands and the DGMark error bar indicate 95\% bootstrap confidence intervals for TPR. The dashed vertical line marks the unwatermarked model. Each marker represents one tested configuration.}}{7}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:joint_comparison}{{2}{7}{Detection performance versus mean log-perplexity on WaterBench. Shaded bands and the DGMark error bar indicate 95\% bootstrap confidence intervals for TPR. The dashed vertical line marks the unwatermarked model. Each marker represents one tested configuration}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Our Algorithm}{7}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Evaluation}{7}{section.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Detection and quality for LLaDA-8B-Instruct on WaterBench (300-token generation budget, greedy decoding). TPR is evaluated at an empirical 1\% FPR. $\Delta \log \mathrm  {PPL}$ is the mean paired difference relative to the unwatermarked model. Responses with fewer than 100 tokens are excluded.}}{8}{table.caption.3}\protected@file@percent }
+\newlabel{tab:joint_results}{{1}{8}{Detection and quality for LLaDA-8B-Instruct on WaterBench (300-token generation budget, greedy decoding). TPR is evaluated at an empirical 1\% FPR. $\Delta \log \mathrm {PPL}$ is the mean paired difference relative to the unwatermarked model. Responses with fewer than 100 tokens are excluded}{table.caption.3}{}}
 \bibstyle{plainnat}
 \bibdata{references}
 \bibcite{aaronson2023watermarking}{{1}{2023}{{Aaronson}}{{}}}
@@ -45,20 +49,25 @@
 \bibcite{dhariwal2021diffusion}{{7}{2021}{{Dhariwal and Nichol}}{{}}}
 \bibcite{fan2019eli5}{{8}{2019}{{Fan et~al.}}{{Fan, Jernite, Perez, Grangier, Weston, and Auli}}}
 \bibcite{fernandez2023three}{{9}{2023}{{Fernandez et~al.}}{{Fernandez, Chaffin, Tit, Chappelier, and Furon}}}
-\bibcite{gloaguen2025blackbox}{{10}{2025}{{Gloaguen et~al.}}{{Gloaguen, Jovanovi{\'c}, Staab, and Vechev}}}
-\bibcite{google2025gemini}{{11}{2025}{{Google DeepMind}}{{}}}
-\bibcite{llama3herd2024}{{12}{2024}{{Grattafiori et~al.}}{{Grattafiori, Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur, Schelten, Vaughan, Yang, Fan, Goyal, Hartshorn, Yang, Mitra, Sravankumar, Korenev, Hinsvark, Rao, Zhang, Rodriguez, Gregerson, Spataru, Roziere, Biron, Tang, Chern, Caucheteux, Nayak, Bi, Marra, McConnell, Keller, Touret, Wu, Wong, Ferrer, Nikolaidis, Allonsius, Song, Pintz, Livshits, Wyatt, Esiobu, Choudhary, Mahajan, Garcia-Olano, Perino, Hupkes, Lakomkin, AlBadawy, Lobanova, Dinan, Smith, Radenovic, Guzmán, Zhang, Synnaeve, Lee, Anderson, Thattai, Nail, Mialon, Pang, Cucurell, Nguyen, Korevaar, Xu, Touvron, Zarov, Ibarra, Kloumann, Misra, Evtimov, Zhang, Copet, Lee, Geffert, Vranes, Park, Mahadeokar, Shah, van~der Linde, Billock, Hong, Lee, Fu, Chi, Huang, Liu, Wang, Yu, Bitton, Spisak, Park, Rocca, Johnstun, Saxe, Jia, Alwala, Prasad, Upasani, Plawiak, Li, Heafield, Stone, El-Arini, Iyer, Malik, Chiu, Bhalla, Lakhotia, Rantala-Yeary, van~der Maaten, Chen, Tan, Jenkins, Martin, Madaan, Malo, Blecher, Landzaat, de~Oliveira, Muzzi, Pasupuleti, Singh, Paluri, Kardas, Tsimpoukelli, Oldham, Rita, Pavlova, Kambadur, Lewis, Si, Singh, Hassan, Goyal, Torabi, Bashlykov, Bogoychev, Chatterji, Zhang, Duchenne, Çelebi, Alrassy, Zhang, Li, Vasic, Weng, Bhargava, Dubal, Krishnan, Koura, Xu, He, Dong, Srinivasan, Ganapathy, Calderer, Cabral, Stojnic, Raileanu, Maheswari, Girdhar, Patel, Sauvestre, Polidoro, Sumbaly, Taylor, Silva, Hou, Wang, Hosseini, Chennabasappa, Singh, Bell, Kim, Edunov, Nie, Narang, Raparthy, Shen, Wan, Bhosale, Zhang, Vandenhende, Batra, Whitman, Sootla, Collot, Gururangan, Borodinsky, Herman, Fowler, Sheasha, Georgiou, Scialom, Speckbacher, Mihaylov, Xiao, Karn, Goswami, Gupta, Ramanathan, Kerkez, Gonguet, Do, Vogeti, Albiero, Petrovic, Chu, Xiong, Fu, Meers, Martinet, Wang, Wang, Tan, Xia, Xie, Jia, Wang, Goldschlag, Gaur, Babaei, Wen, Song, Zhang, Li, Mao, Coudert, Yan, Chen, Papakipos, Singh, Srivastava, Jain, Kelsey, Shajnfeld, Gangidi, Victoria, Goldstand, Menon, Sharma, Boesenberg, Baevski, Feinstein, Kallet, Sangani, Teo, Yunus, Lupu, Alvarado, Caples, Gu, Ho, Poulton, Ryan, Ramchandani, Dong, Franco, Goyal, Saraf, Chowdhury, Gabriel, Bharambe, Eisenman, Yazdan, James, Maurer, Leonhardi, Huang, Loyd, De~Paola, Paranjape, Liu, Wu, Ni, Hancock, Wasti, Spence, Stojkovic, Gamido, Montalvo, Parker, Burton, Mejia, Liu, Wang, Kim, Zhou, Hu, Chu, Cai, Tindal, Feichtenhofer, Gao, Civin, Beaty, Kreymer, Li, Adkins, Xu, Testuggine, David, Parikh, Liskovich, Foss, Wang, Le, Holland, Dowling, Jamil, Montgomery, Presani, Hahn, Wood, Le, Brinkman, Arcaute, Dunbar, Smothers, Sun, Kreuk, Tian, Kokkinos, Ozgenel, Caggioni, Kanayet, Seide, Florez, Schwarz, Badeer, Swee, Halpern, Herman, Sizov, Zhang, Lakshminarayanan, Inan, Shojanazeri, Zou, Wang, Zha, Habeeb, Rudolph, Suk, Aspegren, Goldman, Zhan, Damlaj, Molybog, Tufanov, Leontiadis, Veliche, Gat, Weissman, Geboski, Kohli, Lam, Asher, Gaya, Marcus, Tang, Chan, Zhen, Reizenstein, Teboul, Zhong, Jin, Yang, Cummings, Carvill, Shepard, McPhie, Torres, Ginsburg, Wang, Wu, U, Saxena, Khandelwal, Zand, Matosich, Veeraraghavan, Michelena, Li, Jagadeesh, Huang, Chawla, Huang, Chen, Garg, A, Silva, Bell, Zhang, Guo, Yu, Moshkovich, Wehrstedt, Khabsa, Avalani, Bhatt, Mankus, Hasson, Lennie, Reso, Groshev, Naumov, Lathi, Keneally, Liu, Seltzer, Valko, Restrepo, Patel, Vyatskov, Samvelyan, Clark, Macey, Wang, Hermoso, Metanat, Rastegari, Bansal, Santhanam, Parks, White, Bawa, Singhal, Egebo, Usunier, Mehta, Laptev, Dong, Cheng, Chernoguz, Hart, Salpekar, Kalinli, Kent, Parekh, Saab, Balaji, Rittner, Bontrager, Roux, Dollar, Zvyagina, Ratanchandani, Yuvraj, Liang, Alao, Rodriguez, Ayub, Murthy, Nayani, Mitra, Parthasarathy, Li, Hogan, Battey, Wang, Howes, Rinott, Mehta, Siby, Bondu, Datta, Chugh, Hunt, Dhillon, Sidorov, Pan, Mahajan, Verma, Yamamoto, Ramaswamy, Lindsay, Feng, Lin, Zha, Patil, Shankar, Zhang, Wang, Agarwal, Sajuyigbe, Chintala, Max, Chen, Kehoe, Satterfield, Govindaprasad, Gupta, Deng, Cho, Virk, Subramanian, Choudhury, Goldman, Remez, Glaser, Best, Koehler, Robinson, Li, Zhang, Matthews, Chou, Shaked, Vontimitta, Ajayi, Montanez, Mohan, Kumar, Mangla, Ionescu, Poenaru, Mihailescu, Ivanov, Li, Wang, Jiang, Bouaziz, Constable, Tang, Wu, Wang, Wu, Gao, Kleinman, Chen, Hu, Jia, Qi, Li, Zhang, Zhang, Adi, Nam, Wang, Zhao, Hao, Qian, Li, He, Rait, DeVito, Rosnbrick, Wen, Yang, Zhao, and Ma}}}
-\bibcite{kim2025train}{{13}{2025}{{Kim et~al.}}{{Kim, Shah, Kontonis, Kakade, and Chen}}}
-\bibcite{kirchenbauer2023watermark}{{14}{2023}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Katz, Miers, and Goldstein}}}
-\bibcite{kirchenbauer2024reliability}{{15}{2024}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Shu, Saifullah, Kong, Fernando, Saha, Goldblum, and Goldstein}}}
-\bibcite{liu2024survey}{{16}{2024}{{Liu et~al.}}{{}}}
-\bibcite{nichol2021improved}{{17}{2021}{{Nichol and Dhariwal}}{{}}}
-\bibcite{nie2025large}{{18}{2025}{{Nie et~al.}}{{}}}
-\bibcite{sahoo2025diffusion}{{19}{2025}{{Sahoo et~al.}}{{Sahoo, Deschenaux, Gokaslan, Wang, Chiu, and Kuleshov}}}
-\bibcite{shi2024simplified}{{20}{2024}{{Shi et~al.}}{{Shi, Han, Wang, Doucet, and Titsias}}}
-\bibcite{song2020denoising}{{21}{2020}{{Song et~al.}}{{Song, Meng, and Ermon}}}
-\bibcite{wen2023treering}{{22}{2023}{{Wen et~al.}}{{Wen, Kirchenbauer, Geiping, and Goldstein}}}
-\bibcite{ye2025dream7b}{{23}{2025}{{Ye et~al.}}{{Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and Kong}}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens).}}{11}{figure.caption.5}\protected@file@percent }
-\newlabel{fig:accuracy}{{3}{11}{Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens)}{figure.caption.5}{}}
-\gdef \@abspage@last{15}
+\bibcite{gloaguen2025blackbox}{{10}{2025{}}{{Gloaguen et~al.}}{{Gloaguen, Jovanovi{\'c}, Staab, and Vechev}}}
+\bibcite{gloaguen2025dlm}{{11}{2025{}}{{Gloaguen et~al.}}{{Gloaguen, Staab, Jovanovi{\'c}, and Vechev}}}
+\bibcite{google2025gemini}{{12}{2025}{{Google DeepMind}}{{}}}
+\bibcite{llama3herd2024}{{13}{2024}{{Grattafiori et~al.}}{{Grattafiori, Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur, Schelten, Vaughan, Yang, Fan, Goyal, Hartshorn, Yang, Mitra, Sravankumar, Korenev, Hinsvark, Rao, Zhang, Rodriguez, Gregerson, Spataru, Roziere, Biron, Tang, Chern, Caucheteux, Nayak, Bi, Marra, McConnell, Keller, Touret, Wu, Wong, Ferrer, Nikolaidis, Allonsius, Song, Pintz, Livshits, Wyatt, Esiobu, Choudhary, Mahajan, Garcia-Olano, Perino, Hupkes, Lakomkin, AlBadawy, Lobanova, Dinan, Smith, Radenovic, Guzmán, Zhang, Synnaeve, Lee, Anderson, Thattai, Nail, Mialon, Pang, Cucurell, Nguyen, Korevaar, Xu, Touvron, Zarov, Ibarra, Kloumann, Misra, Evtimov, Zhang, Copet, Lee, Geffert, Vranes, Park, Mahadeokar, Shah, van~der Linde, Billock, Hong, Lee, Fu, Chi, Huang, Liu, Wang, Yu, Bitton, Spisak, Park, Rocca, Johnstun, Saxe, Jia, Alwala, Prasad, Upasani, Plawiak, Li, Heafield, Stone, El-Arini, Iyer, Malik, Chiu, Bhalla, Lakhotia, Rantala-Yeary, van~der Maaten, Chen, Tan, Jenkins, Martin, Madaan, Malo, Blecher, Landzaat, de~Oliveira, Muzzi, Pasupuleti, Singh, Paluri, Kardas, Tsimpoukelli, Oldham, Rita, Pavlova, Kambadur, Lewis, Si, Singh, Hassan, Goyal, Torabi, Bashlykov, Bogoychev, Chatterji, Zhang, Duchenne, Çelebi, Alrassy, Zhang, Li, Vasic, Weng, Bhargava, Dubal, Krishnan, Koura, Xu, He, Dong, Srinivasan, Ganapathy, Calderer, Cabral, Stojnic, Raileanu, Maheswari, Girdhar, Patel, Sauvestre, Polidoro, Sumbaly, Taylor, Silva, Hou, Wang, Hosseini, Chennabasappa, Singh, Bell, Kim, Edunov, Nie, Narang, Raparthy, Shen, Wan, Bhosale, Zhang, Vandenhende, Batra, Whitman, Sootla, Collot, Gururangan, Borodinsky, Herman, Fowler, Sheasha, Georgiou, Scialom, Speckbacher, Mihaylov, Xiao, Karn, Goswami, Gupta, Ramanathan, Kerkez, Gonguet, Do, Vogeti, Albiero, Petrovic, Chu, Xiong, Fu, Meers, Martinet, Wang, Wang, Tan, Xia, Xie, Jia, Wang, Goldschlag, Gaur, Babaei, Wen, Song, Zhang, Li, Mao, Coudert, Yan, Chen, Papakipos, Singh, Srivastava, Jain, Kelsey, Shajnfeld, Gangidi, Victoria, Goldstand, Menon, Sharma, Boesenberg, Baevski, Feinstein, Kallet, Sangani, Teo, Yunus, Lupu, Alvarado, Caples, Gu, Ho, Poulton, Ryan, Ramchandani, Dong, Franco, Goyal, Saraf, Chowdhury, Gabriel, Bharambe, Eisenman, Yazdan, James, Maurer, Leonhardi, Huang, Loyd, De~Paola, Paranjape, Liu, Wu, Ni, Hancock, Wasti, Spence, Stojkovic, Gamido, Montalvo, Parker, Burton, Mejia, Liu, Wang, Kim, Zhou, Hu, Chu, Cai, Tindal, Feichtenhofer, Gao, Civin, Beaty, Kreymer, Li, Adkins, Xu, Testuggine, David, Parikh, Liskovich, Foss, Wang, Le, Holland, Dowling, Jamil, Montgomery, Presani, Hahn, Wood, Le, Brinkman, Arcaute, Dunbar, Smothers, Sun, Kreuk, Tian, Kokkinos, Ozgenel, Caggioni, Kanayet, Seide, Florez, Schwarz, Badeer, Swee, Halpern, Herman, Sizov, Zhang, Lakshminarayanan, Inan, Shojanazeri, Zou, Wang, Zha, Habeeb, Rudolph, Suk, Aspegren, Goldman, Zhan, Damlaj, Molybog, Tufanov, Leontiadis, Veliche, Gat, Weissman, Geboski, Kohli, Lam, Asher, Gaya, Marcus, Tang, Chan, Zhen, Reizenstein, Teboul, Zhong, Jin, Yang, Cummings, Carvill, Shepard, McPhie, Torres, Ginsburg, Wang, Wu, U, Saxena, Khandelwal, Zand, Matosich, Veeraraghavan, Michelena, Li, Jagadeesh, Huang, Chawla, Huang, Chen, Garg, A, Silva, Bell, Zhang, Guo, Yu, Moshkovich, Wehrstedt, Khabsa, Avalani, Bhatt, Mankus, Hasson, Lennie, Reso, Groshev, Naumov, Lathi, Keneally, Liu, Seltzer, Valko, Restrepo, Patel, Vyatskov, Samvelyan, Clark, Macey, Wang, Hermoso, Metanat, Rastegari, Bansal, Santhanam, Parks, White, Bawa, Singhal, Egebo, Usunier, Mehta, Laptev, Dong, Cheng, Chernoguz, Hart, Salpekar, Kalinli, Kent, Parekh, Saab, Balaji, Rittner, Bontrager, Roux, Dollar, Zvyagina, Ratanchandani, Yuvraj, Liang, Alao, Rodriguez, Ayub, Murthy, Nayani, Mitra, Parthasarathy, Li, Hogan, Battey, Wang, Howes, Rinott, Mehta, Siby, Bondu, Datta, Chugh, Hunt, Dhillon, Sidorov, Pan, Mahajan, Verma, Yamamoto, Ramaswamy, Lindsay, Feng, Lin, Zha, Patil, Shankar, Zhang, Wang, Agarwal, Sajuyigbe, Chintala, Max, Chen, Kehoe, Satterfield, Govindaprasad, Gupta, Deng, Cho, Virk, Subramanian, Choudhury, Goldman, Remez, Glaser, Best, Koehler, Robinson, Li, Zhang, Matthews, Chou, Shaked, Vontimitta, Ajayi, Montanez, Mohan, Kumar, Mangla, Ionescu, Poenaru, Mihailescu, Ivanov, Li, Wang, Jiang, Bouaziz, Constable, Tang, Wu, Wang, Wu, Gao, Kleinman, Chen, Hu, Jia, Qi, Li, Zhang, Zhang, Adi, Nam, Wang, Zhao, Hao, Qian, Li, He, Rait, DeVito, Rosnbrick, Wen, Yang, Zhao, and Ma}}}
+\bibcite{hong2026dgmark}{{14}{2026}{{Hong and No}}{{}}}
+\bibcite{kim2025train}{{15}{2025}{{Kim et~al.}}{{Kim, Shah, Kontonis, Kakade, and Chen}}}
+\bibcite{kirchenbauer2023watermark}{{16}{2023}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Katz, Miers, and Goldstein}}}
+\bibcite{kirchenbauer2024reliability}{{17}{2024}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Shu, Saifullah, Kong, Fernando, Saha, Goldblum, and Goldstein}}}
+\bibcite{liu2024survey}{{18}{2024}{{Liu et~al.}}{{}}}
+\bibcite{nichol2021improved}{{19}{2021}{{Nichol and Dhariwal}}{{}}}
+\bibcite{nie2025large}{{20}{2025}{{Nie et~al.}}{{}}}
+\bibcite{sahoo2025diffusion}{{21}{2025}{{Sahoo et~al.}}{{Sahoo, Deschenaux, Gokaslan, Wang, Chiu, and Kuleshov}}}
+\bibcite{shi2024simplified}{{22}{2024}{{Shi et~al.}}{{Shi, Han, Wang, Doucet, and Titsias}}}
+\bibcite{song2020denoising}{{23}{2020}{{Song et~al.}}{{Song, Meng, and Ermon}}}
+\bibcite{tu2024waterbench}{{24}{2024}{{Tu et~al.}}{{Tu, Sun, Bai, Yu, Hou, and Li}}}
+\bibcite{wen2023treering}{{25}{2023}{{Wen et~al.}}{{Wen, Kirchenbauer, Geiping, and Goldstein}}}
+\bibcite{ye2025dream7b}{{26}{2025}{{Ye et~al.}}{{Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and Kong}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens).}}{12}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:accuracy}{{3}{12}{Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens)}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Proofs}{12}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Optimizing the token cost.}{12}{section*.8}\protected@file@percent }
+\gdef \@abspage@last{13}

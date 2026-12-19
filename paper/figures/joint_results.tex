@@ -1,0 +1,30 @@
+\begin{table}[t]
+    \centering
+    \small
+    \caption{Detection and quality for LLaDA-8B-Instruct on WaterBench (300-token generation budget, greedy decoding). TPR is evaluated at an empirical 1\% FPR. $\Delta\log\mathrm{PPL}$ is the mean paired difference relative to the unwatermarked model. Responses with fewer than 100 tokens are excluded.}
+    \label{tab:joint_results}
+    \begin{tabular}{lrrrrrr}
+        \toprule
+        Method & $\delta$ & $\lambda$ & $n$ & TPR (\%) & $\log\mathrm{PPL}$ & $\Delta\log\mathrm{PPL}$ \\
+        \midrule
+        Unwatermarked & -- & -- & 560 & -- & 0.871 & 0.000 \\
+        \midrule
+        DGMark & -- & -- & 522 & 75.1 & 1.003 & 0.132 \\
+        \midrule
+        Zurich & 1 & 0 & 551 & 16.3 & 0.888 & 0.015 \\
+         & 2 & 0 & 548 & 58.2 & 0.921 & 0.050 \\
+         & 4 & 0 & 554 & 97.5 & 1.047 & 0.179 \\
+         & 6 & 0 & 559 & 99.6 & 1.198 & 0.325 \\
+        \midrule
+        Order only & 0 & 0.5 & 558 & 3.9 & 0.886 & 0.011 \\
+         & 0 & 1 & 553 & 15.2 & 0.889 & 0.017 \\
+         & 0 & 2 & 547 & 32.4 & 0.917 & 0.049 \\
+         & 0 & 4 & 556 & 50.4 & 0.962 & 0.092 \\
+        \midrule
+        Joint & 1 & 1 & 555 & 56.9 & 0.926 & 0.057 \\
+         & 2 & 1 & 557 & 89.6 & 0.978 & 0.107 \\
+         & 2 & 2 & 549 & 95.8 & 1.044 & 0.172 \\
+         & 4 & 1 & 551 & 98.9 & 1.128 & 0.262 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

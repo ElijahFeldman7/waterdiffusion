@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1797799248.10123 "main.aux" "main.bbl" "main" 1797799308.4686 0
+["bibtex main"] 1797799955.20342 "main.aux" "main.bbl" "main" 1797800081.32349 0
   "./icml2026.bst" 1762533924 27147 88eb4aed280e585571f8eac50f39a681 ""
   "./references.bib" 1797798911.29969 7607 fc41d04e2270b8516b1b365a969be61d ""
-  "main.aux" 1797799308.21291 7455 6f55125e6c00dcabc61f0ddfaaaa4cc5 "pdflatex"
+  "main.aux" 1797800081.06968 7455 551b3e4602ac16534ec762fc1c2f11d9 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797799307.068 "/Users/eli/research/waterdiffusion/paper/main.tex" "main.pdf" "main" 1797799308.46878 0
-  "/Users/eli/research/waterdiffusion/paper/main.tex" 1797799306.88677 2738 f2f6268f235731d4ff00cf57910d2722 ""
+["pdflatex"] 1797800079.96534 "/Users/eli/research/waterdiffusion/paper/main.tex" "main.pdf" "main" 1797800081.32367 0
+  "/Users/eli/research/waterdiffusion/paper/main.tex" 1797799736.86175 2738 f2f6268f235731d4ff00cf57910d2722 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -242,15 +242,15 @@
   "figures/strength_sweeps.pdf" 1797798731.33524 24464 1cbedac5b2521fc70a711127cfff5fb2 ""
   "figures/temperature_sensitivity.pdf" 1797798732.01128 15250 a7dc3575e4b8c089cf8f95790752472d ""
   "icml2026.sty" 1762533924 27344 8c96f291f57623e81d0a232c8de55616 ""
-  "main.aux" 1797799308.21291 7455 6f55125e6c00dcabc61f0ddfaaaa4cc5 "pdflatex"
-  "main.bbl" 1797799248.19933 8083 62a81988da0b0b46557b0377e576c8f6 "bibtex main"
-  "main.out" 1797799307.581 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.tex" 1797799306.88677 2738 f2f6268f235731d4ff00cf57910d2722 ""
-  "sections/abstract.tex" 1797799086.58738 1359 a8970a097ab4528f64a7652c6d7e3ece ""
+  "main.aux" 1797800081.06968 7455 551b3e4602ac16534ec762fc1c2f11d9 "pdflatex"
+  "main.bbl" 1797799955.29232 8083 62a81988da0b0b46557b0377e576c8f6 "bibtex main"
+  "main.out" 1797800080.43158 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.tex" 1797799736.86175 2738 f2f6268f235731d4ff00cf57910d2722 ""
+  "sections/abstract.tex" 1797799718.82228 1353 6b410cde570566bf0506f877f1724295 ""
   "sections/additional.tex" 1797799205.60859 2727 26d0606b43022805e4f743380a89fcd7 ""
   "sections/background.tex" 1797799086.58859 9292 29dc4327fafac234a94032a158bcf008 ""
   "sections/conclusion.tex" 1797798219.15 576 a1a727369ccc9e8ccc59cbef454e5799 ""
-  "sections/introduction.tex" 1797799205.60781 4806 db19625572f823bf0e12b827090f4bac ""
+  "sections/introduction.tex" 1797800079.78834 4989 84db1be074deba702a12e9a106d9f3d8 ""
   "sections/method.tex" 1797799205.60836 9343 13ab7b4266a9bd56346d25715c313dfb ""
   "sections/proofs_new.tex" 1797611540.62584 1831 3790d5ed22983109ac851bbc2575f142 ""
   "sections/results.tex" 1797799086.58774 3386 2ad43346f7812ace9f9af3a97041c81f ""

@@ -15,9 +15,9 @@ Current methods watermark either on token distribution or unmasking order, not b
 
 \textbf{Main Contributions} Our main contributions are:
 \begin{itemize}
-   \item We establish a joint token-and-order watermark that applies bias to both the token distribution and the unmasking order of a DLM under a per-token KL-constrained objective, with token-only and order-only watermarks as special cases.
-   \item We introduce an order component score, which measures the expected green-token gain from unmasking a position at the current generation step rather than a later one; this lets the token bias act on fixed context.
-   \item We compare our joint watermark against both Gloaguen et al. and dgMARK algorithms on LLaDA-8B under the same benchmarks, green list and detector, and show higher detection at matched token-level KL (Section~\ref{sec:results}).
+   \item We formulate a joint token-and-order watermarking for DLMs given a KL-divergence constrainst. We decompose the decoding trajectory into token and order channels, deriving the selection of locally optimal perturbations and characterize the watermark signal obtainable from the order channel.
+   \item We introduce JOLT, a watermarking algorithm that perturbs token logits and unmasking order. Our scheduler prioritizes positions based on the expected green-token boost from committing their predictions.
+   \item We compare JOLT against both Gloaguen et al. and dgMARK algorithms on LLaDA-8B under the same benchmarks,green list, and detector. JOLT matches detection rate of DLM-KGW with a 83.3\% reduction in log-perplexity increase, and matches 5-beam dgMARK at 97.5\% TPR with comparable perplexity and 66.8\% lower inference time at 1\% FPR. (Section~\ref{sec:results}).
 \end{itemize}
 
 

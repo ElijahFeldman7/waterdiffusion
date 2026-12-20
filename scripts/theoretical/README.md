@@ -1,0 +1,9 @@
+# Theoretical JOLT replication
+
+Run `python -m scripts.theoretical.check` from the repository root. On Amarel, `bash scripts/theoretical/submit.sh` submits the check, 16-worker generation array and one combined Qwen scoring and reporting job in dependency order. The launcher uses the original follow-up project, cached models and pinned revision. Outputs go to `/scratch/ef594/waterdiffusion-followup/runs/theoretical`. Resume individual tasks with the same array indices and shard counts.
+
+The four temperature pilots and calibration sets, two development grids, and scheduler experiment use the original split and seeds. The extra joint arms with order zero measure the theoretical token tilt alone. Zurich and dgMARK use the existing baseline implementations.
+
+The decoder normalizes the top 50 unmasked vocabulary choices per position, computes both adjacent-pair contributions, and samples from log p + δa. Setting support=None evaluates the dense reference for small vocabularies. The pair matrix costs O(K²) per edge. Greedy runs take the tilted argmax using T=1 beliefs. The scheduler samples a single position with logits log p(v)/τ + δΔ, using the change in energy under tilted beliefs. Joint arms set τ = λ/δ. Single-channel controls and the calibration null use τ = 0.5. The grid therefore varies scheduler temperature as well as tilt strength. Only the τ = 0.5 subset shares the null scheduler exactly.
+
+Reported token KL uses the proposal distributions before greedy argmax. Order KL measures the conditional tilt before any shuffled control. The shuffled arm matches the number of replacements under shared Gumbel noise. Replay stores the original proposals, gains and scheduler noise and verifies the resulting token sequence against generation. The combined summary has 127 rows. Each experiment also writes paired comparisons.

@@ -9,7 +9,7 @@ The standard scheduler scores each candidate by how sure the model is of its own
 \begin{equation}
     u_t = \log{p_t}(v_t)
 \end{equation}
-and commits the $k_n$ highest scoring positions. THe original confidence scheduler commits positions with the highest scores. The probabilitity of selecting a masked position is proportional to its log confidence $\pi_{0,\tau}(t)=\frac{\exp(u_t/\tau)}{\sum_{s\in M_n}\exp(u_s/\tau)}$, where $\tau$ is the temperature.
+and commits the $k_n$ highest scoring positions. For a stochastic scheduler selecting one position, the probability of selection is $\pi_{0,\tau}(t)=\frac{\exp(u_t/\tau)}{\sum_{s\in M_n}\exp(u_s/\tau)}$, where $\tau$ is the temperature.
 We describe the full run of the decoder by its trajectory
 \begin{equation}
     \xi \;=\; \big(v^{(0)}, S_0,\; v^{(1)}, S_1,\; \dots,\; v^{(N-1)}, S_{N-1}\big),
@@ -18,16 +18,16 @@ the list of all proposals and scheduling choices. The probability the unwatermar
 \begin{equation}
   P(\xi) \;=\; \prod_{n=0}^{N-1} \underbrace{\Big[\prod_{t \in M_n} p^{(n)}_t\big(v^{(n)}_t\big)\Big]}_{\text{proposals at step } n} \cdot \underbrace{\pi_0\big(S_n \mid \tilde\omega^{(n)}, v^{(n)}\big)}_{\text{schedule at step } n}.
 \end{equation}
-For our purposes of watermarking, we are able to change either factor. It replaces the $p_t^(n)$ by a watermarked distribution we call $q_t^(n)$, and perturb the scheduler. This creates a trajectory of $Q(\xi)$ of the same form.
+For our purposes of watermarking, we are able to change either factor. It replaces the $p_t^{(n)}$ by a watermarked distribution we call $q_t^{(n)}$, and perturb the scheduler. This gives a trajectory distribution $Q(\xi)$ of the same form. We denote the base trajectory distribution using $\pi_{0,\tau}$ by $P_\tau$.
 \subsection{Defining the Watermark Signal}
-We use the red-green scheme of \citet{kirchenbauer2023watermark}, as adapted to DLMs by \add{\citet{gloaguen2025dlm}}. A secret key seeds a binary green matrix $G\in\{0,1\}^{|\Sigma|\times|\Sigma|}$. Entry $G[h,v]=1$ means that token $v$ is green when it follows token $h$. We use the context $C=\{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. If a text was written without the key, each scored pair is green with probability $\gamma$. The detector tests this hypothesis with:
+We use the red-green scheme of \citet{kirchenbauer2023watermark}, as adapted to DLMs by \add{\citet{gloaguen2025dlm}}. A secret key seeds a binary green matrix $G\in\{0,1\}^{|\Sigma|\times|\Sigma|}$. Entry $G[h,v]=1$ means that token $v$ is green when it follows token $h$. We use the context $C=\{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. For a text independent of the key, each distinct scored pair is green with probability $\gamma$ under the independent green-matrix model. The detector tests this hypothesis with:
 \begin{equation}
-  z(\omega) \;=\; \frac{\mathcal G(\omega) - \gamma\, n}{\sqrt{n\,\gamma(1-\gamma)}}, \qquad n = |R| ,
+  z(\omega) \;=\; \frac{\mathcal G(\omega) - \gamma\, n}{\sqrt{n\,\gamma(1-\gamma)}}, \qquad n = |R|,
 \end{equation}
-, where R is the set of scored positions. We use a one sided binomial z-score test.
+where $R$ contains one occurrence of each distinct scored pair and $\mathcal G(\omega)=\sum_{t\in R}G[\omega_{t-1},\omega_t]$. We use a one sided binomial test.
 
-\begin{proposition}[Detection power]
-If a watermark raises the probability that a scored pair is green from $\gamma$ to $\gamma + \eta$, $\eta$ is the green lift. $\mathcal{G}$ is approximately normal with mean $n(\gamma+\eta)$ and variance $n(\gamma+\eta)(1-\gamma-\eta)$. The true positive rate at false positive rate $\alpha$ is
+\begin{proposition}[Detection power]\label{prop:power}
+If, at fixed $n$, a watermark raises the probability that a scored pair is green from $\gamma$ to $\gamma + \eta$, $\eta$ is the green lift. Under an independent Bernoulli approximation for scored pairs, $\mathcal{G}$ is approximately normal with mean $n(\gamma+\eta)$ and variance $n(\gamma+\eta)(1-\gamma-\eta)$. The true positive rate at false positive rate $\alpha$ is
 \begin{equation}
   \mathrm{TPR}(\eta) \;\approx\; \Phi\!\left(\frac{\eta\sqrt{n} \;-\; z_\alpha\sqrt{\gamma(1-\gamma)}}{\sqrt{(\gamma+\eta)(1-\gamma-\eta)}}\right),
   \label{eq:power}
@@ -35,16 +35,15 @@ If a watermark raises the probability that a scored pair is green from $\gamma$ 
 \end{proposition}
 
 \subsection{Quality Cost}
-A change to $q$ or $\pi$ moves the distribution from the unwatermarked model's, which we measure by the KL divergence between the text distributions $KL(Q_\omega \parallel P_\omega)$. The core problem is in seeking hte decoder that maximizes the expected green count subject to a quality budget $\epsilon$
+A change to $q$ or $\pi$ moves the distribution from the unwatermarked model's, which we measure by the KL divergence between the text distributions $KL(Q_\omega \parallel P_\omega)$. The core problem is in seeking the decoder that maximizes the expected green count subject to a quality budget $\epsilon$
 
 \begin{equation} 
-\max_{q,\,\pi}\;\; \mathbb{E}_{\omega \sim q}\big[\mathcal{G}(\omega)\big] \qquad \text{s.t.} \qquad \mathrm{KL}\big(q \,\|\, p\big) \;\le\; \varepsilon
+\max_{q,\,\pi}\;\; \mathbb{E}_{\omega \sim Q_\omega}\big[\mathcal{G}(\omega)\big] \qquad \text{s.t.} \qquad \mathrm{KL}\big(Q_\omega \,\|\, P_\omega\big) \;\le\; \varepsilon
 \end{equation}
 
-We cannot solve this problem directly since $q$ and $p$ are sums over all trajectories that yield the same text. For $L=300$ there are then $300!$ commit orders. 
-\begin{theorem}[Trajectory KL decomposition]
-We decompose the trajectory, so for any watermarked decoder $q,\pi$, 
-%ok remember to prove how we got this too in appendix
+We cannot solve this problem directly since $Q_\omega$ and $P_\omega$ are sums over all trajectories that yield the same text. For $L=300$ there are then $300!$ commit orders. 
+\begin{theorem}[Trajectory KL decomposition]\label{thm:trajectory}
+For any watermarked decoder $(q,\pi)$, with conditionally independent proposals and a stochastic base scheduler,
 \begin{equation}
 \begin{aligned}
 \mathrm{KL}(Q_\omega\|P_{\tau, \omega})
@@ -55,27 +54,29 @@ We decompose the trajectory, so for any watermarked decoder $q,\pi$,
 \end{equation}
 \end{theorem}
 
+The scheduling distributions are conditioned on the current proposals and decoding state. The bound is finite when the watermarked trajectory distribution is supported by the base distribution.
+
 The DLM watermark can change the logits that a position writes with the token channel or when a position is written with the order channel.
 
 \subsection{Deriving Optimal Tilts}
-At step $n$, what the model believes the final text will be is captured by the belief at a position. Following \add{\citet{gloaguen2025dlm}}, the expected green count is
+At step $n$, the model's belief at each position is represented by $b_t$. Following \add{\citet{gloaguen2025dlm}}, we approximate the expected green count by
 \begin{equation}
-    J(b)=\sum_{t\in R}\sum_{h,v}b_{t-1}(h)G[h,v]b_t(v)=\sum_{t\in R}b^T_{t-1}Gb_t
+    J(b)=\sum_{t\in R}b^T_{t-1}Gb_t,
 \end{equation}
-, where $b_t$ is the belief, and we call $J$ the energy, where each term is the probability that $(t-1,t)$ ends up green.
-%VERY messy lagrange multiplier derivation check appendix
-At each step, we solve at each step
+where $J$ is the green energy. We use a fixed set $R$ of adjacent pairs before deduplication for this local objective, and approximate the joint beliefs at adjacent positions by their product.
+
+For the token channel, we linearize $J$ around the current beliefs to optimize the token distributions independently. For the order channel, we condition on the proposals and hold the remaining beliefs fixed. With one commit per step and $\delta>0$, the local objectives are
 \begin{equation}
 \begin{aligned}
-    \max\Bigg(&\mathbb{E}\left[J(b^{n+1})-J(b^n)\right]\\
-    &{}-\frac{1}{\delta}\sum\left(\mathrm{KL}(q_t\parallel p_t)
-    +\mathrm{KL}(\pi\parallel\pi_0)\right)\Bigg)
+    &\max_{q_t}\left(\langle q_t,a_t\rangle
+        -\frac{1}{\delta}\mathrm{KL}(q_t\|p_t)\right),\\
+    &\max_{\pi}\left(\mathbb{E}_{t\sim\pi}[\Delta_t]
+        -\frac{1}{\delta}\mathrm{KL}(\pi\|\pi_{0,\tau})\right),
 \end{aligned}
 \end{equation}
+where $a_t$ is the token reward and $\Delta_t$ is the change in energy from committing position $t$. This approximates the gain and cost of the full decoding trajectory locally.
 
-Perturbing neighboring token distributions introduces dependencies. We linearize green energy, so we can optimize each token distribution independently.
-
-\begin{theorem}[Optimal token tilt]
+\begin{theorem}[Optimal token tilt]\label{thm:token}
 
 Under the first-order approximation of green energy,
 \begin{equation}
@@ -83,19 +84,18 @@ Under the first-order approximation of green energy,
     \frac{p_t(v)e^{\delta a_t(v)}}
     {\sum_{v'\in\Sigma}p_t(v')e^{\delta a_t(v')}},
 \end{equation}
-    where $a_t = G^\top b_{t-1} + Gb_{t+1}$.
+    where $a_t = G^\top b_{t-1} + Gb_{t+1}$ at interior positions, omitting terms for pairs outside $R$.
 \end{theorem}
 
-\begin{theorem}[Optimal order tilt]
-For the order channel, commiting position $t$ replaces its belief with a one-hot vector we call $e_{v_t}$. This changes the energy by an exact amount. The maximizer is 
+\begin{theorem}[Optimal order tilt]\label{thm:order}
+For a single commit, replacing $b_t$ by the one-hot vector $e_{v_t}$ changes the energy by $\Delta_t=a_t(v_t)-\langle b_t,a_t\rangle$. For $\tau>0$, the maximizer is 
 \begin{equation}
     \pi^*(t)=\frac{e^{(u_t+\lambda\Delta_t)/\tau}}{\sum_s e^{(u_s+\lambda\Delta_s)/\tau}}, \quad \lambda=\tau\delta.
 \end{equation}
 \end{theorem}
 
-%must prove this more
 \input{figures/detection_quality}
-\begin{proposition}[Small-tilt expansion]
+\begin{proposition}[Small-tilt expansion]\label{prop:smalltilt}
 The amount of signal we can gain from each channel
 depends on the variance of its reward under the
 original distribution. For an exponential tilt
@@ -119,10 +119,10 @@ as
     V_{\mathrm{tok}}=
     \sum_{t\in M_n}\mathrm{Var}_{p_t}(a_t),
     \quad
-    V_{\mathrm{ord}}=\mathrm{Var}_{\pi_0}(\Delta).
+    V_{\mathrm{ord}}=\mathrm{Var}_{\pi_{0,\tau}}(\Delta).
 \end{equation}
 
-The total expected green gain and KL cost are
+For fixed rewards and base distributions, the leading-order gain and KL cost of the additive local objectives are
 \begin{equation}
     \text{Gain}=\delta(V_{\mathrm{tok}}+V_{\mathrm{ord}})
 \end{equation}
@@ -132,8 +132,8 @@ and
     \frac{\delta^2}{2}(V_{\mathrm{tok}}+V_{\mathrm{ord}}).
 \end{equation}
 
-\begin{theorem}[Value of the order channel]
-The value of the order channel  with a per-step budget $\epsilon$ has a maximum expected green gain of
+\begin{theorem}[Value of the order channel]\label{thm:value}
+For the additive local objectives, the maximum expected green gains to leading order in a small per-step KL budget $\varepsilon$ are
 \begin{equation}
 \begin{aligned}
     \text{token channel only:}\quad &\sqrt{2\varepsilon\, V_{\mathrm{tok}}},\\
@@ -162,7 +162,7 @@ Thus, we have found the main idea behind our algorithm. The signal is greatest w
 \STATE \textbf{return} $\tilde{\omega}$
 \end{algorithmic}
 \end{algorithm}
-In practice, we retain the determinstic selection of the original decoder. We commit the positions with the highest perturbed scores. At each decoding step, the model produces logits for each masked position (Algorithm~\ref{alg:jolt}). We use the predicted token distributions as beliefs and one-hot vectors at committed positions. We add $\delta a_t(v)$ to the logit of token $v$ at position $t$, where $a_t(v)$ measures the increase in green energy by placing token $v$ there. This is the sum of the two adjacent pairs it contributes to. We sample one proposal at each candidate position.
+In practice, we retain the deterministic selection of the original decoder and tune $\lambda$ independently of $\delta$. At $\tau=0$, changing the deterministic scheduling choice incurs infinite trajectory KL. We use the stochastic derivation to motivate the score perturbation and evaluate the deterministic scheduler empirically. We commit the positions with the highest perturbed scores. At each decoding step, the model produces logits for each masked position (Algorithm~\ref{alg:jolt}). We use the predicted token distributions as beliefs and one-hot vectors at committed positions. We add $\delta a_t(v)$ to the logit of token $v$ at position $t$, where $a_t(v)$ measures the increase in green energy by placing token $v$ there. This is the sum of the two adjacent pairs it contributes to. We sample one proposal at each candidate position.
 
 The scheduler then computes the gain of commiting each proposal $v_t$. It compares the expected green count when position $t$ is fixed to $v_t$, comparing this to when the token is averaged over the current tilted belief. The beliefs at the other positions are fixed. We add the estimated gain to the proposal's log confidence, which gives each position a score of $u_t + \lambda \Delta_t$, where $\Delta_t$ is the gain of commiting a proposal. The scheduler commits the $k_n$ highest scoring proposals and will discard the rest, then at the next decoding step the model makes the proposals again with the newly commited tokens as context.
 

@@ -1,81 +1,166 @@
-\subsection{Proofs}
+\subsection{Detection Power}
 
-\paragraph{Optimizing the token cost.}
+\begin{proof}[Proof of Proposition~\ref{prop:power}]
+Let $x=\gamma+\eta$ and let $z_\alpha=\Phi^{-1}(1-\alpha)$.
+Under the normal approximation, the detector flags a text when
+\[
+    \mathcal G > \gamma n+z_\alpha\sqrt{n\gamma(1-\gamma)}.
+\]
+Under the watermarked distribution, $\mathcal G$ has approximate mean $nx$ and variance $nx(1-x)$. Standardizing the inequality gives
+\begin{align}
+    \mathrm{TPR}(\eta)
+    &\approx 1-\Phi\left(
+        \frac{\gamma n+z_\alpha\sqrt{n\gamma(1-\gamma)}-nx}
+        {\sqrt{nx(1-x)}}\right)\\
+    &=\Phi\left(
+        \frac{\eta\sqrt n-z_\alpha\sqrt{\gamma(1-\gamma)}}
+        {\sqrt{(\gamma+\eta)(1-\gamma-\eta)}}\right).
+\end{align}
+\end{proof}
 
-Locally, we have
+\subsection{Trajectory KL Decomposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trajectory}]
+Each trajectory $\xi$ maps to a single response $\omega(\xi)$.
+The probability of a response is the sum of the probabilities of all trajectories that produce it. By the log-sum inequality,
+\begin{align}
+    \mathrm{KL}(Q_\omega\|P_{\tau,\omega})
+    &\le \mathrm{KL}(Q\|P_\tau)
+    =\mathbb E_Q\left[\log\frac{Q(\xi)}{P_\tau(\xi)}\right].
+\end{align}
+Let $H_n$ be the trajectory up to step $n$, before drawing the proposals $v^{(n)}$. Using the factorization of the trajectory distributions, we can write
 \begin{equation}
-    J(b)=\sum_{t\in R}b_{t-1}^TGb_t,
+    \log\frac{Q(\xi)}{P_\tau(\xi)}
+    =\sum_{n=0}^{N-1}\left[
+      \sum_{t\in M_n}\log\frac{q_t^{(n)}(v_t^{(n)})}{p_t^{(n)}(v_t^{(n)})}
+      +\log\frac{\pi(S_n\mid H_n,v^{(n)})}
+                      {\pi_{0,\tau}(S_n\mid H_n,v^{(n)})}
+    \right].
 \end{equation}
-so just the sum of the green values of all adjacent tokens.
-For a fixed $t$,
+Conditioning on $H_n$, the expected log ratio of the token distributions is
 \begin{equation}
-    J(b)=b_t^T(G^Tb_{t-1}+Gb_{t+1})+C.
+    \mathbb E_Q\left[\left.
+        \log\frac{q_t^{(n)}(v_t^{(n)})}{p_t^{(n)}(v_t^{(n)})}
+        \right|H_n\right]
+    =\sum_v q_t^{(n)}(v)\log\frac{q_t^{(n)}(v)}{p_t^{(n)}(v)}
+    =\mathrm{KL}(q_t^{(n)}\|p_t^{(n)}).
 \end{equation}
-
-Let $a_t=G^Tb_{t-1}+Gb_{t+1}$, which is the green
-value at position $t$. So,
+Similarly, conditioning on both $H_n$ and $v^{(n)}$ gives
 \begin{equation}
-    \Delta J=\langle b'_t-b_t,a_t\rangle.
+    \mathbb E_Q\left[\left.
+        \log\frac{\pi(S_n\mid H_n,v^{(n)})}
+                  {\pi_{0,\tau}(S_n\mid H_n,v^{(n)})}
+        \right|H_n,v^{(n)}\right]
+    =\mathrm{KL}(\pi\|\pi_{0,\tau}).
 \end{equation}
+Taking the expectation over the conditioning variables gives the sum of the token and order KL terms at each step.
+\end{proof}
 
-For the token channel,
+\subsection{Optimizing the Token and Order Channels}
+
+At a fixed step, let $d_t$ be the change in belief at position $t$. Expanding the green energy gives
 \begin{equation}
-    \Delta J_{\text{token}}=\langle q_t-p_t,a_t\rangle.
+    J(b+d)-J(b)=\sum_t\langle d_t,a_t\rangle
+        +\sum_{t\in R}d_{t-1}^TGd_t,
+    \qquad
+    a_t=G^Tb_{t-1}+Gb_{t+1},
 \end{equation}
+where we omit the corresponding term of $a_t$ if its pair is outside $R$. The second sum is the interaction between changes at adjacent positions. Dropping this quadratic term gives the first-order approximation used for the token channel.
 
-So we just maximize
+\begin{proof}[Proof of Theorem~\ref{thm:token}]
+For a single position, the linearized gain from replacing $b_t$ by $q_t$ is $\langle q_t-b_t,a_t\rangle$. The term involving $b_t$ is constant, so for $\delta>0$ we maximize
 \begin{equation}
-    \max_{q_t}\left(
-        \langle q_t,a_t\rangle
-        -\frac{1}{\delta}\mathrm{KL}(q_t\|p_t)
-    \right).
+    f(q_t)=\langle q_t,a_t\rangle
+        -\frac{1}{\delta}\mathrm{KL}(q_t\|p_t).
 \end{equation}
+Define $Z_t=\sum_v p_t(v)e^{\delta a_t(v)}$ and
+\(
+    q_t^*(v)=p_t(v)e^{\delta a_t(v)}/Z_t.
+\)
+Since $\log(q_t^*(v)/p_t(v))=\delta a_t(v)-\log Z_t$, we can rewrite the objective as
+\begin{align}
+    f(q_t)
+    &=\frac{1}{\delta}\sum_v q_t(v)
+         \log\frac{q_t^*(v)}{q_t(v)}
+         +\frac{\log Z_t}{\delta}\\
+    &=\frac{\log Z_t}{\delta}
+         -\frac{1}{\delta}\mathrm{KL}(q_t\|q_t^*).
+\end{align}
+The KL divergence is nonnegative and is zero only when $q_t=q_t^*$. Thus the unique maximizer is $q_t^*$ on the support of $p_t$. This is equivalent to adding $\delta a_t(v)$ to the model's logits.
+\end{proof}
 
-Expanding this,
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Fix the proposals and beliefs. When only position $t$ is committed, $d_t=e_{v_t}-b_t$ and all other changes in belief are zero. The interaction term vanishes, so the gain is exactly
 \begin{equation}
-    \max_{q_t}\left(
-        \sum_v q_t(v)a_t(v)
-        -\frac{1}{\delta}\sum_v q_t(v)
-        \log\frac{q_t(v)}{p_t(v)}
-    \right).
+    \Delta_t=\langle e_{v_t}-b_t,a_t\rangle
+        =a_t(v_t)-\sum_v b_t(v)a_t(v).
 \end{equation}
-
-Since $q_t$ is a probability distribution,
+The scheduling objective is
 \begin{equation}
-    \sum_v q_t(v)=1, \qquad q_t(v)\geq 0.
+    \max_\pi\left(\sum_{t\in M_n}\pi(t)\Delta_t
+        -\frac{1}{\delta}\mathrm{KL}(\pi\|\pi_{0,\tau})\right).
 \end{equation}
+This has the same form as the token objective, with $\Delta_t$ as the reward and $\pi_{0,\tau}$ as the base distribution. By the preceding proof,
+\begin{align}
+    \pi^*(t)
+    &=\frac{\pi_{0,\tau}(t)e^{\delta\Delta_t}}
+             {\sum_{s\in M_n}\pi_{0,\tau}(s)e^{\delta\Delta_s}}\\
+    &=\frac{e^{(u_t+\tau\delta\Delta_t)/\tau}}
+             {\sum_{s\in M_n}e^{(u_s+\tau\delta\Delta_s)/\tau}}.
+\end{align}
+Letting $\lambda=\tau\delta$ gives the order tilt.
+\end{proof}
 
-Let $f(q_t)$ be our objective. Using Lagrange
-multipliers,
+If several positions are committed in one step, the total gain also includes the interaction term above for each adjacent pair of commits. The deterministic top-$k_n$ scheduler uses the individual gains as an approximation.
+
+\subsection{Watermark Signal from Each Channel}
+
+\begin{proof}[Proof of Proposition~\ref{prop:smalltilt}]
+Let $\psi(\delta)=\log\sum_v r(v)e^{\delta f(v)}$ be the log normalizing constant of the tilt. Differentiating gives
 \begin{equation}
-    \mathcal{L}(q_t,\mu)
-    =f(q_t)-\mu\left(\sum_v q_t(v)-1\right).
+    \psi'(\delta)=\mathbb E_{r_\delta}[f],
+    \qquad
+    \psi''(\delta)=\mathrm{Var}_{r_\delta}(f).
 \end{equation}
+Since $r_0=r$ and $\psi(0)=0$, the Taylor expansions are
+\begin{align}
+    \psi(\delta)&=\delta\mathbb E_r[f]
+        +\frac{\delta^2}{2}\mathrm{Var}_r(f)+O(\delta^3),\\
+    \psi'(\delta)&=\mathbb E_r[f]
+        +\delta\mathrm{Var}_r(f)+O(\delta^2).
+\end{align}
+The second expansion gives the expected gain. Using
+$\log(r_\delta(v)/r(v))=\delta f(v)-\psi(\delta)$,
+we also get
+\begin{align}
+    \mathrm{KL}(r_\delta\|r)
+    &=\delta\psi'(\delta)-\psi(\delta)\\
+    &=\frac{\delta^2}{2}\mathrm{Var}_r(f)+O(\delta^3).
+\end{align}
+\end{proof}
 
-Differentiating with respect to $q_t(v)$,
+\begin{proof}[Proof of Theorem~\ref{thm:value}]
+Let $\delta_t$ and $\delta_o$ denote the token and order tilt strengths in KL units. By Proposition~\ref{prop:smalltilt}, the leading-order optimization is
 \begin{equation}
-    \frac{\partial\mathcal{L}}{\partial q_t(v)}
-    =a_t(v)-\frac{1}{\delta}
-    \left(\log\frac{q_t(v)}{p_t(v)}+1\right)-\mu.
+    \max_{\delta_t,\delta_o\ge 0}\ 
+      \delta_t V_{\mathrm{tok}}+\delta_o V_{\mathrm{ord}}
+    \quad\text{s.t.}\quad
+      \frac{1}{2}\left(\delta_t^2 V_{\mathrm{tok}}
+         +\delta_o^2 V_{\mathrm{ord}}\right)\le\varepsilon.
 \end{equation}
-
-Setting this equal to zero,
+By the Cauchy--Schwarz inequality,
+\begin{align}
+    (\delta_t V_{\mathrm{tok}}+\delta_o V_{\mathrm{ord}})^2
+    &\le (\delta_t^2 V_{\mathrm{tok}}+\delta_o^2 V_{\mathrm{ord}})
+         (V_{\mathrm{tok}}+V_{\mathrm{ord}})\\
+    &\le 2\varepsilon(V_{\mathrm{tok}}+V_{\mathrm{ord}}).
+\end{align}
+When the total variance is positive, equality is attained by using the same tilt strength in both channels,
 \begin{equation}
-    \log\frac{q_t(v)}{p_t(v)}
-    =\delta a_t(v)-\delta\mu-1.
+    \delta_t=\delta_o=\sqrt{\frac{2\varepsilon}
+        {V_{\mathrm{tok}}+V_{\mathrm{ord}}}}.
 \end{equation}
-
-So,
-\begin{equation}
-    q_t(v)=p_t(v)e^{\delta a_t(v)}e^{-\delta\mu-1}.
-\end{equation}
-
-Since $\sum_v q_t(v)=1$, we get
-\begin{equation}
-    q_t^*(v)=
-    \frac{p_t(v)e^{\delta a_t(v)}}
-    {\sum_{v'}p_t(v')e^{\delta a_t(v')}}.
-\end{equation}
-
-This is equivalent to adding $\delta a_t(v)$ to
-the logits of the model.
+Thus the maximum of the leading-order gain is
+$\sqrt{2\varepsilon(V_{\mathrm{tok}}+V_{\mathrm{ord}})}$.
+Setting $V_{\mathrm{ord}}=0$ gives the token-only result. If both variances are zero, the fixed rewards are constant on their respective supports and neither tilt provides a gain.
+\end{proof}

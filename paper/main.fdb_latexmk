@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797805087.65887 "main.aux" "main.bbl" "main" 1797805089.08191 0
+["bibtex main"] 1797805902.63142 "main.aux" "main.bbl" "main" 1797805904.1903 0
   "./icml2026.bst" 1762533924 27147 88eb4aed280e585571f8eac50f39a681 ""
   "./references.bib" 1797798911.29969 7607 fc41d04e2270b8516b1b365a969be61d ""
-  "main.aux" 1797805088.84367 7470 9dba4bd613fa53642a73f3aa61c55c93 "pdflatex"
+  "main.aux" 1797805903.90567 7899 f6a520bed3adfc816b40c9e9f76b12d7 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797805087.74888 "main.tex" "main.pdf" "main" 1797805089.08218 0
+["pdflatex"] 1797805902.73792 "main.tex" "main.pdf" "main" 1797805904.19054 0
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -66,6 +66,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb" 1248133631 32442 c975af247b6702f7ca0c299af3616b80 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb" 1248133631 30457 bc0868ebece724ed7c3d37e3d9bff7bd ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb" 1248133631 31764 459c573c03a4949a528c2cc7f557e217 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb" 1136849748 45758 19968a0990191524e34e1994d4a31cb6 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb" 1136849748 35941 f27169cc74234d5bd5e4cca5abafaabb ""
@@ -243,17 +244,17 @@
   "figures/strength_sweeps.pdf" 1797798731.33524 24464 1cbedac5b2521fc70a711127cfff5fb2 ""
   "figures/temperature_sensitivity.pdf" 1797798732.01128 15250 a7dc3575e4b8c089cf8f95790752472d ""
   "icml2026.sty" 1762533924 27344 8c96f291f57623e81d0a232c8de55616 ""
-  "main.aux" 1797805088.84367 7470 9dba4bd613fa53642a73f3aa61c55c93 "pdflatex"
-  "main.bbl" 1797805087.74574 8150 56e84d95c4c15c67cd7a78af45cda767 "bibtex main"
-  "main.out" 1797805088.19467 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.tex" 1797805086.11849 2738 f2f6268f235731d4ff00cf57910d2722 ""
+  "main.aux" 1797805903.90567 7899 f6a520bed3adfc816b40c9e9f76b12d7 "pdflatex"
+  "main.bbl" 1797805902.73675 8150 56e84d95c4c15c67cd7a78af45cda767 "bibtex main"
+  "main.out" 1797805903.23917 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.tex" 1797805865.50799 2733 9d738e27a60b207dc0b90b818fdeee41 ""
   "sections/abstract.tex" 1797804249.74333 1416 5c515361ce0b6a3d8ddf9ba676e3acf3 ""
   "sections/additional.tex" 1797799205.60859 2727 26d0606b43022805e4f743380a89fcd7 ""
   "sections/background.tex" 1797799086.58859 9292 29dc4327fafac234a94032a158bcf008 ""
   "sections/conclusion.tex" 1797798219.15 576 a1a727369ccc9e8ccc59cbef454e5799 ""
   "sections/introduction.tex" 1797805082.56098 5002 a7fd58cc4892cb5a8e3419c8b96a27bd ""
-  "sections/method.tex" 1797804952.35317 10359 ab2001017d0c24fb2844a707786aa4b7 ""
-  "sections/proofs_new.tex" 1797611540.62584 1831 3790d5ed22983109ac851bbc2575f142 ""
+  "sections/method.tex" 1797805902.57377 11564 b29d259e7eb53c0b16932f89408e4ffd ""
+  "sections/proofs_new.tex" 1797805902.57407 7252 df8ce6fa7eea21bc332acf79636d23e1 ""
   "sections/results.tex" 1797804865.1846 3059 d80e07c67cec2bbef6fab8c3902e3c59 ""
   "tables/calibration.tex" 1797798730.43944 597 30aa740ecee8386e71ddb350a2014528 ""
   "tables/inference_comparison.tex" 1797804865.1924 719 f8ed31468059686f3e96f117964263eb ""

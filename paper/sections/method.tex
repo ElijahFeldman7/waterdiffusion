@@ -9,7 +9,8 @@ The standard scheduler scores each candidate by how sure the model is of its own
 \begin{equation}
     u_t = \log{p_t}(v_t)
 \end{equation}
-and commits the $k_n$ highest scoring positions. We describe the full run of the decoder by its trajectory
+and commits the $k_n$ highest scoring positions. THe original confidence scheduler commits positions with the highest scores. The probabilitity of selecting a masked position is proportional to its log confidence $\pi_{0,\tau}(t)=\frac{\exp(u_t/\tau)}{\sum_{s\in M_n}\exp(u_s/\tau)}$, where $\tau$ is the temperature.
+We describe the full run of the decoder by its trajectory
 \begin{equation}
     \xi \;=\; \big(v^{(0)}, S_0,\; v^{(1)}, S_1,\; \dots,\; v^{(N-1)}, S_{N-1}\big),
 \end{equation}
@@ -25,11 +26,14 @@ We use the red-green scheme of \citet{kirchenbauer2023watermark}, as adapted to 
 \end{equation}
 , where R is the set of scored positions. We use a one sided binomial z-score test.
 
-If a watermark raises the probability that a scored pair is green from $\gamma$ to $\gamma + \eta$, $\eta$ is the green lift. $\mathcal{G}$ is approximately normal with mean $n(\gamma+\eta)(1-\gamma-\eta)$. The true positive rate at false positive rate $\alpha$ is
+\begin{proposition}[Detection power]
+If a watermark raises the probability that a scored pair is green from $\gamma$ to $\gamma + \eta$, $\eta$ is the green lift. $\mathcal{G}$ is approximately normal with mean $n(\gamma+\eta)$ and variance $n(\gamma+\eta)(1-\gamma-\eta)$. The true positive rate at false positive rate $\alpha$ is
 \begin{equation}
   \mathrm{TPR}(\eta) \;\approx\; \Phi\!\left(\frac{\eta\sqrt{n} \;-\; z_\alpha\sqrt{\gamma(1-\gamma)}}{\sqrt{(\gamma+\eta)(1-\gamma-\eta)}}\right),
   \label{eq:power}
 \end{equation}
+\end{proposition}
+
 \subsection{Quality Cost}
 A change to $q$ or $\pi$ moves the distribution from the unwatermarked model's, which we measure by the KL divergence between the text distributions $KL(Q_\omega \parallel P_\omega)$. The core problem is in seeking hte decoder that maximizes the expected green count subject to a quality budget $\epsilon$
 
@@ -37,16 +41,20 @@ A change to $q$ or $\pi$ moves the distribution from the unwatermarked model's, 
 \max_{q,\,\pi}\;\; \mathbb{E}_{\omega \sim q}\big[\mathcal{G}(\omega)\big] \qquad \text{s.t.} \qquad \mathrm{KL}\big(q \,\|\, p\big) \;\le\; \varepsilon
 \end{equation}
 
-We cannot solve this problem directly since $q$ and $p$ are sums over all trajectories that yield the same text. For $L=300$ there are then $300!$ commit orders. We decompose the trajectory, so for any watermarked decoder $q,\pi$, 
+We cannot solve this problem directly since $q$ and $p$ are sums over all trajectories that yield the same text. For $L=300$ there are then $300!$ commit orders. 
+\begin{theorem}[Trajectory KL decomposition]
+We decompose the trajectory, so for any watermarked decoder $q,\pi$, 
 %ok remember to prove how we got this too in appendix
 \begin{equation}
 \begin{aligned}
-\mathrm{KL}(Q_\omega\|P_\omega)
+\mathrm{KL}(Q_\omega\|P_{\tau, \omega})
 &\leq \sum_{n=0}^{N-1}\mathbb{E}_Q\Big[
 \underbrace{\sum_{t\in M_n}\mathrm{KL}(q_t^{(n)}\|p_t^{(n)})}_{\text{Token channel}} \\
-&\qquad {}+\underbrace{\mathrm{KL}(\pi\|\pi_0)}_{\text{Order channel}}\Big].
+&\qquad {}+\underbrace{\mathrm{KL}(\pi\|\pi_{0,\tau})}_{\text{Order channel}}\Big].
 \end{aligned}
 \end{equation}
+\end{theorem}
+
 The DLM watermark can change the logits that a position writes with the token channel or when a position is written with the order channel.
 
 \subsection{Deriving Optimal Tilts}
@@ -65,16 +73,29 @@ At each step, we solve at each step
 \end{aligned}
 \end{equation}
 
-Adding $\delta a_t(v)$ to the logit of each token, gives the optimal token tilt:
-\begin{equation}
-q_t(v) = \frac{p_t(v)e^{\delta a_t(v)}}{\sum_{v'}p_t(v')e^{\delta a_t(v')}}
-\end{equation}
+Perturbing neighboring token distributions introduces dependencies. We linearize green energy, so we can optimize each token distribution independently.
 
+\begin{theorem}[Optimal token tilt]
+
+Under the first-order approximation of green energy,
+\begin{equation}
+    q_t^*(v) =
+    \frac{p_t(v)e^{\delta a_t(v)}}
+    {\sum_{v'\in\Sigma}p_t(v')e^{\delta a_t(v')}},
+\end{equation}
+    where $a_t = G^\top b_{t-1} + Gb_{t+1}$.
+\end{theorem}
+
+\begin{theorem}[Optimal order tilt]
 For the order channel, commiting position $t$ replaces its belief with a one-hot vector we call $e_{v_t}$. This changes the energy by an exact amount. The maximizer is 
 \begin{equation}
     \pi^*(t)=\frac{e^{(u_t+\lambda\Delta_t)/\tau}}{\sum_s e^{(u_s+\lambda\Delta_s)/\tau}}, \quad \lambda=\tau\delta.
 \end{equation}
+\end{theorem}
+
 %must prove this more
+\input{figures/detection_quality}
+\begin{proposition}[Small-tilt expansion]
 The amount of signal we can gain from each channel
 depends on the variance of its reward under the
 original distribution. For an exponential tilt
@@ -90,6 +111,7 @@ and
     =\frac{\delta^2}{2}\mathrm{Var}_r(f)
     +O(\delta^3).
 \end{equation}
+\end{proposition}
 
 We define the variance of the token and order channels
 as
@@ -110,6 +132,7 @@ and
     \frac{\delta^2}{2}(V_{\mathrm{tok}}+V_{\mathrm{ord}}).
 \end{equation}
 
+\begin{theorem}[Value of the order channel]
 The value of the order channel  with a per-step budget $\epsilon$ has a maximum expected green gain of
 \begin{equation}
 \begin{aligned}
@@ -117,14 +140,12 @@ The value of the order channel  with a per-step budget $\epsilon$ has a maximum 
     \text{both channels:}\quad &\sqrt{2\varepsilon\,(V_{\mathrm{tok}}+V_{\mathrm{ord}})}.
 \end{aligned}
 \end{equation}
+\end{theorem}
 
 Thus, we have found the main idea behind our algorithm. The signal is greatest when variance is higher. If we can exploit this to give a greater local green boost at the same fixed KL, in theory we will provide stronger detection.
 
 \subsection{Our Algorithm}
-At each decoding step, the model produces logits for each masked position (Algorithm~\ref{alg:jolt}). We use the predicted token distributions as beliefs and one-hot vectors at committed positions. We add $\delta a_t(v)$ to the logit of token $v$ at position $t$, where $a_t(v)$ measures the increase in green energy by placing token $v$ there. This is the sum of the two adjacent pairs it contributes to. We sample one proposal at each candidate position.
-
-The scheduler then computes the gain of commiting each proposal $v_t$. It compares the expected green count when position $t$ is fixed to $v_t$, comparing this to when the token is averaged over the current tilted belief. The beliefs at the other positions are fixed. We add the estimated gain to the proposal's log confidence, which gives each position a score of $u_t + \lambda \Delta_t$, where $\Delta_t$ is the gain of commiting a proposal. The scheduler commits the $k_n$ highest scoring proposals and will discard the rest, then at the next decoding step the model makes the proposals again with the newly commited tokens as context.
-\begin{algorithm}[t]
+\begin{algorithm}[H]
 \caption{Joint token and order watermark for DLMs}
 \label{alg:jolt}
 \begin{algorithmic}[1]
@@ -141,3 +162,7 @@ The scheduler then computes the gain of commiting each proposal $v_t$. It compar
 \STATE \textbf{return} $\tilde{\omega}$
 \end{algorithmic}
 \end{algorithm}
+In practice, we retain the determinstic selection of the original decoder. We commit the positions with the highest perturbed scores. At each decoding step, the model produces logits for each masked position (Algorithm~\ref{alg:jolt}). We use the predicted token distributions as beliefs and one-hot vectors at committed positions. We add $\delta a_t(v)$ to the logit of token $v$ at position $t$, where $a_t(v)$ measures the increase in green energy by placing token $v$ there. This is the sum of the two adjacent pairs it contributes to. We sample one proposal at each candidate position.
+
+The scheduler then computes the gain of commiting each proposal $v_t$. It compares the expected green count when position $t$ is fixed to $v_t$, comparing this to when the token is averaged over the current tilted belief. The beliefs at the other positions are fixed. We add the estimated gain to the proposal's log confidence, which gives each position a score of $u_t + \lambda \Delta_t$, where $\Delta_t$ is the gain of commiting a proposal. The scheduler commits the $k_n$ highest scoring proposals and will discard the rest, then at the next decoding step the model makes the proposals again with the newly commited tokens as context.
+

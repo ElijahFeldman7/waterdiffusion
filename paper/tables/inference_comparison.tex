@@ -1,17 +1,21 @@
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Mean inference time at $T=0.5$ ($n=200$), matched by TPR. Higher TPR and faster times are bolded.}
 \label{tab:inference_comparison}
 \small
-\begin{tabular}{@{}crrrccrrr@{}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccrrr@{}}
 \toprule
-\multicolumn{4}{c}{dgMARK} & \multicolumn{5}{c}{JOLT} \\
-\cmidrule(lr){1-4} \cmidrule(lr){5-9}
-$B$ & TPR (\%) & $\log\mathrm{PPL}$ & Time (s) & $\delta$ & $\lambda$ & TPR (\%) & $\log\mathrm{PPL}$ & Time (s) \\
+Method & $\delta$ & $\lambda$ & TPR (\%) & $\log\mathrm{PPL}$ & Time (s) \\
 \midrule
-1 & 83.5 & 1.212 & \textbf{18.76} & 4 & 1 & \textbf{89.5} & 1.106 & 23.52 \\
-3 & 93.5 & 1.246 & 51.14 & 3 & 2 & \textbf{94.0} & 1.220 & \textbf{23.52} \\
-5 & \textbf{97.5} & 1.275 & 70.78 & 4 & 2 & \textbf{97.5} & 1.277 & \textbf{23.51} \\
+dgMARK ($B=1$) & & & 83.5 & 1.212 & \textbf{18.76} \\
+JOLT & 4 & 1 & \textbf{89.5} & 1.106 & 23.52 \\
+\addlinespace[1pt]
+dgMARK ($B=3$) & & & 93.5 & 1.246 & 51.14 \\
+JOLT & 3 & 2 & \textbf{94.0} & 1.220 & \textbf{23.52} \\
+\addlinespace[1pt]
+dgMARK ($B=5$) & & & \textbf{97.5} & 1.275 & 70.78 \\
+JOLT & 4 & 2 & \textbf{97.5} & 1.277 & \textbf{23.51} \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}

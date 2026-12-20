@@ -1,56 +1,57 @@
-\begin{figure}[h]
+\subsection{Detection and Quality Across the Full Sweep}
+\label{sec:full_sweep}
+\begin{figure}[H]
     \centering
-    \begin{subfigure}{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/length_performance_graph.pdf}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/line_graph.pdf}
-    \end{subfigure}
-    \caption{Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta=2.0$). (Right) Impact of scaling parameter $\delta$ on detection performance (100 samples per $\delta$, fixed generation length of 400 tokens).}
-    \label{fig:accuracy}
+    \includegraphics[width=\linewidth]{figures/strength_sweeps.pdf}
+    \caption{Full development sweeps for the methods in Figure~\ref{fig:detection_quality}. Faded points show individual configurations and lines connect nondominated configurations.}
+    \label{fig:strength_sweeps}
 \end{figure}
+\input{tables/calibration}
 
-\begin{figure}[htbp]
+\subsection{Effect of Sampling Temperature}
+\label{sec:temperature_sensitivity}
+\begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{figures/temperature_sensitivity.pdf}
-    \caption{Temperature sensitivity at $\delta=2$, with $\lambda=1$ for JOLT ($n=80$).}
+    \caption{Temperature sensitivity at $\delta=2$, with $\lambda=1$ for JOLT ($n=80$). Commit replacements are relative to confidence-based scheduling.}
     \label{fig:temperature_sensitivity}
 \end{figure}
 \input{tables/temperature_cost}
 
-\begin{figure}[htbp]
+\subsection{Order-Channel Ablation}
+\label{sec:scheduler_ablation}
+\begin{table}[H]
     \centering
-    \includegraphics[width=\linewidth]{figures/strength_sweeps.pdf}
-    \caption{Complete development strength sweeps.}
-    \label{fig:strength_sweeps}
-\end{figure}
-\input{tables/sweep_greedy}
-\input{tables/sweep_sampled}
-
-\begin{figure}[htbp]
+    \caption{Guided and shuffled scheduling at $T=0.5$ on 80 paired prompts. Weak and strong order bias correspond to $\lambda=1$ and $2$; JOLT uses $\delta=2$. Same-state replay matches the replacement rate of both schedules and measures guided minus shuffled green energy per commit. TPR uses a threshold calibrated to 1\% FPR (observed pilot FPR 2.5\%).}
+    \label{tab:scheduler_effect}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \input{tables/scheduler_effect}
+\end{table}
+\begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth]{figures/scheduler_diagnostics.pdf}
-    \caption{Green-energy gain by decoding phase at $(\delta,\lambda)=(2,2)$.}
+    \includegraphics[width=.9\linewidth]{figures/scheduler_diagnostics.pdf}
+    \caption{Green-energy gain over confidence-based scheduling by decoding phase for strong JOLT in Table~\ref{tab:scheduler_effect}.}
     \label{fig:scheduler_diagnostics}
 \end{figure}
-\input{tables/scheduler_replay}
 
-\begin{figure}[htbp]
+\subsection{Detection by Observed Length}
+\label{sec:detection_length}
+\begin{figure}[H]
     \centering
-    \includegraphics[width=.64\linewidth]{figures/scheduler_prefix.pdf}
-    \caption{Scheduler detection at equal observed lengths.}
-    \label{fig:scheduler_prefix}
+    \begin{subfigure}[t]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/scheduler_prefix.pdf}
+        \caption{Scheduling ablation on shared eligible prompts at each length.}
+        \label{fig:scheduler_prefix}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/fixed_cohort.pdf}
+        \caption{JOLT and 5-beam dgMARK on the same 140 prompts at every length.}
+        \label{fig:fixed_cohort}
+    \end{subfigure}
+    \caption{Detection by observed length at $T=0.5$, with thresholds calibrated independently at each length. The left panel uses the strong JOLT setting from Table~\ref{tab:scheduler_effect}; the right panel uses the matched-detection settings in Table~\ref{tab:inference_comparison}.}
+    \label{fig:prefix_detection}
 \end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=.64\linewidth]{figures/fixed_cohort.pdf}
-    \caption{Detection by observed length on 140 prompts eligible at all shown lengths.}
-    \label{fig:fixed_cohort}
-\end{figure}
-
-\input{tables/runtime}
-\input{tables/calibration}

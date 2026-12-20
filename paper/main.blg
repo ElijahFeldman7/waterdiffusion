@@ -1,39 +1,39 @@
 This is BibTeX, Version 0.99e (TeX Live 2026)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
-The style file: plainnat.bst
+The style file: icml2026.bst
 Database file #1: references.bib
 Warning--empty booktitle in dhariwal2021diffusion
 You've used 26 entries,
             2773 wiz_defined-function locations,
-            722 strings with 20505 characters,
-and the built_in function-call counts, 41996 in all, are:
-= -- 2846
-> -- 6119
-< -- 14
-+ -- 2043
-- -- 2016
-* -- 4522
-:= -- 7223
+            723 strings with 10074 characters,
+and the built_in function-call counts, 14234 in all, are:
+= -- 1181
+> -- 1123
+< -- 15
++ -- 378
+- -- 351
+* -- 1188
+:= -- 2228
 add.period$ -- 87
 call.type$ -- 26
-change.case$ -- 747
+change.case$ -- 191
 chr.to.int$ -- 25
 cite$ -- 53
-duplicate$ -- 592
-empty$ -- 994
-format.name$ -- 2052
-if$ -- 7947
+duplicate$ -- 591
+empty$ -- 993
+format.name$ -- 388
+if$ -- 2951
 int.to.chr$ -- 2
 int.to.str$ -- 1
 missing$ -- 24
 newline$ -- 146
 num.names$ -- 104
-pop$ -- 1526
+pop$ -- 411
 preamble$ -- 1
-purify$ -- 721
+purify$ -- 165
 quote$ -- 0
-skip$ -- 1060
+skip$ -- 506
 stack$ -- 0
 substring$ -- 288
 swap$ -- 86

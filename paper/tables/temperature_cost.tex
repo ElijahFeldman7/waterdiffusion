@@ -1,16 +1,14 @@
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Additional log-perplexity from joint scheduling.}
+\caption{Change in log perplexity relative to unwatermarked text at each temperature, using the settings in Figure~\ref{fig:temperature_sensitivity}.}
 \label{tab:temperature_cost}
 \small
-\begin{tabular}{lrr}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-$T$ & Cost difference & 95\% CI \\
+Method & Greedy & $T=0.3$ & $T=0.5$ & $T=0.7$ \\
 \midrule
-0 & +0.045 & [+0.002, +0.090] \\
-0.3 & +0.029 & [-0.012, +0.071] \\
-0.5 & +0.042 & [-0.011, +0.095] \\
-0.7 & +0.055 & [+0.002, +0.108] \\
+JOLT-token & 0.058 & -0.011 & 0.025 & -0.032 \\
+JOLT & 0.103 & 0.017 & 0.067 & 0.024 \\
 \bottomrule
 \end{tabular}
 \end{table}

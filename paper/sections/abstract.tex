@@ -1,7 +1,4 @@
-\begingroup
-\setstretch{1.08}
-\fontsize{11}{13}\selectfont
-We introduce a joint token-and-order watermark for diffusion language models (DLMs),
+We introduce JOLT, a joint order and token logit tilting watermark for diffusion language models (DLMs),
 a class of large language models that generate tokens in a non-autoregressive, arbitrary order.
 Due to their architecture, DLMs offer advantages over traditional autoregressive language models (ARLMs),
 being able to iterate on a solution faster and correct errors during the generation process. Most existing
@@ -10,10 +7,4 @@ At each generation step, a DLM decides token predictions to replace masked indic
 of which is chosen by a confidence metric. Existing DLM watermarking approaches only modify either the token distribution
 or the unmasking order. Our joint token-and-order DLM watermark alters both to maximize the expected number of green tokens under a
 certain KL per token threshold during generation. On LLaDA-8B with prompts from WaterBench, with matched KL per token, our joint watermark
-raises the true positive rate at 1\% false positive rate from 0.58 to 0.90 over the token-only watermark of Gloaguen et al., and outperforms the order-only dgMARK, while increasing perplexity by less.
-
-
-\endgroup
-
-
-
+raises the true positive rate at 1\% false positive rate from 0.58 to 0.90 over the token-only watermark of Gloaguen et al., and outperforms the order-only dgMARK, while increasing perplexity by less. \ificmlshowauthors Our \href{https://github.com/ElijahFeldman7/waterdiffusion}{code} is available.\fi

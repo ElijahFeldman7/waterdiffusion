@@ -1,34 +1,18 @@
-\begin{figure}[htbp]
+\begin{figure*}[t]
     \centering
     \includegraphics[width=\linewidth]{figures/detection_quality.pdf}
-    \caption{Detection at matched text quality. Lines connect nondominated configurations.}
+    \caption{Detection versus the increase in log perplexity relative to unwatermarked text at the same temperature. Outlined markers identify the JOLT and DLM-KGW random-remasking comparisons discussed in the text. dgMARK markers show the three beam settings. The left vertical line is the unwatermarked text.}
     \label{fig:detection_quality}
-\end{figure}
+\end{figure*}
+We used WaterBench \cite{tu2024waterbench} to evalaute the performance of JOLT on LLaDA-8B-instruct against the baselines of dgMARK, and ablate with a version of JOLT that only perturbed token logits, therefore only changing token unmasking order. We used an output length of 300 tokens with 300 denoising steps, a 25 token block length, and ran it over the same 200 prompts for each algorithm (calibration in Appendix~\ref{sec:full_sweep}). We used Qwen2.5-32B-Instuct to determine perplexity increase over the unwatermarked text. The baseline of JOLT-token was ran over $\delta \in {1,2,2.5,3,3.5,4,5,6}$. For JOLT, we tested every combination of $\delta$ and $\lambda$ for $\delta \in {1,2,3,4}$ and $\lambda \in {0.5,1,2}$. For dgMARK, we tested base, 3-beam, and 5-beam generation (Figure~\ref{fig:detection_quality} and Appendix~\ref{sec:full_sweep}). We refer to the watermark by \citet{gloaguen2025dlm} as DLM-KGW. This method uses random remasking, as implemented in their paper. 
 
+With greedy decoding, JOLT and random remasking DLM-KGW both reach 94.0\% TPR at 1\% FPR, but at a change of log perplexity of 0.117 and 0.701, respectively. At temperature of 0.5, JOLT detects 94.0\% of outputs at a cost of 0.239 in log perplexity, with the strongest random remasking detecting only 85.5\% at a cost of 0.695. At temperature of 0.5, the token-only approach is slightly stronger at low quality costs possibly since the quality penalty of deviating from the confidence-based unmasking outweighs the watermark signal given by the order channel (Appendix~\ref{sec:temperature_sensitivity}). Against dgMARK base, JOLT raises TPR by 37.5 points TPR under greedy decoding and 10.5 points at $T=0.5$, with similar quality costs. JOLT and 5-beam dgMARK both reach $97.5\%$ TPR at $1\%$ FPR at quality costs of 0.296 and 0.293, respectively. But, JOLT uses about a quarter of the forward passes and takes a third of the inference time (see Appendix~\ref{sec:detection_length} for detection by length).
+
+ 
 \input{tables/operating_points}
 
-\begin{table}[htbp]
-    \centering
-    \caption{Score-guided minus shuffled scheduling at $T=0.5$ (80 prompts, paired 95\% confidence intervals). Energy is measured per commit.}
-    \label{tab:scheduler_effect}
-    \begin{minipage}[c]{0.35\linewidth}
-        \small
-        \raggedright
-        At $(\delta,\lambda)=(2,2)$, score-guided scheduling achieves 90.0\% TPR versus 41.3\% for shuffle, at quality costs of 0.154 and 0.142. Replacement rates are 17.0\% and 18.6\% in completed responses and 20.20\% in both replay arms. At 200 observed tokens, the TPR gain is 46.5 pp (95\% CI $[30.2,62.8]$, 43 shared prompts).
-    \end{minipage}
-    \hfill
-    \begin{minipage}[c]{0.62\linewidth}
-        \centering
-        \small
-        \setlength{\tabcolsep}{4pt}
-        \input{tables/scheduler_effect}
-    \end{minipage}
-\end{table}
+Table \ref{tab:operating_points} compares JOLT with competing approaches at similar quality costs. With greedy decoding, JOLT has comparable detection to the token-only approach with a smalelr token bias, showing that the order channel can give an advantage over token-only perturbation. At $T=0.5$, increasing the order bias lets JOLT reach detection rates greater than those in the token-only sweep (Appendix~\ref{sec:scheduler_ablation}).
 
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\linewidth]{figures/efficiency.pdf}
-    \caption{Inference cost and detection by observed length at $T=0.5$. Joint $(\delta,\lambda)=(4,2)$ and dgMARK 5-beam have similar observed detection (97.5\% each) and quality costs (0.296 and 0.293). The paired detection difference is 0.0 pp (95\% CI $[-2.5,3.0]$), and the paired quality difference is 0.0025 (95\% CI $[-0.038,0.044]$). Mean inference times are 23.51 and 70.78 seconds, with 300 and 1,189 forward passes per response. Latency ratios have paired 95\% confidence intervals of $[3.01,3.11]$ on A100 and $[2.85,3.08]$ on L40S. Prefix comparisons use shared eligible prompts and independently calibrated thresholds at each length.}
-    \label{fig:efficiency}
-\end{figure}
+\input{tables/inference_comparison}
+Table~\ref{tab:inference_comparison} compares the inference time of JOLT and dgMARK. At $T=0.5$, JOLT reduces inference time by 54.0\% compare with 3-beam dgMARK with higher TPR @ 1\% FPR and lower log ppl. Against 5-beam dgMARK, JOLT reduces mean inference time by 66.8\% at nearly the same log ppl. Although base dgMARK is faster, JOLT has a 6 percentage point increase in TPR and lower log perplexity.

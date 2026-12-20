@@ -1,7 +1,8 @@
 from paper_style import *
 
-def table(name, caption, headers, rows, *, columns=None, group_header=None):
-    content = ["\\begin{table}[htbp]", "\\centering", "\\caption{"+caption+"}", "\\label{tab:"+name+"}",
+def table(name, caption, headers, rows, *, columns=None, group_header=None, placement="htbp", wide=False):
+    environment = "table*" if wide else "table"
+    content = ["\\begin{" + environment + "}[" + placement + "]", "\\centering", "\\caption{"+caption+"}", "\\label{tab:"+name+"}",
                "\\small", "\\begin{tabular}{"+(columns or ("l"+"r"*(len(headers)-1)))+"}", "\\toprule"]
     if group_header:
         content.extend(group_header)
@@ -11,42 +12,122 @@ def table(name, caption, headers, rows, *, columns=None, group_header=None):
             content.append(row)
         else:
             content.append(" & ".join(map(str,row))+r" \\")
-    content += ["\\bottomrule","\\end{tabular}","\\end{table}"]
+    content += ["\\bottomrule","\\end{tabular}","\\end{" + environment + "}"]
     (TABLES/(name+".tex")).write_text("\n".join(content)+"\n")
 
-def metric(value, better):
-    return r"\textbf{"+value+"}" if better else value
+def main_results_table(summaries):
+    comparisons = [
+        ("JOLT-token", ("joint:delta=3,order=0.5", "zurich:delta=3.5"),
+         ("joint:delta=4,order=0.5", "zurich:delta=5")),
+        ("dgMARK ($B=1$)", ("joint:delta=3,order=1", "dgmark:beam=1"),
+         ("joint:delta=3,order=2", "dgmark:beam=1")),
+        ("dgMARK ($B=5$)", ("joint:delta=4,order=0.5", "dgmark:beam=5"),
+         ("joint:delta=4,order=2", "dgmark:beam=5")),
+    ]
+    rows = []
+    for comparator_label, greedy_keys, sampled_keys in comparisons:
+        if rows:
+            rows.append(r"\addlinespace[2pt]")
+        pair_rows = [["JOLT"], [comparator_label]]
+        for temp, keys in [("T0", greedy_keys), ("T0.5", sampled_keys)]:
+            results = [summaries[temp].loc[key] for key in keys]
+            best_tpr = max(round(100*result.tpr, 1) for result in results)
+            best_cost = min(round(result.dlog_ppl, 3) for result in results)
+            for row, result in zip(pair_rows, results):
+                tpr = f"{100*result.tpr:.1f}"
+                cost = f"{result.dlog_ppl:.3f}"
+                if float(tpr) == best_tpr:
+                    tpr = r"\textbf{" + tpr + "}"
+                if float(cost) == best_cost:
+                    cost = r"\textbf{" + cost + "}"
+                delta = f"{result.delta:g}" if result.family != "dgmark" else ""
+                order = f"{result.order:g}" if result.family != "dgmark" else ""
+                row.extend([delta, order, tpr, cost])
+        rows.extend(pair_rows)
+    metric_headers = [r"$\delta$", r"$\lambda$", "TPR (\\%)", r"$\Delta\log\mathrm{PPL}$"]
+    table(
+        "operating_points",
+        r"Detection at similar text quality on 200 shared prompts per temperature. "
+        r"TPR uses thresholds calibrated to 1\% FPR. Better values within each pair are bolded; $B$ is beam width.",
+        ["Method"] + metric_headers + metric_headers,
+        rows, columns="@{}lccrrccrr@{}", placement="t", wide=True,
+        group_header=[r"& \multicolumn{4}{c}{Greedy ($T=0$)} & \multicolumn{4}{c}{$T=0.5$} \\",
+                      r"\cmidrule(lr){2-5} \cmidrule(lr){6-9}"],
+    )
 
-def signed(x, digits=1):
-    return f"{x:+.{digits}f}"
+def inference_table(summaries):
+    # Match each beam width to the closest observed JOLT TPR at T=0.5,
+    # breaking ties by lower log perplexity.
+    df = summaries["T0.5"]
+    candidates = df[df.family == "joint"]
+    rows = []
+    for beam in (1, 3, 5):
+        dgmark = df.loc[f"dgmark:beam={beam}"]
+        tpr_gap = (candidates.tpr - dgmark.tpr).abs().round(6)
+        jolt = candidates[tpr_gap == tpr_gap.min()].sort_values("log_ppl").iloc[0]
+        best_tpr = max(dgmark.tpr, jolt.tpr)
+        best_time = min(dgmark.gen_time_s, jolt.gen_time_s)
+        row = [f"{beam}"]
+        for result in [dgmark, jolt]:
+            if result.family == "joint":
+                row.extend([f"{result.delta:g}", f"{result.order:g}"])
+            tpr = f"{100*result.tpr:.1f}"
+            time = f"{result.gen_time_s:.2f}"
+            if result.tpr == best_tpr:
+                tpr = r"\textbf{" + tpr + "}"
+            if result.gen_time_s == best_time:
+                time = r"\textbf{" + time + "}"
+            row.extend([tpr, f"{result.log_ppl:.3f}", time])
+        rows.append(row)
+    metric_headers = ["TPR (\\%)", r"$\log\mathrm{PPL}$", "Time (s)"]
+    table(
+        "inference_comparison",
+        r"Mean inference time at $T=0.5$ ($n=200$), matched by TPR. "
+        r"Higher TPR and faster times are bolded.",
+        ["$B$"] + metric_headers + [r"$\delta$", r"$\lambda$"] + metric_headers,
+        rows, columns="@{}crrrccrrr@{}", placement="t", wide=True,
+        group_header=[r"\multicolumn{4}{c}{dgMARK} & \multicolumn{5}{c}{JOLT} \\",
+                      r"\cmidrule(lr){1-4} \cmidrule(lr){5-9}"],
+    )
+
+def supplementary_tables(summaries):
+    calibration_rows = []
+    for detector, label in [("green_score", "Green-list"), ("dg_score", "dgMARK")]:
+        row = [label]
+        for temp in ["T0", "T0.5"]:
+            df = summaries[temp]
+            result = df[df.detector == detector].iloc[0]
+            row.extend([f"{result.threshold:.4f}", f"{100*result.fpr:.1f}"])
+        calibration_rows.append(row)
+    table(
+        "calibration", r"Thresholds calibrated on 400 unwatermarked prompts at each temperature, "
+        r"with observed FPR on 200 development prompts. Green-list thresholds are $-\log_{10}p$; dgMARK thresholds are parity-match rates.",
+        ["Detector", "Threshold", "FPR (\\%)", "Threshold", "FPR (\\%)"],
+        calibration_rows, columns="@{}lrrrr@{}", placement="H",
+        group_header=[r"& \multicolumn{2}{c}{Greedy} & \multicolumn{2}{c}{$T=0.5$} \\",
+                      r"\cmidrule(lr){2-3} \cmidrule(lr){4-5}"],
+    )
+    temperature = pd.read_csv(RUN / "temperature/summary.csv")
+    rows = []
+    for method, label in [("zurich:delta=2", "JOLT-token"), ("joint:delta=2,order=1", "JOLT")]:
+        configurations = temperature[temperature.method == method].sort_values("temperature")
+        rows.append([label] + [f"{result.dlog_ppl:.3f}" for result in configurations.itertuples()])
+    table(
+        "temperature_cost", r"Change in log perplexity relative to unwatermarked text "
+        r"at each temperature, using the settings in Figure~\ref{fig:temperature_sensitivity}.",
+        ["Method", "Greedy", "$T=0.3$", "$T=0.5$", "$T=0.7$"],
+        rows, columns="@{}lrrrr@{}", placement="H",
+    )
 
 def main():
-    sweep=[]; runtime=[]; calibration=[]
+    sweep=[]; runtime=[]
     summaries = {
         temp: pd.read_csv(QUALITY/temp/"summary.csv").set_index("method")
         for temp in ["T0", "T0.5"]
     }
-    methods = [
-        ("Unwatermarked", "none", None),
-        ("JOLT-confidence", "zurich:delta=1", 0),
-        ("JOLT-token (Zurich)", "zurich:delta=1,random=1", 0),
-        ("JOLT", "joint:delta=1,order=0.5", 0.5),
-        ("JOLT", "joint:delta=1,order=1", 1),
-        ("JOLT", "joint:delta=1,order=2", 2),
-    ]
-    comparisons=[]
-    for label, method, strength in methods:
-        if label == "JOLT" and strength == 0.5:
-            comparisons.append(r"\midrule")
-        row = [label if label != "JOLT" or strength == 1 else "", "$-$" if strength is None else f"{strength:g}"]
-        for df in summaries.values():
-            values = df.loc[method]
-            watermarked = df.loc[[key for _,key,lam in methods if lam is not None]]
-            best_tpr = values.tpr == watermarked.tpr.max()
-            best_ppl = round(values.log_ppl,3) == round(watermarked.log_ppl.min(),3)
-            row.extend([metric(f"{100*values.tpr:.1f}", strength is not None and best_tpr),
-                        metric(f"{values.log_ppl:.3f}", strength is not None and best_ppl)])
-        comparisons.append(row)
+    main_results_table(summaries)
+    inference_table(summaries)
+    supplementary_tables(summaries)
     for temp,df in summaries.items():
         label="Greedy" if temp=="T0" else "$0.5$"
         path=QUALITY/temp
@@ -56,22 +137,10 @@ def main():
         for (method,gpu),g in gen.groupby(["method","gpu_name"]):
             if method not in ["joint:delta=4,order=2","dgmark:beam=1","dgmark:beam=3","dgmark:beam=5"]: continue
             runtime.append([label,method.replace("joint:delta=4,order=2","JOLT").replace("dgmark:beam=","dgMARK "),gpu.replace("NVIDIA ","").replace("-PCIE-"," "),len(g),f"{g.gen_time.mean():.2f}",f"{g.forward_passes.mean():.1f}",f"{g.observed_tokens.mean():.1f}"])
-        for detector,g in df.groupby("detector"):
-            r=g.iloc[0]
-            calibration.append([label,detector.replace("_score",""),int(r.n_calibration),f"{r.threshold:.4f}",f"{100*r.fpr:.1f}"])
-    table("operating_points", "Detection and text quality at $\\delta=1$ ($n=200$). JOLT-token uses the Zurich random-remasking method. JOLT-confidence uses confidence remasking with $\\lambda=0$.",
-          ["Method", "$\\lambda$", "TPR (\\%)", "$\\log$ PPL", "TPR (\\%)", "$\\log$ PPL"],
-          comparisons, columns="lccccc",
-          group_header=[r"& & \multicolumn{2}{c}{Greedy} & \multicolumn{2}{c}{$T=0.5$}" + r" \\",
-                        r"\cmidrule(lr){3-4} \cmidrule(lr){5-6}"])
     # Split by temperature to keep each sweep on a single page.
     for label,suffix in [("Greedy","greedy"),("$0.5$","sampled")]:
         table("sweep_"+suffix,"Complete "+label+" development sweep.",["$T$","Method","Remask","$\\delta$","$\\lambda$","Beam","TPR (\\%)","Cost","Tokens"],[r for r in sweep if r[0]==label])
     table("runtime","Development inference costs by GPU.",["$T$","Method","GPU","$n$","Seconds","Passes","Tokens"],runtime)
-    table("calibration","Detector calibration and observed development FPR.",["$T$","Detector","Negatives","Threshold","FPR (\\%)"],calibration)
-    p=pd.read_csv(RUN/"temperature/paired.csv")
-    p=p[p.right=="zurich:delta=2"]
-    table("temperature_cost","Additional log-perplexity from joint scheduling.",["$T$","Cost difference","95\\% CI"],[[f"{r.temperature:g}",signed(r.quality_difference,3),f"[{signed(r.quality_lo,3)}, {signed(r.quality_hi,3)}]"] for r in p.itertuples()])
     replay=pd.read_csv(SCHED/"replay_summary.csv")
     rows=[]
     for (delta,arm),g in replay[(replay.phase_scope=="phase") & (replay.arm!="confidence")].groupby(["delta","arm"]):

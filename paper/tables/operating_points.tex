@@ -1,21 +1,22 @@
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\caption{Detection and text quality at $\delta=1$ ($n=200$). JOLT-token uses the Zurich random-remasking method. JOLT-confidence uses confidence remasking with $\lambda=0$.}
+\caption{Detection at similar text quality on 200 shared prompts per temperature. TPR uses thresholds calibrated to 1\% FPR. Better values within each pair are bolded; $B$ is beam width.}
 \label{tab:operating_points}
 \small
-\begin{tabular}{lccccc}
+\begin{tabular}{@{}lccrrccrr@{}}
 \toprule
-& & \multicolumn{2}{c}{Greedy} & \multicolumn{2}{c}{$T=0.5$} \\
-\cmidrule(lr){3-4} \cmidrule(lr){5-6}
-Method & $\lambda$ & TPR (\%) & $\log$ PPL & TPR (\%) & $\log$ PPL \\
+& \multicolumn{4}{c}{Greedy ($T=0$)} & \multicolumn{4}{c}{$T=0.5$} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Method & $\delta$ & $\lambda$ & TPR (\%) & $\Delta\log\mathrm{PPL}$ & $\delta$ & $\lambda$ & TPR (\%) & $\Delta\log\mathrm{PPL}$ \\
 \midrule
-Unwatermarked & $-$ & 1.5 & 0.930 & 1.5 & 0.981 \\
-JOLT-confidence & 0 & 17.0 & \textbf{0.950} & 3.0 & 0.993 \\
-JOLT-token (Zurich) & 0 & 16.5 & 1.299 & 2.5 & 1.500 \\
-\midrule
- & 0.5 & 30.5 & 0.983 & 11.0 & \textbf{0.983} \\
-JOLT & 1 & 59.0 & 0.965 & 31.0 & 1.014 \\
- & 2 & \textbf{76.5} & 1.027 & \textbf{72.5} & 1.131 \\
+JOLT & 3 & 0.5 & \textbf{94.0} & \textbf{0.117} & 4 & 0.5 & 76.5 & \textbf{0.069} \\
+JOLT-token & 3.5 & 0 & 92.5 & \textbf{0.117} & 5 & 0 & \textbf{79.5} & 0.072 \\
+\addlinespace[2pt]
+JOLT & 3 & 1 & \textbf{95.0} & \textbf{0.142} & 3 & 2 & \textbf{94.0} & 0.239 \\
+dgMARK ($B=1$) &  &  & 57.5 & 0.154 &  &  & 83.5 & \textbf{0.230} \\
+\addlinespace[2pt]
+JOLT & 4 & 0.5 & 97.0 & 0.197 & 4 & 2 & \textbf{97.5} & 0.296 \\
+dgMARK ($B=5$) &  &  & \textbf{97.5} & \textbf{0.188} &  &  & \textbf{97.5} & \textbf{0.293} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}

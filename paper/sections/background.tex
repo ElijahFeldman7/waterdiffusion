@@ -79,11 +79,11 @@ During detection, all $\mathcal{G}_t$ can be derived from the text and $k$ alone
 \begin{equation*}
 z = \frac{|s|_G - \gamma T}{\sqrt{T\gamma(1-\gamma)}}
 \end{equation*}
-is large (\cite{kirchenbauer2023watermark} uses $z > 4$). While this method is simple and effective for ARLMs, the non-autoregressive nature of DLM generation makes it impossible to precisely determine \(\mathcal{G}_t\) when \(w_{t-1}\) may be masked.
+is large (\citet{kirchenbauer2023watermark} uses $z > 4$). While this method is simple and effective for ARLMs, the non-autoregressive nature of DLM generation makes it impossible to precisely determine \(\mathcal{G}_t\) when \(w_{t-1}\) may be masked.
 
 
 \textbf{Watermarking DLMs in Expectation}
-Gloaguen et al.~\cite{gloaguen2025dlm} handles masked context by computing green-list probabilities in expectation over predicted token distributions. Let $G \in \{0,1\}^{\mathcal{H}\times\Sigma}$
+\citet{gloaguen2025dlm} handles masked context by computing green-list probabilities in expectation over predicted token distributions. Let $G \in \{0,1\}^{\mathcal{H}\times\Sigma}$
 be a binary matrix where $G_{h,v}=1$ if token $v$ is green given
 context hash $h$. The watermark's goal is to maximize the expected number
 of green tokens
@@ -102,7 +102,7 @@ q_t^* \propto p_t \exp(\delta G^\top p_{t-1})
 The first exponential term aims to increase the probability of the current token being green in expectation, while the second favors tokens that increase the likelihood of subsequent tokens being green. Detection uses a binomial test similar to those applied in ARLM watermarking, counting each distinct (context hash, token) pair once.
 
 \textbf{Watermarking the Unmasking Order}
-Hong and No~\cite{hong2026dgmark} modify
+\citet{hong2026dgmark} modify
 the unmasking order without directly perturbing token probabilities in dgMARK. 
 A keyed binary hash defines a parity-matching set
 \begin{equation*}

@@ -1,29 +1,24 @@
 \documentclass{article}
 
-\PassOptionsToPackage{numbers,compress}{natbib}
-\usepackage[final,preprint]{nips2023}
-
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{times}
-\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{subcaption}
 \usepackage{booktabs}
-\usepackage{caption}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use [preprint] for a named public draft, or [accepted] for the camera-ready version.
+\usepackage{icml2026}
+
+\usepackage{amsmath, amsfonts, amssymb, mathtools}
+\usepackage{amsthm}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
-\usepackage{algpseudocode}
-\usepackage{algorithm}
-\usepackage{setspace}
 \usepackage{comment}
-\usepackage{amsthm}
-\usepackage{subcaption}
-\usepackage{hyperref}
-\usepackage{url}
 \usepackage{latexsym}
-\usepackage{abstract}
 \usepackage{float}
-\usepackage{xcolor}
 
 % ---------------------------------------------------------------
 % Edit marking. New text is wrapped in \add{...} (short pieces)
@@ -31,41 +26,31 @@
 % Change \showeditstrue to \showeditsfalse to print everything in black.
 % ---------------------------------------------------------------
 \newif\ifshowedits
-\showeditstrue
+\showeditsfalse
 \ifshowedits \def\editcolor{red} \else \def\editcolor{black} \fi
 \newcommand{\add}[1]{\textcolor{\editcolor}{#1}}
-\title{JOLT: Joint Order and Logit Tilting for Diffusion Watermarking}
-\makeatletter
-\let\@notice\relax
-\makeatother
-
-\author{
-Elijah Feldman \\
-TJHSST \\
-Annandale, USA \\
-2028efeldman@tjhsst.edu
-\and
-Samuel Zhang \\
-TJHSST \\
-Annandale, USA \\
-2028szhang@tjhsst.edu
-}
-\date{}
+\icmltitlerunning{JOLT: Joint Order and Logit Tilting for Diffusion Watermarking}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
 
-\renewcommand{\abstractname}{ABSTRACT}
-\renewcommand{\abstractnamefont}{\large\normalfont}
-\renewcommand{\abstracttextfont}{\normalfont}
-
-\setlength{\absleftindent}{0pt}
-\setlength{\absrightindent}{0pt}
-\setlength{\abstitleskip}{0.6em}
 \begin{document}
-\maketitle
-\pagestyle{empty}
+\twocolumn[
+  \icmltitle{JOLT: Joint Order and Logit Tilting for Diffusion Watermarking}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Elijah Feldman}{tjhsst}
+    \icmlauthor{Samuel Zhang}{tjhsst}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{tjhsst}{Thomas Jefferson High School for Science and Technology, Annandale, Virginia, USA}
+  \icmlcorrespondingauthor{Elijah Feldman}{2028efeldman@tjhsst.edu}
+  \icmlcorrespondingauthor{Samuel Zhang}{2028szhang@tjhsst.edu}
+  \icmlkeywords{Diffusion Language Models, Text Watermarking, Machine Learning}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 \nocite{*}
 
 \begin{abstract}
@@ -76,20 +61,28 @@ Annandale, USA \\
 \input{sections/introduction}
 \section{Background}
 \input{sections/background}
-\clearpage
 \section{Approach}
+\label{sec:approach}
 \input{sections/method}
 \section{Results}
+\label{sec:results}
 \input{sections/results}
+\section{Conclusion}
+\input{sections/conclusion}
 
-\clearpage
-
-
-\bibliographystyle{plainnat}
+\section*{Impact Statement}
+Text watermarking supports the detection of AI generated text. Because detection is statistical, false positives could lead to incorrect attribution. Watermark detection should be interpreted alongside available evidence.
 \bibliography{references}
-\section*{Additional Results}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+\section{Additional Results}
+\label{sec:additional_results}
 \input{sections/additional}
-\section*{List of Theorems and Proofs}
+\section{List of Theorems and Proofs}
+\label{sec:proofs}
 \input{sections/proofs_new}
 
 \end{document}

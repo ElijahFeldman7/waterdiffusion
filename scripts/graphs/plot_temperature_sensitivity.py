@@ -6,7 +6,7 @@ if __name__=="__main__":
     paired=paired[paired.right=="zurich:delta=2"].sort_values("temperature")
     x=np.array([0,1.4,2.4,3.4])
     fig,axes=plt.subplots(1,3,figsize=(6.4,2.3),layout="constrained")
-    for method,color,marker,label in [("joint:delta=2,order=1",ORANGE,"D","JOLT"),("zurich:delta=2",BLUE,"o","JOLT-confidence")]:
+    for method,color,marker,label in [("joint:delta=2,order=1",ORANGE,"D","JOLT"),("zurich:delta=2",BLUE,"o","JOLT-token")]:
         g=df[df.method==method].sort_values("temperature")
         axes[0].scatter(x,100*g.tpr,color=color,marker=marker,label=label)
         axes[0].plot(x[1:],100*g.tpr.iloc[1:],color=color)

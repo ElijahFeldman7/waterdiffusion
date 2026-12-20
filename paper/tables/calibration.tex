@@ -1,16 +1,16 @@
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Detector calibration and observed development FPR.}
+\caption{Thresholds calibrated on 400 unwatermarked prompts at each temperature, with observed FPR on 200 development prompts. Green-list thresholds are $-\log_{10}p$; dgMARK thresholds are parity-match rates.}
 \label{tab:calibration}
 \small
-\begin{tabular}{lrrrr}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-$T$ & Detector & Negatives & Threshold & FPR (\%) \\
+& \multicolumn{2}{c}{Greedy} & \multicolumn{2}{c}{$T=0.5$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Detector & Threshold & FPR (\%) & Threshold & FPR (\%) \\
 \midrule
-Greedy & dg & 400 & 0.6040 & 1.0 \\
-Greedy & green & 400 & 1.6253 & 1.5 \\
-$0.5$ & dg & 400 & 0.6208 & 1.0 \\
-$0.5$ & green & 400 & 1.7134 & 1.5 \\
+Green-list & 1.6253 & 1.5 & 1.7134 & 1.5 \\
+dgMARK & 0.6040 & 1.0 & 0.6208 & 1.0 \\
 \bottomrule
 \end{tabular}
 \end{table}

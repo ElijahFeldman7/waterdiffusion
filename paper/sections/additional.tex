@@ -12,3 +12,45 @@
     \caption{Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta=2.0$). (Right) Impact of scaling parameter $\delta$ on detection performance (100 samples per $\delta$, fixed generation length of 400 tokens).}
     \label{fig:accuracy}
 \end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/temperature_sensitivity.pdf}
+    \caption{Temperature sensitivity at $\delta=2$, with $\lambda=1$ for JOLT ($n=80$).}
+    \label{fig:temperature_sensitivity}
+\end{figure}
+\input{tables/temperature_cost}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/strength_sweeps.pdf}
+    \caption{Complete development strength sweeps.}
+    \label{fig:strength_sweeps}
+\end{figure}
+\input{tables/sweep_greedy}
+\input{tables/sweep_sampled}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/scheduler_diagnostics.pdf}
+    \caption{Green-energy gain by decoding phase at $(\delta,\lambda)=(2,2)$.}
+    \label{fig:scheduler_diagnostics}
+\end{figure}
+\input{tables/scheduler_replay}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.64\linewidth]{figures/scheduler_prefix.pdf}
+    \caption{Scheduler detection at equal observed lengths.}
+    \label{fig:scheduler_prefix}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.64\linewidth]{figures/fixed_cohort.pdf}
+    \caption{Detection by observed length on 140 prompts eligible at all shown lengths.}
+    \label{fig:fixed_cohort}
+\end{figure}
+
+\input{tables/runtime}
+\input{tables/calibration}

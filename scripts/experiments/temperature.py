@@ -19,7 +19,7 @@ def methods(temp):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["generate", "calibrate", "ppl", "report"])
+    parser.add_argument("stage", choices=["generate", "calibrate", "run", "ppl", "report"])
     add_options(parser)
     args = parser.parse_args()
     settings(args)
@@ -28,12 +28,12 @@ def main():
     paths = [directory(args, "temperature", "pilot", t) for t in temperatures]
     if args.stage == "ppl":
         ppl(args, paths)
-    elif args.stage in ("generate", "calibrate"):
+    elif args.stage in ("generate", "calibrate", "run"):
         engine = Generator(args)
         for temp, path in zip(temperatures, paths):
-            if args.stage == "calibrate":
+            if args.stage in ("calibrate", "run"):
                 generate_run(args, calibration_dir(args, temp), prompts["calibration"], ["none"], temp, engine)
-            else:
+            if args.stage in ("generate", "run"):
                 generate_run(args, path, prompts["pilot"], args.methods or methods(temp), temp, engine)
     else:
         summaries, pairs = [], []

@@ -45,6 +45,7 @@ def replay_summary(path, prompts):
     group_cols = ["delta", "phase_scope", "phase", "arm"]
     summary = df.groupby(group_cols).agg(n_prompts=("pid", "nunique"), slots=("slots", "sum"),
         replaced=("replaced", "sum"), changed=("changed", "sum"), steps=("steps", "sum"),
+        n_cutoffs=("cutoff_gap", "count"),
         cutoff_log_confidence_gap=("cutoff_gap", "mean"), cutoff_confidence_gap=("probability_gap", "mean"),
         confidence_regret=("confidence_regret", "sum"),
         energy_gain=("energy_gain", "sum"), energy_vs_confidence=("energy_vs_confidence", "sum")).reset_index()

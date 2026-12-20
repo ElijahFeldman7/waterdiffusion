@@ -108,10 +108,12 @@ def settings(args):
         "gen_length", "steps", "block_length")}
     data.update(gamma=0.25, belief_topk=50, tilt="temperature_normalized", default_remasking="low_confidence",
                 zurich_remasking=["low_confidence", "random"])
-    if args.steps != args.gen_length or args.gen_length % args.block_length:
+    if args.block_length <= 0 or args.gen_length <= 0 or args.steps != args.gen_length or args.gen_length % args.block_length:
         raise ValueError("Native dgMARK commits one token per step; use steps=gen_length and divisible blocks")
     if not 0 < args.pilot_size <= args.dev_size or not 0 <= args.shard < args.num_shards:
         raise ValueError("Invalid pilot size or shard")
+    if args.temperature and any(not math.isfinite(t) or t < 0 for t in args.temperature):
+        raise ValueError("Temperatures must be finite and nonnegative")
     save_config(args.root / "settings.json", data)
     return data
 
@@ -179,7 +181,7 @@ class Detectors:
     def score(self, ids, prompt_len, robust=False):
         ids = list(ids)
         green = self.green.detect_ids(torch.tensor(ids, dtype=torch.long, device=self.device))
-        _, n, ratio = self.parity.calculate_match_ratio(ids, prompt_len)
+        _, _, ratio = self.parity.calculate_match_ratio(ids, prompt_len)
         score = {"green_score": -math.log10(max(green["p_value"], np.finfo(float).tiny)),
                  "green_rate": green["green_rate"] if np.isfinite(green["green_rate"]) else None,
                  "dg_score": ratio, "n_tokens": len(ids),
@@ -189,7 +191,7 @@ class Detectors:
             # match across overlapping 8-token windows, invariant to parity flips.
             match = (np.asarray(ids, dtype=int) % 2 == (prompt_len + np.arange(len(ids)) + 1) % 2)
             window = 8
-            if n >= window:
+            if len(ids) >= window:
                 ratios = np.lib.stride_tricks.sliding_window_view(match, window).mean(axis=-1)
                 score["dg_robust_score"] = float(np.mean((ratios - 0.5) ** 2) / (0.25 / window))
             else:
@@ -208,11 +210,12 @@ class Generator:
         from watermarks.watermark import JointWatermark
         self.args = args
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.gpu_name = torch.cuda.get_device_name(0) if self.device == "cuda" else "cpu"
         revision = checkpoint_revision(args)
         self.tokenizer = AutoTokenizer.from_pretrained(args.model, revision=revision, trust_remote_code=True)
         dtype = torch.bfloat16 if self.device == "cuda" else torch.float32
         self.model = AutoModel.from_pretrained(args.model, revision=revision, trust_remote_code=True,
-                                               torch_dtype=dtype).to(self.device).eval()
+                                               torch_dtype=dtype, low_cpu_mem_usage=True).to(self.device).eval()
         resolved = getattr(self.model.config, "_commit_hash", None) or revision
         if resolved:
             save_config(args.root / "checkpoint.json", {"model": args.model, "revision": resolved})
@@ -237,7 +240,8 @@ class Generator:
         return self.watermarks[key]
 
     def run(self, row, name, temperature, replay=None):
-        from watermarks.watermark import generate, trim_response
+        from watermarks.watermark import trim_response
+        from scripts.experiments.decoding import generate
         from scripts.experiments.replay import SchedulerReplay
         config = method(name)
         chat = self.tokenizer.apply_chat_template([{"role": "user", "content": row["prompt"]}],
@@ -257,9 +261,8 @@ class Generator:
             x = self.dg.generate_beam_search(prompt, **options, beam_size=config["beam"],
                        sampling_strategy="multinomial" if config["multinomial"] else "greedy")
         else:
-            x, diag = generate(self.model, prompt, kind="joint" if wm else "none", wm=wm,
-                               **options, mask_id=self.mask, constant_tilt=True,
-                               shuffle_seed=seed if config["shuffled"] else None, measure_kl=False)
+            x, diag = generate(self.model, prompt, wm=wm, **options, mask_id=self.mask,
+                               shuffle_seed=seed if config["shuffled"] else None)
         sync(self.device)
         elapsed = time.perf_counter() - start
         passes = self.passes
@@ -268,6 +271,7 @@ class Generator:
         observed = self.tokenizer.encode(completion, add_special_tokens=False)
         result = {**row, **config, "method": name, "temperature": temperature, "prompt_len": prompt_len,
                   "completion": completion, "response_ids": ids, "observed_tokens": len(observed),
+                  "gpu_name": self.gpu_name,
                   "gen_time": elapsed, "forward_passes": passes,
                   "forward_passes_per_token": passes / len(ids) if ids else None,
                   "frac_order_changed": diag["order_changed"] / max(diag["n_committed"], 1) if diag else None,
@@ -276,8 +280,8 @@ class Generator:
         if replay is not None:
             callback = SchedulerReplay(self.mask, self.args.steps, self.args.block_length, seed)
             torch.manual_seed(seed)
-            replayed, _ = generate(self.model, prompt, kind="joint", wm=self.watermark(config),
-                                   **options, mask_id=self.mask, constant_tilt=True, replay=callback, measure_kl=False)
+            replayed, _ = generate(self.model, prompt, wm=self.watermark(config),
+                                   **options, mask_id=self.mask, replay=callback)
             if not torch.equal(x, replayed):
                 raise RuntimeError("Reference replay changed the confidence trajectory")
             replay.write(json.dumps({"pid": row["pid"], "method": name, "delta": config["delta"],
@@ -371,10 +375,12 @@ def summarize(df, null):
         long_base = base[base.n_tokens >= 100]
         lo, hi = ci(detection)
         qlo, qhi = ci(quality)
-        records.append({"method": name, "family": family, **method(name), "n": len(group),
+        records.append({"method": name, **method(name), "n": len(group),
                         "n_quality_pairs": quality.notna().sum(),
                         "n_legacy_seen": int(group.legacy_seen.sum()) if "legacy_seen" in group else None,
-                        "temperature": group.temperature.iloc[0], "threshold": thresholds[col],
+                        "n_calibration": len(null), "n_negative": len(base),
+                        "temperature": group.temperature.iloc[0], "detector": col,
+                        "detector_score_mean": group[col].mean(), "threshold": thresholds[col],
                         "calibration_fpr": (null[col] > thresholds[col]).mean(),
                         "fpr": (base[col] > thresholds[col]).mean(), "tpr": detection.mean(),
                         "tpr_lo": lo, "tpr_hi": hi, "log_ppl": aligned.log_ppl.mean(),
@@ -410,8 +416,10 @@ def paired_comparison(df, null, left, right):
 
 
 def ppl(args, paths):
+    scorer_cache = {}
     for path in paths:
-        cmd_ppl(argparse.Namespace(run_dir=str(path), ppl_model=args.ppl_model, batch_size=args.batch_size))
+        cmd_ppl(argparse.Namespace(run_dir=str(path), ppl_model=args.ppl_model, batch_size=args.batch_size),
+                scorer_cache=scorer_cache)
 
 
 def plot_points(summary, path, x, label):

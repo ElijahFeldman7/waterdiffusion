@@ -32,12 +32,16 @@
 \citation{gloaguen2025dlm}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Deriving optimal tilts}{6}{subsection.3.4}\protected@file@percent }
 \@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Joint token and order watermark for DLMs}}{7}{algorithm.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Detection performance versus mean log-perplexity on WaterBench. Shaded bands and the DGMark error bar indicate 95\% bootstrap confidence intervals for TPR. The dashed vertical line marks the unwatermarked model. Each marker represents one tested configuration.}}{7}{figure.caption.2}\protected@file@percent }
-\newlabel{fig:joint_comparison}{{2}{7}{Detection performance versus mean log-perplexity on WaterBench. Shaded bands and the DGMark error bar indicate 95\% bootstrap confidence intervals for TPR. The dashed vertical line marks the unwatermarked model. Each marker represents one tested configuration}{figure.caption.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Our Algorithm}{7}{subsection.3.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Evaluation}{7}{section.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Detection and quality for LLaDA-8B-Instruct on WaterBench (300-token generation budget, greedy decoding). TPR is evaluated at an empirical 1\% FPR. $\Delta \log \mathrm  {PPL}$ is the mean paired difference relative to the unwatermarked model. Responses with fewer than 100 tokens are excluded.}}{8}{table.caption.3}\protected@file@percent }
-\newlabel{tab:joint_results}{{1}{8}{Detection and quality for LLaDA-8B-Instruct on WaterBench (300-token generation budget, greedy decoding). TPR is evaluated at an empirical 1\% FPR. $\Delta \log \mathrm {PPL}$ is the mean paired difference relative to the unwatermarked model. Responses with fewer than 100 tokens are excluded}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{7}{section.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Detection at matched text quality. Lines connect nondominated configurations.}}{7}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:detection_quality}{{2}{7}{Detection at matched text quality. Lines connect nondominated configurations}{figure.caption.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Detection and text quality at $\delta =1$ ($n=200$). JOLT-token uses the Zurich random-remasking method. JOLT-confidence uses confidence remasking with $\lambda =0$.}}{8}{table.caption.3}\protected@file@percent }
+\newlabel{tab:operating_points}{{1}{8}{Detection and text quality at $\delta =1$ ($n=200$). JOLT-token uses the Zurich random-remasking method. JOLT-confidence uses confidence remasking with $\lambda =0$}{table.caption.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Score-guided minus shuffled scheduling at $T=0.5$ (80 prompts, paired 95\% confidence intervals). Energy is measured per commit.}}{8}{table.caption.4}\protected@file@percent }
+\newlabel{tab:scheduler_effect}{{2}{8}{Score-guided minus shuffled scheduling at $T=0.5$ (80 prompts, paired 95\% confidence intervals). Energy is measured per commit}{table.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Inference cost and detection by observed length at $T=0.5$. Joint $(\delta ,\lambda )=(4,2)$ and dgMARK 5-beam have similar observed detection (97.5\% each) and quality costs (0.296 and 0.293). The paired detection difference is 0.0 pp (95\% CI $[-2.5,3.0]$), and the paired quality difference is 0.0025 (95\% CI $[-0.038,0.044]$). Mean inference times are 23.51 and 70.78 seconds, with 300 and 1,189 forward passes per response. Latency ratios have paired 95\% confidence intervals of $[3.01,3.11]$ on A100 and $[2.85,3.08]$ on L40S. Prefix comparisons use shared eligible prompts and independently calibrated thresholds at each length.}}{8}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:efficiency}{{3}{8}{Inference cost and detection by observed length at $T=0.5$. Joint $(\delta ,\lambda )=(4,2)$ and dgMARK 5-beam have similar observed detection (97.5\% each) and quality costs (0.296 and 0.293). The paired detection difference is 0.0 pp (95\% CI $[-2.5,3.0]$), and the paired quality difference is 0.0025 (95\% CI $[-0.038,0.044]$). Mean inference times are 23.51 and 70.78 seconds, with 300 and 1,189 forward passes per response. Latency ratios have paired 95\% confidence intervals of $[3.01,3.11]$ on A100 and $[2.85,3.08]$ on L40S. Prefix comparisons use shared eligible prompts and independently calibrated thresholds at each length}{figure.caption.5}{}}
 \bibstyle{plainnat}
 \bibdata{references}
 \bibcite{aaronson2023watermarking}{{1}{2023}{{Aaronson}}{{}}}
@@ -66,8 +70,30 @@
 \bibcite{tu2024waterbench}{{24}{2024}{{Tu et~al.}}{{Tu, Sun, Bai, Yu, Hou, and Li}}}
 \bibcite{wen2023treering}{{25}{2023}{{Wen et~al.}}{{Wen, Kirchenbauer, Geiping, and Goldstein}}}
 \bibcite{ye2025dream7b}{{26}{2025}{{Ye et~al.}}{{Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and Kong}}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens).}}{12}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:accuracy}{{3}{12}{Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens)}{figure.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens).}}{12}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:accuracy}{{4}{12}{Detection Performance Analysis. Watermark reliability evaluated on the ELI5 dataset. (Left) TPR at 1\% FPR across varying generation lengths (1{,}000 samples per length, fixed $\delta =2.0$). (Right) Impact of scaling parameter $\delta $ on detection performance (100 samples per $\delta $, fixed generation length of 400 tokens)}{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Temperature sensitivity at $\delta =2$, with $\lambda =1$ for JOLT ($n=80$).}}{12}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:temperature_sensitivity}{{5}{12}{Temperature sensitivity at $\delta =2$, with $\lambda =1$ for JOLT ($n=80$)}{figure.caption.9}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Proofs}{12}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Optimizing the token cost.}{12}{section*.8}\protected@file@percent }
-\gdef \@abspage@last{13}
+\@writefile{toc}{\contentsline {paragraph}{Optimizing the token cost.}{12}{section*.21}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Additional log-perplexity from joint scheduling.}}{13}{table.caption.10}\protected@file@percent }
+\newlabel{tab:temperature_cost}{{3}{13}{Additional log-perplexity from joint scheduling}{table.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Complete development strength sweeps.}}{13}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:strength_sweeps}{{6}{13}{Complete development strength sweeps}{figure.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Green-energy gain by decoding phase at $(\delta ,\lambda )=(2,2)$.}}{13}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:scheduler_diagnostics}{{7}{13}{Green-energy gain by decoding phase at $(\delta ,\lambda )=(2,2)$}{figure.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Scheduler detection at equal observed lengths.}}{13}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:scheduler_prefix}{{8}{13}{Scheduler detection at equal observed lengths}{figure.caption.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Complete Greedy development sweep.}}{14}{table.caption.12}\protected@file@percent }
+\newlabel{tab:sweep_greedy}{{4}{14}{Complete Greedy development sweep}{table.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Detection by observed length on 140 prompts eligible at all shown lengths.}}{14}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:fixed_cohort}{{9}{14}{Detection by observed length on 140 prompts eligible at all shown lengths}{figure.caption.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Complete $0.5$ development sweep.}}{15}{table.caption.13}\protected@file@percent }
+\newlabel{tab:sweep_sampled}{{5}{15}{Complete $0.5$ development sweep}{table.caption.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Identical-state replay diagnostics.}}{15}{table.caption.15}\protected@file@percent }
+\newlabel{tab:scheduler_replay}{{6}{15}{Identical-state replay diagnostics}{table.caption.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Development inference costs by GPU.}}{16}{table.caption.18}\protected@file@percent }
+\newlabel{tab:runtime}{{7}{16}{Development inference costs by GPU}{table.caption.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Detector calibration and observed development FPR.}}{16}{table.caption.19}\protected@file@percent }
+\newlabel{tab:calibration}{{8}{16}{Detector calibration and observed development FPR}{table.caption.19}{}}
+\gdef \@abspage@last{17}

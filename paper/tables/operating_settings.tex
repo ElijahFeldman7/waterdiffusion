@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Operating-point configurations. Quality scorer: Qwen2.5-32B-Instruct.}
+\label{tab:operating_settings}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Target & Joint $(\delta,\lambda)$ & Comparator & $(\delta,\lambda)$ & Beam & Detector \\
+\midrule
+Greedy low & (2,0.5) & Zurich (conf.) & (2.5,0) & 1 & Green \\
+Greedy middle & (3,0.5) & Zurich (conf.) & (3.5,0) & 1 & Green \\
+Greedy Primary & (4,0.5) & dgMARK 5-beam & (0,0) & 5 & Parity \\
+Greedy High & (4,2) & Zurich (random) & (1,0) & 1 & Green \\
+$0.5$ low & (4,0.5) & Zurich (conf.) & (5,0) & 1 & Green \\
+$0.5$ middle & (4,1) & Zurich (conf.) & (6,0) & 1 & Green \\
+$0.5$ Primary & (4,2) & dgMARK 5-beam & (0,0) & 5 & Parity \\
+$0.5$ Additional & (3,2) & dgMARK 3-beam & (0,0) & 3 & Parity \\
+\bottomrule
+\end{tabular}
+\end{table}

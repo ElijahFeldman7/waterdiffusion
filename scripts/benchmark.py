@@ -176,7 +176,7 @@ def cmd_generate(args):
             print(f"[shard {args.shard}] {pi + 1}/{len(prompts)}", flush=True)
 
 
-def cmd_ppl(args):
+def cmd_ppl(args, scorer_cache=None):
     from torch.nn import CrossEntropyLoss
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -189,16 +189,21 @@ def cmd_ppl(args):
         with open(out_path) as f:
             have = {(r["pid"], r["method"]) for r in (json.loads(l) for l in f if l.strip())}
     todo = [r for r in rows if (r["pid"], r["method"]) not in have and r["completion"].strip()]
+    todo.sort(key=lambda row: len(row["prompt"]) + len(row["completion"]))
     print(f"PPL: {len(todo)} rows to score with {args.ppl_model}", flush=True)
     if not todo:
         return
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    tok = AutoTokenizer.from_pretrained(args.ppl_model)
-    if tok.pad_token is None:
-        tok.pad_token = tok.eos_token
-    tok.padding_side = "right"
-    model = AutoModelForCausalLM.from_pretrained(args.ppl_model, torch_dtype=torch.bfloat16, device_map="auto").eval()
+    if scorer_cache is None:
+        scorer_cache = {}
+    if args.ppl_model not in scorer_cache:
+        tok = AutoTokenizer.from_pretrained(args.ppl_model)
+        if tok.pad_token is None:
+            tok.pad_token = tok.eos_token
+        tok.padding_side = "right"
+        model = AutoModelForCausalLM.from_pretrained(args.ppl_model, torch_dtype=torch.bfloat16, device_map="auto").eval()
+        scorer_cache[args.ppl_model] = (tok, model)
+    tok, model = scorer_cache[args.ppl_model]
     loss_fct = CrossEntropyLoss(reduction="none")
 
     with open(out_path, "a") as fout:

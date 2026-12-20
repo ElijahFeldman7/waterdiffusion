@@ -7,7 +7,7 @@ import pandas as pd
 from scripts.benchmark import stable_seed
 from scripts.experiments.common import (
     TEMPERATURES, Generator, add_options, calibrated, calibration_dir, dgmark, directory, generate_run,
-    joint, load_frame, method, paired_comparison, plot_points, ppl, save_config, settings,
+    joint, load_frame, paired_comparison, plot_points, ppl, save_config, settings,
     splits, summarize, write_json, zurich,
 )
 
@@ -49,9 +49,6 @@ def refinements(summary, costs, tolerance):
     proposed = set()
     for family in ("zurich", "joint"):
         group = summary[summary.family == family].copy()
-        group["delta"] = group.method.map(lambda s: method(s)["delta"])
-        group["order"] = group.method.map(lambda s: method(s)["order"])
-        group["remasking"] = group.method.map(lambda s: method(s)["remasking"])
         opponent = summary[summary.family == ("joint" if family == "zurich" else "zurich")]
         targets = list(costs)
         for cost in costs:
@@ -81,7 +78,8 @@ def locked(args, temp):
 
 
 def heldout_methods(lock):
-    return list(dict.fromkeys(CONTROLS + DGMARK + [p[f] for p in lock["points"] for f in ("zurich", "joint")]))
+    return list(dict.fromkeys(lock["controls"] + lock["dgmark"] + [
+        p[f] for p in lock["points"] for f in ("zurich", "joint")]))
 
 
 def development(args, temp, prompts):
@@ -122,7 +120,7 @@ def blind_quality(args, path, df, lock):
         ratings = pd.read_csv(args.ratings).merge(pd.read_csv(path / "blind_quality_key.csv"), on="id", validate="one_to_one")
         results = []
         for baseline, group in ratings.groupby("baseline"):
-            choices = group.preference_a_b_tie.str.lower().str.strip()
+            choices = group.preference_a_b_tie.fillna("").astype(str).str.lower().str.strip()
             joint_wins = ((choices.eq("a") & group.method_a.eq(middle["joint"])) |
                           (choices.eq("b") & group.method_b.eq(middle["joint"]))).sum()
             valid = choices.isin(["a", "b", "tie"]).sum()
@@ -171,7 +169,8 @@ def main():
                 raise ValueError(f"Quality targets not matched at T={temp}. See {dev / 'refinements.json'}")
             else:
                 save_config(lock_path(args, temp), {"temperature": temp, "tolerance": args.tolerance,
-                            "points": points, "dgmark": DGMARK, "controls": CONTROLS,
+                            "points": points, "dgmark": sorted(summary[summary.family == "dgmark"].method),
+                            "controls": CONTROLS,
                             "thresholds": calibrated(null)})
         elif args.stage == "test":
             generate_run(args, test, prompts["test"], heldout_methods(locked(args, temp)), temp, engine)
@@ -188,17 +187,20 @@ def main():
             costs = summary.set_index("method").dlog_ppl
             comparisons = []
             for point in lock["points"]:
-                for baseline in [point["zurich"]] + DGMARK:
+                for baseline in [point["zurich"]] + lock["dgmark"]:
                     cost_gap = float(costs[point["joint"]] - costs[baseline])
                     comparisons.append({"cohort": "all", "target": point["label"], "target_cost": point["target"],
                                         "cost_gap": cost_gap, "within_tolerance": abs(cost_gap) <= lock["tolerance"],
                                         "selected_on_dev": baseline in (point["zurich"], point["dgmark"]),
                                         **paired_comparison(df, null, point["joint"], baseline)})
                     if df.legacy_seen.any() and (~df.legacy_seen).any():
+                        pair = paired_comparison(df[~df.legacy_seen], null, point["joint"], baseline)
                         comparisons.append({"cohort": "legacy_unseen", "target": point["label"],
                                             "target_cost": point["target"],
+                                            "cost_gap": pair["quality_difference"],
+                                            "within_tolerance": abs(pair["quality_difference"]) <= lock["tolerance"],
                                             "selected_on_dev": baseline in (point["zurich"], point["dgmark"]),
-                                            **paired_comparison(df[~df.legacy_seen], null, point["joint"], baseline)})
+                                            **pair})
             pd.DataFrame(comparisons).to_csv(test / "paired.csv", index=False)
             plot_points(summary, test / "tpr_vs_quality.png", "dlog_ppl", "Δ log PPL from unwatermarked")
             plot_points(summary, test / "tpr_vs_time.png", "gen_time_s", "Inference time (seconds)")

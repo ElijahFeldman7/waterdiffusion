@@ -1,0 +1,46 @@
+\begin{table}[htbp]
+\centering
+\caption{Complete $0.5$ development sweep.}
+\label{tab:sweep_sampled}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$T$ & Method & Remask & $\delta$ & $\lambda$ & Beam & TPR (\%) & Cost & Tokens \\
+\midrule
+$0.5$ & dgMARK & Conf. & 0 & 0 & 1 & 83.5 & 0.230 & 226.6 \\
+$0.5$ & dgMARK & Conf. & 0 & 0 & 3 & 93.5 & 0.265 & 237.6 \\
+$0.5$ & dgMARK & Conf. & 0 & 0 & 5 & 97.5 & 0.293 & 249.4 \\
+$0.5$ & JOLT & Conf. & 1 & 0.5 & 1 & 11.0 & 0.002 & 246.6 \\
+$0.5$ & JOLT & Conf. & 1 & 1 & 1 & 31.0 & 0.033 & 240.2 \\
+$0.5$ & JOLT & Conf. & 1 & 2 & 1 & 72.5 & 0.149 & 253.0 \\
+$0.5$ & JOLT & Conf. & 2 & 0.5 & 1 & 30.5 & 0.023 & 240.3 \\
+$0.5$ & JOLT & Conf. & 2 & 1 & 1 & 51.0 & 0.073 & 247.0 \\
+$0.5$ & JOLT & Conf. & 2 & 2 & 1 & 89.5 & 0.198 & 256.0 \\
+$0.5$ & JOLT & Conf. & 3 & 0.5 & 1 & 56.5 & 0.049 & 246.4 \\
+$0.5$ & JOLT & Conf. & 3 & 1 & 1 & 75.0 & 0.081 & 244.7 \\
+$0.5$ & JOLT & Conf. & 3 & 2 & 1 & 94.0 & 0.239 & 254.0 \\
+$0.5$ & JOLT & Conf. & 4 & 0.5 & 1 & 76.5 & 0.069 & 244.7 \\
+$0.5$ & JOLT & Conf. & 4 & 1 & 1 & 89.5 & 0.125 & 247.9 \\
+$0.5$ & JOLT & Conf. & 4 & 2 & 1 & 97.5 & 0.296 & 260.7 \\
+$0.5$ & Unwatermarked & Conf. & 0 & 0 & 1 & 1.5 & 0.000 & 242.5 \\
+$0.5$ & order & Conf. & 0 & 1 & 1 & 13.5 & 0.008 & 248.4 \\
+$0.5$ & order & Conf. & 0 & 2 & 1 & 46.0 & 0.103 & 245.4 \\
+$0.5$ & JOLT-confidence & Conf. & 1 & 0 & 1 & 3.0 & 0.012 & 244.0 \\
+$0.5$ & JOLT-token & Random & 1 & 0 & 1 & 2.5 & 0.519 & 238.0 \\
+$0.5$ & JOLT-confidence & Conf. & 2 & 0 & 1 & 16.5 & 0.023 & 240.4 \\
+$0.5$ & JOLT-token & Random & 2 & 0 & 1 & 11.5 & 0.542 & 236.9 \\
+$0.5$ & JOLT-confidence & Conf. & 2.5 & 0 & 1 & 24.0 & 0.019 & 246.1 \\
+$0.5$ & JOLT-token & Random & 2.5 & 0 & 1 & 22.5 & 0.557 & 233.2 \\
+$0.5$ & JOLT-confidence & Conf. & 3 & 0 & 1 & 37.0 & 0.028 & 244.2 \\
+$0.5$ & JOLT-token & Random & 3 & 0 & 1 & 31.5 & 0.558 & 232.4 \\
+$0.5$ & JOLT-confidence & Conf. & 3.5 & 0 & 1 & 51.0 & 0.037 & 248.6 \\
+$0.5$ & JOLT-token & Random & 3.5 & 0 & 1 & 44.5 & 0.581 & 233.3 \\
+$0.5$ & JOLT-confidence & Conf. & 4 & 0 & 1 & 65.5 & 0.038 & 252.4 \\
+$0.5$ & JOLT-token & Random & 4 & 0 & 1 & 53.5 & 0.591 & 236.1 \\
+$0.5$ & JOLT-confidence & Conf. & 5 & 0 & 1 & 79.5 & 0.072 & 246.2 \\
+$0.5$ & JOLT-token & Random & 5 & 0 & 1 & 74.5 & 0.678 & 227.7 \\
+$0.5$ & JOLT-confidence & Conf. & 6 & 0 & 1 & 89.0 & 0.103 & 252.7 \\
+$0.5$ & JOLT-token & Random & 6 & 0 & 1 & 85.5 & 0.695 & 239.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

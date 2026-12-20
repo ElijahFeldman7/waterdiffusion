@@ -1,0 +1,38 @@
+{
+  "points": [
+    {
+      "label": "low",
+      "target": 0.05,
+      "status": "matched",
+      "zurich": "zurich:delta=5",
+      "joint": "joint:delta=4,order=0.5",
+      "zurich_dev_cost": 0.07218494549393654,
+      "joint_dev_cost": 0.06919767260551453,
+      "dgmark": null,
+      "dgmark_dev_cost": null
+    },
+    {
+      "label": "middle",
+      "target": 0.107,
+      "status": "matched",
+      "zurich": "zurich:delta=6",
+      "joint": "joint:delta=4,order=1",
+      "zurich_dev_cost": 0.10345573827624321,
+      "joint_dev_cost": 0.12459335550665855,
+      "dgmark": null,
+      "dgmark_dev_cost": null
+    },
+    {
+      "label": "high",
+      "target": 0.172,
+      "status": "unmatched"
+    }
+  ],
+  "methods": [
+    "joint:delta=1.43,order=1",
+    "joint:delta=1.47,order=2",
+    "joint:delta=3.52,order=1",
+    "joint:delta=3.6,order=1",
+    "zurich:delta=4.35"
+  ]
+}

@@ -272,6 +272,8 @@ def main(kind):
     args = parser.parse_args()
     settings(args)
     prompts = splits(args)
+    if args.ratings and args.temperature and len(args.temperature) != 1:
+        parser.error("Use one temperature when importing blinded ratings")
     for temp in args.temperature or [0.5]:
         source, names = sources(args, prompts, temp)
         path = directory(args, "robustness", args.point, temp) / kind

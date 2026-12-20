@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Detection and text quality at $\delta=1$ ($n=200$). JOLT-token uses the Zurich random-remasking method. JOLT-confidence uses confidence remasking with $\lambda=0$.}
+\label{tab:operating_points}
+\small
+\begin{tabular}{lccccc}
+\toprule
+& & \multicolumn{2}{c}{Greedy} & \multicolumn{2}{c}{$T=0.5$} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+Method & $\lambda$ & TPR (\%) & $\log$ PPL & TPR (\%) & $\log$ PPL \\
+\midrule
+Unwatermarked & $-$ & 1.5 & 0.930 & 1.5 & 0.981 \\
+JOLT-confidence & 0 & 17.0 & \textbf{0.950} & 3.0 & 0.993 \\
+JOLT-token (Zurich) & 0 & 16.5 & 1.299 & 2.5 & 1.500 \\
+\midrule
+ & 0.5 & 30.5 & 0.983 & 11.0 & \textbf{0.983} \\
+JOLT & 1 & 59.0 & 0.965 & 31.0 & 1.014 \\
+ & 2 & \textbf{76.5} & 1.027 & \textbf{72.5} & 1.131 \\
+\bottomrule
+\end{tabular}
+\end{table}

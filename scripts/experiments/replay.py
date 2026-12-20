@@ -1,6 +1,6 @@
 import torch
 
-from watermarks.watermark import shuffled_selection
+from scripts.experiments.decoding import shuffled_selection
 
 
 class SchedulerReplay:

@@ -1,0 +1,22 @@
+{
+  "model": "GSAI-ML/LLaDA-8B-Instruct",
+  "revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "ppl_model": "Qwen/Qwen2.5-32B-Instruct",
+  "seed": 0,
+  "dev_size": 200,
+  "test_size": 600,
+  "calibration_size": 400,
+  "pilot_size": 80,
+  "legacy_free_test": true,
+  "gen_length": 300,
+  "steps": 300,
+  "block_length": 25,
+  "gamma": 0.25,
+  "belief_topk": 50,
+  "tilt": "temperature_normalized",
+  "default_remasking": "low_confidence",
+  "zurich_remasking": [
+    "low_confidence",
+    "random"
+  ]
+}

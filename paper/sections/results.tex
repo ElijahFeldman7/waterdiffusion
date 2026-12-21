@@ -8,8 +8,9 @@ With greedy decoding, JOLT and random remasking DLM-KGW both reach 94.0\% TPR at
 \input{tables/operating_points}
 \subsection{Order-Channel Ablation}
 
-Table \ref{tab:operating_points} compares JOLT with competing approaches at similar quality costs. With greedy decoding, JOLT has comparable detection to the token-only approach with a smalelr token bias, showing that the order channel can give an advantage over token-only perturbation. At $T=0.5$, increasing the order bias lets JOLT reach detection rates greater than those in the token-only sweep (Appendix~\ref{sec:scheduler_ablation}).
+Table \ref{tab:operating_points} compares JOLT with competing approaches at similar quality costs. With greedy decoding, JOLT has comparable detection to the token-only approach with a smalelr token bias, showing that the order channel can give an advantage over token-only perturbation. At $T=0.5$, increasing the order bias lets JOLT reach detection rates greater than those in the token-only sweep (Table~\ref{tab:scheduler_effect}, Appendix~\ref{sec:scheduler_ablation}).
 
+\input{tables/scheduler_effect}
 
 \input{tables/inference_comparison}
 \subsection{Inference Efficiency}

@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797805902.63142 "main.aux" "main.bbl" "main" 1797805904.1903 0
+["bibtex main"] 1797809449.64984 "main.aux" "main.bbl" "main" 1797809450.9753 0
   "./icml2026.bst" 1762533924 27147 88eb4aed280e585571f8eac50f39a681 ""
   "./references.bib" 1797798911.29969 7607 fc41d04e2270b8516b1b365a969be61d ""
-  "main.aux" 1797805903.90567 7899 f6a520bed3adfc816b40c9e9f76b12d7 "pdflatex"
+  "main.aux" 1797809450.74779 7604 2aad949c3f1de1c4664d14accc87006c "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797805902.73792 "main.tex" "main.pdf" "main" 1797805904.19054 0
+["pdflatex"] 1797809449.72856 "main.tex" "main.pdf" "main" 1797809450.9755 0
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -244,22 +244,22 @@
   "figures/strength_sweeps.pdf" 1797798731.33524 24464 1cbedac5b2521fc70a711127cfff5fb2 ""
   "figures/temperature_sensitivity.pdf" 1797798732.01128 15250 a7dc3575e4b8c089cf8f95790752472d ""
   "icml2026.sty" 1762533924 27344 8c96f291f57623e81d0a232c8de55616 ""
-  "main.aux" 1797805903.90567 7899 f6a520bed3adfc816b40c9e9f76b12d7 "pdflatex"
-  "main.bbl" 1797805902.73675 8150 56e84d95c4c15c67cd7a78af45cda767 "bibtex main"
-  "main.out" 1797805903.23917 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.aux" 1797809450.74779 7604 2aad949c3f1de1c4664d14accc87006c "pdflatex"
+  "main.bbl" 1797809449.72568 8150 56e84d95c4c15c67cd7a78af45cda767 "bibtex main"
+  "main.out" 1797809450.1374 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   "main.tex" 1797805865.50799 2733 9d738e27a60b207dc0b90b818fdeee41 ""
   "sections/abstract.tex" 1797804249.74333 1416 5c515361ce0b6a3d8ddf9ba676e3acf3 ""
-  "sections/additional.tex" 1797799205.60859 2727 26d0606b43022805e4f743380a89fcd7 ""
+  "sections/additional.tex" 1797809448.27974 2305 6e1b1b0033c20da4bad70f643f152879 ""
   "sections/background.tex" 1797799086.58859 9292 29dc4327fafac234a94032a158bcf008 ""
   "sections/conclusion.tex" 1797798219.15 576 a1a727369ccc9e8ccc59cbef454e5799 ""
   "sections/introduction.tex" 1797805082.56098 5002 a7fd58cc4892cb5a8e3419c8b96a27bd ""
   "sections/method.tex" 1797805902.57377 11564 b29d259e7eb53c0b16932f89408e4ffd ""
   "sections/proofs_new.tex" 1797805902.57407 7252 df8ce6fa7eea21bc332acf79636d23e1 ""
-  "sections/results.tex" 1797804865.1846 3059 d80e07c67cec2bbef6fab8c3902e3c59 ""
+  "sections/results.tex" 1797809361.36618 3125 ca8557f9d7484e247d71962e22fa6fac ""
   "tables/calibration.tex" 1797798730.43944 597 30aa740ecee8386e71ddb350a2014528 ""
   "tables/inference_comparison.tex" 1797804865.1924 719 f8ed31468059686f3e96f117964263eb ""
   "tables/operating_points.tex" 1797804865.19002 1138 b3398e9a8bc49a197e5ca3c6d4c5c94d ""
-  "tables/scheduler_effect.tex" 1797798684.22058 695 a811283d07a44e2657aff5d20e53b196 ""
+  "tables/scheduler_effect.tex" 1797809448.2795 412 90c53875f35b6157d262642f1ce4bf2d ""
   "tables/temperature_cost.tex" 1797798730.44205 437 58478c7803576991b1c5a25579ee0f1d ""
   (generated)
   "main.aux"

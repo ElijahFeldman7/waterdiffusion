@@ -1,12 +1,17 @@
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{table}[H]
+\centering
+\caption{Guided and shuffled TPR at $T=0.5$ ($n=80$).}
+\label{tab:scheduler_effect}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-& \multicolumn{2}{c}{Score-guided} & \multicolumn{2}{c}{Shuffled} & \multicolumn{2}{c}{Same-state replay} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
-Method & TPR (\%) & $\Delta\log\mathrm{PPL}$ & TPR (\%) & $\Delta\log\mathrm{PPL}$ & Replaced (\%) & $\Delta$Energy \\
+Configuration & Guided TPR (\%) & Shuffled TPR (\%) \\
 \midrule
-Order-only (weak) & \textbf{12.5} & -0.003 & 6.3 & \textbf{-0.006} & 7.9 & +0.0215 \\
-Order-only (strong) & \textbf{33.8} & 0.093 & 12.5 & \textbf{0.061} & 19.8 & +0.0857 \\
-JOLT (weak) & \textbf{46.3} & 0.075 & 28.8 & \textbf{0.032} & 7.6 & +0.0217 \\
-JOLT (strong) & \textbf{90.0} & 0.154 & 41.3 & \textbf{0.142} & 20.2 & +0.0885 \\
+Order-only, weak & 12.5 & 6.3 \\
+Order-only, strong & 33.8 & 12.5 \\
+JOLT, weak & 46.3 & 28.8 \\
+JOLT, strong & 90.0 & 41.3 \\
 \bottomrule
 \end{tabular}
+\end{table}

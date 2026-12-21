@@ -441,6 +441,11 @@ INPUT ./tables/operating_points.tex
 INPUT tables/operating_points.tex
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx9.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm
+INPUT ./tables/scheduler_effect.tex
+INPUT ./tables/scheduler_effect.tex
+INPUT ./tables/scheduler_effect.tex
+INPUT ./tables/scheduler_effect.tex
+INPUT tables/scheduler_effect.tex
 INPUT ./tables/inference_comparison.tex
 INPUT ./tables/inference_comparison.tex
 INPUT ./tables/inference_comparison.tex
@@ -485,11 +490,6 @@ INPUT ./tables/temperature_cost.tex
 INPUT ./tables/temperature_cost.tex
 INPUT ./tables/temperature_cost.tex
 INPUT tables/temperature_cost.tex
-INPUT ./tables/scheduler_effect.tex
-INPUT ./tables/scheduler_effect.tex
-INPUT ./tables/scheduler_effect.tex
-INPUT ./tables/scheduler_effect.tex
-INPUT tables/scheduler_effect.tex
 INPUT ./figures/scheduler_diagnostics.pdf
 INPUT ./figures/scheduler_diagnostics.pdf
 INPUT ./figures/scheduler_diagnostics.pdf

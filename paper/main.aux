@@ -37,9 +37,10 @@
 \newlabel{alg:jolt}{{1}{6}{Joint token and order watermark for DLMs}{algorithm.1}{}}
 \newlabel{sec:results}{{4}{6}{}{section.4}{}}
 \bibdata{references}
-\bibcite{aaronson2023watermarking}{{1}{2023}{{Aaronson}}{{}}}
 \newlabel{tab:operating_points}{{1}{7}{Detection at similar text quality on 200 shared prompts per temperature. TPR uses thresholds calibrated to 1\% FPR. Better values within each pair are bolded; $B$ is beam width}{table.caption.3}{}}
-\newlabel{tab:inference_comparison}{{2}{7}{Mean inference time at $T=0.5$ ($n=200$), matched by TPR. Higher TPR and faster times are bolded}{table.caption.4}{}}
+\newlabel{tab:scheduler_effect}{{2}{7}{Guided and shuffled TPR at $T=0.5$ ($n=80$)}{table.caption.4}{}}
+\newlabel{tab:inference_comparison}{{3}{7}{Mean inference time at $T=0.5$ ($n=200$), matched by TPR. Higher TPR and faster times are bolded}{table.caption.5}{}}
+\bibcite{aaronson2023watermarking}{{1}{2023}{{Aaronson}}{{}}}
 \bibcite{arriola2025block}{{2}{2025}{{Arriola et~al.}}{{Arriola, Gokaslan, Chiu, Yang, Qi, Han, Sahoo, and Kuleshov}}}
 \bibcite{chen2025watermark}{{3}{2025}{{Chen et~al.}}{{Chen, Wu, Chen, Liu, Guo, and Huang}}}
 \bibcite{dai2015semi}{{4}{2015}{{Dai \& Le}}{{Dai and Le}}}
@@ -68,19 +69,18 @@
 \bibstyle{icml2026}
 \newlabel{sec:additional_results}{{A}{10}{Impact Statement}{appendix.A}{}}
 \newlabel{sec:full_sweep}{{A.1}{10}{Impact Statement}{subsection.A.1}{}}
-\newlabel{fig:strength_sweeps}{{3}{10}{Full development sweeps for the methods in Figure~\ref {fig:detection_quality}. Faded points show individual configurations and lines connect nondominated configurations}{figure.caption.7}{}}
-\newlabel{tab:calibration}{{3}{10}{Thresholds calibrated on 400 unwatermarked prompts at each temperature, with observed FPR on 200 development prompts. Green-list thresholds are $-\log _{10}p$; dgMARK thresholds are parity-match rates}{table.caption.8}{}}
+\newlabel{fig:strength_sweeps}{{3}{10}{Full development sweeps for the methods in Figure~\ref {fig:detection_quality}. Faded points show individual configurations and lines connect nondominated configurations}{figure.caption.8}{}}
+\newlabel{tab:calibration}{{4}{10}{Thresholds calibrated on 400 unwatermarked prompts at each temperature, with observed FPR on 200 development prompts. Green-list thresholds are $-\log _{10}p$; dgMARK thresholds are parity-match rates}{table.caption.9}{}}
 \newlabel{sec:temperature_sensitivity}{{A.2}{10}{Impact Statement}{subsection.A.2}{}}
-\newlabel{fig:temperature_sensitivity}{{4}{10}{Temperature sensitivity at $\delta =2$, with $\lambda =1$ for JOLT ($n=80$). Commit replacements are relative to confidence-based scheduling}{figure.caption.9}{}}
-\newlabel{tab:temperature_cost}{{4}{11}{Change in log perplexity relative to unwatermarked text at each temperature, using the settings in Figure~\ref {fig:temperature_sensitivity}}{table.caption.10}{}}
+\newlabel{fig:temperature_sensitivity}{{4}{10}{Temperature sensitivity at $\delta =2$, with $\lambda =1$ for JOLT ($n=80$). Commit replacements are relative to confidence-based scheduling}{figure.caption.10}{}}
+\newlabel{tab:temperature_cost}{{5}{11}{Change in log perplexity relative to unwatermarked text at each temperature, using the settings in Figure~\ref {fig:temperature_sensitivity}}{table.caption.11}{}}
 \newlabel{sec:scheduler_ablation}{{A.3}{11}{Impact Statement}{subsection.A.3}{}}
-\newlabel{tab:scheduler_effect}{{5}{11}{Guided and shuffled scheduling at $T=0.5$ on 80 paired prompts. Weak and strong order bias correspond to $\lambda =1$ and $2$; JOLT uses $\delta =2$. Same-state replay matches the replacement rate of both schedules and measures guided minus shuffled green energy per commit. TPR uses a threshold calibrated to 1\% FPR (observed pilot FPR 2.5\%)}{table.caption.11}{}}
-\newlabel{fig:scheduler_diagnostics}{{5}{11}{Green-energy gain over confidence-based scheduling by decoding phase for strong JOLT in Table~\ref {tab:scheduler_effect}}{figure.caption.12}{}}
-\newlabel{sec:detection_length}{{A.4}{12}{Impact Statement}{subsection.A.4}{}}
-\newlabel{fig:scheduler_prefix}{{6a}{12}{Scheduling ablation on shared eligible prompts at each length}{figure.caption.13}{}}
-\newlabel{sub@fig:scheduler_prefix}{{a}{12}{Scheduling ablation on shared eligible prompts at each length}{figure.caption.13}{}}
-\newlabel{fig:fixed_cohort}{{6b}{12}{JOLT and 5-beam dgMARK on the same 140 prompts at every length}{figure.caption.13}{}}
-\newlabel{sub@fig:fixed_cohort}{{b}{12}{JOLT and 5-beam dgMARK on the same 140 prompts at every length}{figure.caption.13}{}}
-\newlabel{fig:prefix_detection}{{6}{12}{Detection by observed length at $T=0.5$, with thresholds calibrated independently at each length. The left panel uses the strong JOLT setting from Table~\ref {tab:scheduler_effect}; the right panel uses the matched-detection settings in Table~\ref {tab:inference_comparison}}{figure.caption.13}{}}
-\newlabel{sec:proofs}{{B}{12}{Impact Statement}{appendix.B}{}}
-\gdef \@abspage@last{14}
+\newlabel{fig:scheduler_diagnostics}{{5}{11}{Green-energy gain over confidence-based scheduling by decoding phase for JOLT ($\lambda =2$) in Table~\ref {tab:scheduler_effect}}{figure.caption.12}{}}
+\newlabel{sec:detection_length}{{A.4}{11}{Impact Statement}{subsection.A.4}{}}
+\newlabel{fig:scheduler_prefix}{{6a}{11}{Scheduling ablation on shared eligible prompts at each length}{figure.caption.13}{}}
+\newlabel{sub@fig:scheduler_prefix}{{a}{11}{Scheduling ablation on shared eligible prompts at each length}{figure.caption.13}{}}
+\newlabel{fig:fixed_cohort}{{6b}{11}{JOLT and 5-beam dgMARK on the same 140 prompts at every length}{figure.caption.13}{}}
+\newlabel{sub@fig:fixed_cohort}{{b}{11}{JOLT and 5-beam dgMARK on the same 140 prompts at every length}{figure.caption.13}{}}
+\newlabel{fig:prefix_detection}{{6}{11}{Detection by observed length at $T=0.5$, with thresholds calibrated independently at each length. The left panel uses JOLT with $\lambda =2$ from Table~\ref {tab:scheduler_effect}; the right panel uses the matched-detection settings in Table~\ref {tab:inference_comparison}}{figure.caption.13}{}}
+\newlabel{sec:proofs}{{B}{11}{Impact Statement}{appendix.B}{}}
+\gdef \@abspage@last{13}

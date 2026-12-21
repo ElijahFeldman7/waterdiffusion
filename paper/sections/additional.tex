@@ -20,18 +20,11 @@
 
 \subsection{Order-Channel Ablation}
 \label{sec:scheduler_ablation}
-\begin{table}[H]
-    \centering
-    \caption{Guided and shuffled scheduling at $T=0.5$ on 80 paired prompts. Weak and strong order bias correspond to $\lambda=1$ and $2$; JOLT uses $\delta=2$. Same-state replay matches the replacement rate of both schedules and measures guided minus shuffled green energy per commit. TPR uses a threshold calibrated to 1\% FPR (observed pilot FPR 2.5\%).}
-    \label{tab:scheduler_effect}
-    \small
-    \setlength{\tabcolsep}{4pt}
-    \input{tables/scheduler_effect}
-\end{table}
+The table reports TPR at a threshold calibrated to 1\% FPR (observed pilot FPR 2.5\%).
 \begin{figure}[H]
     \centering
     \includegraphics[width=.9\linewidth]{figures/scheduler_diagnostics.pdf}
-    \caption{Green-energy gain over confidence-based scheduling by decoding phase for strong JOLT in Table~\ref{tab:scheduler_effect}.}
+    \caption{Green-energy gain over confidence-based scheduling by decoding phase for JOLT ($\lambda=2$) in Table~\ref{tab:scheduler_effect}.}
     \label{fig:scheduler_diagnostics}
 \end{figure}
 
@@ -52,6 +45,6 @@
         \caption{JOLT and 5-beam dgMARK on the same 140 prompts at every length.}
         \label{fig:fixed_cohort}
     \end{subfigure}
-    \caption{Detection by observed length at $T=0.5$, with thresholds calibrated independently at each length. The left panel uses the strong JOLT setting from Table~\ref{tab:scheduler_effect}; the right panel uses the matched-detection settings in Table~\ref{tab:inference_comparison}.}
+    \caption{Detection by observed length at $T=0.5$, with thresholds calibrated independently at each length. The left panel uses JOLT with $\lambda=2$ from Table~\ref{tab:scheduler_effect}; the right panel uses the matched-detection settings in Table~\ref{tab:inference_comparison}.}
     \label{fig:prefix_detection}
 \end{figure}

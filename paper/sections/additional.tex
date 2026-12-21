@@ -1,53 +1,56 @@
+This appendix collects the supporting results for Section~\ref{sec:results}: the full detection--quality sweeps and calibration (\ref{sec:full_sweep}), sensitivity to sampling temperature (\ref{sec:temperature_sensitivity}), the order-channel ablation (\ref{sec:scheduler_ablation}), a check of the small-tilt approximation (\ref{sec:small_tilt}), and detection by observed length against dgMARK (\ref{sec:detection_length}).
+
 \subsection{Detection and Quality Across the Full Sweep}
 \label{sec:full_sweep}
-\begin{figure}[H]
+Figure~\ref{fig:strength_sweeps} shows every development configuration behind Figure~\ref{fig:detection_quality}, and Table~\ref{tab:calibration} lists the detection thresholds used throughout.
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/strength_sweeps.pdf}
-    \caption{Full development sweeps for the methods in Figure~\ref{fig:detection_quality}. Faded points show individual configurations and lines connect nondominated configurations.}
+    \caption{Full development sweeps for the methods in Figure~\ref{fig:detection_quality}. (a, b)~Nondominated frontier of each method over the whole quality range; the shaded region is enlarged below. (c, d)~Every configuration in the low-cost region. JOLT is drawn as one line per order strength $\lambda$, and both JOLT and the token-only watermark increase $\delta$ along each line. dgMARK markers show base, 3-beam, and 5-beam decoding.}
     \label{fig:strength_sweeps}
 \end{figure}
 \input{tables/calibration}
 
 \subsection{Effect of Sampling Temperature}
 \label{sec:temperature_sensitivity}
-\begin{figure}[H]
+Figure~\ref{fig:temperature_sensitivity} and Table~\ref{tab:temperature_cost} compare JOLT with JOLT-token at a fixed token bias as the sampling temperature varies.
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/temperature_sensitivity.pdf}
-    \caption{Temperature sensitivity at $\delta=2$, with $\lambda=1$ for JOLT ($n=80$). Commit replacements are relative to confidence-based scheduling.}
+    \caption{Temperature sensitivity at $\delta=2$, with $\lambda=1$ for JOLT ($n=80$). (a)~TPR at calibrated 1\% FPR. (b)~Paired difference in TPR between JOLT and JOLT-token on the same prompts. (c)~Share of commit slots in which JOLT's scheduler replaced the confidence-based choice. Error bars are 95\% confidence intervals. Greedy decoding is set apart from the sampled temperatures.}
     \label{fig:temperature_sensitivity}
 \end{figure}
 \input{tables/temperature_cost}
 
 \subsection{Order-Channel Ablation}
 \label{sec:scheduler_ablation}
-Table~\ref{tab:scheduler_effect} reports TPR at a threshold calibrated to 1\% FPR (observed pilot FPR 2.5\%). In replay, the guided and shuffled schedulers receive the same states and proposals and override the confidence-only choice on the same steps. With $\delta=2$ and $\lambda=2$, guided and shuffled scheduling gain 0.114 and 0.025 expected green pairs per commit over the confidence-only scheduler, respectively.
-
-\paragraph{Small-tilt validation.}
-On 42,000 saved decoding states, the small-tilt formulas overestimate the exact mean order-channel gain and KL by about 1\% at $\beta=0.1$ and 10\% at $\beta=2$ (Figure~\ref{fig:small_tilt_validation}).
-\begin{figure}[H]
+Table~\ref{tab:scheduler_effect} reports TPR at a threshold calibrated to 1\% FPR (observed pilot FPR 2.5\%). In replay, the guided and shuffled schedulers receive the same states and proposals and override the confidence-only choice on the same steps. With $\delta=2$ and $\lambda=2$, guided and shuffled scheduling gain 0.114 and 0.025 expected green pairs per commit over the confidence-only scheduler, respectively. Figure~\ref{fig:scheduler_prefix} scores the three schedulers on the same prompts at each observed length.
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=.85\linewidth]{figures/small_tilt_validation.pdf}
-    \caption{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref{prop:smalltilt}). For each saved state, we hold the proposals and gains $\Delta$ fixed and tilt the confidence reference $\pi_0$ at scheduler temperature $\tau=0.5$ by $e^{\beta\Delta}$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$.}
+    \includegraphics[width=.5\linewidth]{figures/scheduler_prefix.pdf}
+    \caption{Detection by observed length for the three schedulers, using JOLT with $\delta=2$ and $\lambda=2$ at $T=0.5$ (Table~\ref{tab:scheduler_effect}). Each length uses the prompts whose outputs reach that length under all three schedulers, with thresholds calibrated independently at each length. ``Full'' scores each complete output, which has at most 300 tokens (mean 229--256 tokens across schedulers).}
+    \label{fig:scheduler_prefix}
+\end{figure}
+
+\subsection{Validation of the Small-Tilt Approximation}
+\label{sec:small_tilt}
+On 42,000 saved decoding states, the small-tilt formulas overestimate the exact mean order-channel gain and KL by about 1\% at $\beta=0.1$ and 10\% at $\beta=2$ (Figure~\ref{fig:small_tilt_validation}).
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/small_tilt_validation.pdf}
+    \caption{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref{prop:smalltilt}): (a)~mean green-energy gain and (b)~mean order KL. For each saved state, we hold the proposals and gains $\Delta$ fixed and tilt the confidence reference $\pi_0$ at scheduler temperature $\tau=0.5$ by $e^{\beta\Delta}$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$.}
     \label{fig:small_tilt_validation}
 \end{figure}
 
 \subsection{Detection by Observed Length}
 \label{sec:detection_length}
-\begin{figure}[H]
+Figure~\ref{fig:fixed_cohort} compares JOLT with 5-beam dgMARK when only a prefix of each output is observed.
+\begin{figure}[!htbp]
     \centering
-    \begin{subfigure}[t]{.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/scheduler_prefix.pdf}
-        \caption{Scheduling ablation on shared eligible prompts at each length.}
-        \label{fig:scheduler_prefix}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[t]{.48\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/fixed_cohort.pdf}
-        \caption{JOLT and 5-beam dgMARK on the same 140 prompts at every length.}
-        \label{fig:fixed_cohort}
-    \end{subfigure}
-    \caption{Detection by observed length at $T=0.5$, with thresholds calibrated independently at each length. The left panel uses JOLT with $\lambda=2$ from Table~\ref{tab:scheduler_effect}; the right panel uses the matched-detection settings in Table~\ref{tab:inference_comparison}.}
-    \label{fig:prefix_detection}
+    \includegraphics[width=.5\linewidth]{figures/fixed_cohort.pdf}
+    \caption{Detection by observed length for JOLT and 5-beam dgMARK at $T=0.5$, using the matched-detection settings in Table~\ref{tab:inference_comparison}. Both methods are scored on the same 140 prompts at every length, with thresholds calibrated independently at each length.}
+    \label{fig:fixed_cohort}
 \end{figure}
+
+% Place every figure from this appendix before the proofs begin.
+\clearpage

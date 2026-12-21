@@ -8,17 +8,23 @@
 \bibitem[Aaronson(2023)]{aaronson2023watermarking}
 Aaronson, S.
 \newblock Watermarking of large language models.
-\newblock In \emph{Simons Institute Workshop on Large Language Models and Transformers}, 2023.
+\newblock In \emph{Simons Institute Workshop on Large Language Models and
+  Transformers}, 2023.
 
-\bibitem[Arriola et~al.(2025)Arriola, Gokaslan, Chiu, Yang, Qi, Han, Sahoo, and Kuleshov]{arriola2025block}
-Arriola, M., Gokaslan, A., Chiu, J.~T., Yang, Z., Qi, Z., Han, J., Sahoo, S.~S., and Kuleshov, V.
-\newblock Block diffusion: Interpolating between autoregressive and diffusion language models.
+\bibitem[Arriola et~al.(2025)Arriola, Gokaslan, Chiu, Yang, Qi, Han, Sahoo, and
+  Kuleshov]{arriola2025block}
+Arriola, M., Gokaslan, A., Chiu, J.~T., Yang, Z., Qi, Z., Han, J., Sahoo,
+  S.~S., and Kuleshov, V.
+\newblock Block diffusion: Interpolating between autoregressive and diffusion
+  language models.
 \newblock \emph{arXiv preprint arXiv:2503.09573}, 2025.
 
-\bibitem[Chen et~al.(2025)Chen, Wu, Chen, Liu, Guo, and Huang]{chen2025watermark}
+\bibitem[Chen et~al.(2025)Chen, Wu, Chen, Liu, Guo, and
+  Huang]{chen2025watermark}
 Chen, R., Wu, Y., Chen, Y., Liu, C., Guo, J., and Huang, H.
 \newblock A watermark for order-agnostic language models.
-\newblock In \emph{The Thirteenth International Conference on Learning Representations}, 2025.
+\newblock In \emph{The Thirteenth International Conference on Learning
+  Representations}, 2025.
 \newblock URL \url{https://openreview.net/forum?id=Nlm3Xf0W9S}.
 
 \bibitem[Dai \& Le(2015)Dai and Le]{dai2015semi}
@@ -26,14 +32,18 @@ Dai, A.~M. and Le, Q.~V.
 \newblock Semi-supervised sequence learning.
 \newblock \emph{Advances in Neural Information Processing Systems}, 28, 2015.
 
-\bibitem[Dathathri et~al.(2024)Dathathri, See, Ghaisas, Huang, McAdam, Welbl, Bachani, Kaskasoli, Stanforth, Matejovicova, et~al.]{dathathri2024scalable}
-Dathathri, S., See, A., Ghaisas, S., Huang, P.-S., McAdam, R., Welbl, J., Bachani, V., Kaskasoli, A., Stanforth, R., Matejovicova, T., et~al.
+\bibitem[Dathathri et~al.(2024)Dathathri, See, Ghaisas, Huang, McAdam, Welbl,
+  Bachani, Kaskasoli, Stanforth, Matejovicova, et~al.]{dathathri2024scalable}
+Dathathri, S., See, A., Ghaisas, S., Huang, P.-S., McAdam, R., Welbl, J.,
+  Bachani, V., Kaskasoli, A., Stanforth, R., Matejovicova, T., et~al.
 \newblock Scalable watermarking for identifying large language model outputs.
 \newblock \emph{Nature}, 634\penalty0 (8035):\penalty0 818--823, 2024.
 
-\bibitem[Devlin et~al.(2019)Devlin, Chang, Lee, and Toutanova]{devlin2019bertpretrainingdeepbidirectional}
+\bibitem[Devlin et~al.(2019)Devlin, Chang, Lee, and
+  Toutanova]{devlin2019bertpretrainingdeepbidirectional}
 Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K.
-\newblock Bert: Pre-training of deep bidirectional transformers for language understanding, 2019.
+\newblock Bert: Pre-training of deep bidirectional transformers for language
+  understanding, 2019.
 \newblock URL \url{https://arxiv.org/abs/1810.04805}.
 
 \bibitem[Dhariwal \& Nichol(2021)Dhariwal and Nichol]{dhariwal2021diffusion}
@@ -41,23 +51,28 @@ Dhariwal, P. and Nichol, A.
 \newblock Diffusion models beat gans on image synthesis.
 \newblock volume~34, pp.\  8780--8794, 2021.
 
-\bibitem[Fan et~al.(2019)Fan, Jernite, Perez, Grangier, Weston, and Auli]{fan2019eli5}
+\bibitem[Fan et~al.(2019)Fan, Jernite, Perez, Grangier, Weston, and
+  Auli]{fan2019eli5}
 Fan, A., Jernite, Y., Perez, E., Grangier, D., Weston, J., and Auli, M.
 \newblock Eli5: Long form question answering.
 \newblock \emph{arXiv preprint arXiv:1907.09190}, 2019.
 \newblock URL \url{https://arxiv.org/abs/1907.09190}.
 
-\bibitem[Fernandez et~al.(2023)Fernandez, Chaffin, Tit, Chappelier, and Furon]{fernandez2023three}
+\bibitem[Fernandez et~al.(2023)Fernandez, Chaffin, Tit, Chappelier, and
+  Furon]{fernandez2023three}
 Fernandez, P., Chaffin, A., Tit, K., Chappelier, V., and Furon, T.
 \newblock Three bricks to consolidate watermarks for large language models.
 \newblock \emph{arXiv preprint arXiv:2308.00113}, 2023.
 
-\bibitem[Gloaguen et~al.(2025{\natexlab{a}})Gloaguen, Jovanovi{\'c}, Staab, and Vechev]{gloaguen2025blackbox}
+\bibitem[Gloaguen et~al.(2025{\natexlab{a}})Gloaguen, Jovanovi{\'c}, Staab, and
+  Vechev]{gloaguen2025blackbox}
 Gloaguen, T., Jovanovi{\'c}, N., Staab, R., and Vechev, M.
 \newblock Black-box detection of language model watermarks.
-\newblock In \emph{The Thirteenth International Conference on Learning Representations}, 2025{\natexlab{a}}.
+\newblock In \emph{The Thirteenth International Conference on Learning
+  Representations}, 2025{\natexlab{a}}.
 
-\bibitem[Gloaguen et~al.(2025{\natexlab{b}})Gloaguen, Staab, Jovanovi{\'c}, and Vechev]{gloaguen2025dlm}
+\bibitem[Gloaguen et~al.(2025{\natexlab{b}})Gloaguen, Staab, Jovanovi{\'c}, and
+  Vechev]{gloaguen2025dlm}
 Gloaguen, T., Staab, R., Jovanovi{\'c}, N., and Vechev, M.
 \newblock Watermarking diffusion language models.
 \newblock \emph{arXiv preprint arXiv:2509.24368}, 2025{\natexlab{b}}.
@@ -65,7 +80,8 @@ Gloaguen, T., Staab, R., Jovanovi{\'c}, N., and Vechev, M.
 
 \bibitem[{Google DeepMind}(2025)]{google2025gemini}
 {Google DeepMind}.
-\newblock Gemini diffusion: Advancing discrete diffusion for language modeling, 2025.
+\newblock Gemini diffusion: Advancing discrete diffusion for language modeling,
+  2025.
 \newblock URL \url{https://deepmind.google/models/gemini-diffusion/}.
 \newblock Accessed: January 14, 2026.
 
@@ -78,22 +94,29 @@ Grattafiori, A. et~al.
 \bibitem[Hong \& No(2026)Hong and No]{hong2026dgmark}
 Hong, P.~M. and No, A.
 \newblock dg{MARK}: Decoding-guided watermarking for diffusion language models.
-\newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning}, volume 306 of \emph{Proceedings of Machine Learning Research}, pp.\  43681--43705, 2026.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
+  pp.\  43681--43705, 2026.
 
 \bibitem[Kim et~al.(2025)Kim, Shah, Kontonis, Kakade, and Chen]{kim2025train}
 Kim, J., Shah, K., Kontonis, V., Kakade, S., and Chen, S.
-\newblock Train for the worst, plan for the best: Understanding token ordering in masked diffusions.
+\newblock Train for the worst, plan for the best: Understanding token ordering
+  in masked diffusions.
 \newblock \emph{arXiv preprint arXiv:2502.06768}, 2025.
 
-\bibitem[Kirchenbauer et~al.(2023)Kirchenbauer, Geiping, Wen, Katz, Miers, and Goldstein]{kirchenbauer2023watermark}
+\bibitem[Kirchenbauer et~al.(2023)Kirchenbauer, Geiping, Wen, Katz, Miers, and
+  Goldstein]{kirchenbauer2023watermark}
 Kirchenbauer, J., Geiping, J., Wen, Y., Katz, J., Miers, I., and Goldstein, T.
 \newblock A watermark for large language models.
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
 
-\bibitem[Kirchenbauer et~al.(2024)Kirchenbauer, Geiping, Wen, Shu, Saifullah, Kong, Fernando, Saha, Goldblum, and Goldstein]{kirchenbauer2024reliability}
-Kirchenbauer, J., Geiping, J., Wen, Y., Shu, M., Saifullah, K., Kong, K., Fernando, K., Saha, A., Goldblum, M., and Goldstein, T.
+\bibitem[Kirchenbauer et~al.(2024)Kirchenbauer, Geiping, Wen, Shu, Saifullah,
+  Kong, Fernando, Saha, Goldblum, and Goldstein]{kirchenbauer2024reliability}
+Kirchenbauer, J., Geiping, J., Wen, Y., Shu, M., Saifullah, K., Kong, K.,
+  Fernando, K., Saha, A., Goldblum, M., and Goldstein, T.
 \newblock On the reliability of watermarks for large language models.
-\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
 
 \bibitem[Liu et~al.(2024)]{liu2024survey}
 Liu, A. et~al.
@@ -104,7 +127,8 @@ Liu, A. et~al.
 \bibitem[Nichol \& Dhariwal(2021)Nichol and Dhariwal]{nichol2021improved}
 Nichol, A.~Q. and Dhariwal, P.
 \newblock Improved denoising diffusion probabilistic models.
-\newblock In \emph{International Conference on Machine Learning}, pp.\  8162--8171. PMLR, 2021.
+\newblock In \emph{International Conference on Machine Learning}, pp.\
+  8162--8171. PMLR, 2021.
 
 \bibitem[Nie et~al.(2025)]{nie2025large}
 Nie, S. et~al.
@@ -112,15 +136,19 @@ Nie, S. et~al.
 \newblock \emph{arXiv preprint arXiv:2502.09992}, 2025.
 \newblock URL \url{https://arxiv.org/abs/2502.09992}.
 
-\bibitem[Sahoo et~al.(2025)Sahoo, Deschenaux, Gokaslan, Wang, Chiu, and Kuleshov]{sahoo2025diffusion}
-Sahoo, S.~S., Deschenaux, J., Gokaslan, A., Wang, G., Chiu, J., and Kuleshov, V.
+\bibitem[Sahoo et~al.(2025)Sahoo, Deschenaux, Gokaslan, Wang, Chiu, and
+  Kuleshov]{sahoo2025diffusion}
+Sahoo, S.~S., Deschenaux, J., Gokaslan, A., Wang, G., Chiu, J., and Kuleshov,
+  V.
 \newblock The diffusion duality.
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
 
-\bibitem[Shi et~al.(2024)Shi, Han, Wang, Doucet, and Titsias]{shi2024simplified}
+\bibitem[Shi et~al.(2024)Shi, Han, Wang, Doucet, and
+  Titsias]{shi2024simplified}
 Shi, J., Han, K., Wang, Z., Doucet, A., and Titsias, M.
 \newblock Simplified and generalized masked diffusion for discrete data.
-\newblock \emph{Advances in Neural Information Processing Systems}, 37:\penalty0 103131--103167, 2024.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  37:\penalty0 103131--103167, 2024.
 
 \bibitem[Song et~al.(2020)Song, Meng, and Ermon]{song2020denoising}
 Song, J., Meng, C., and Ermon, S.
@@ -129,15 +157,21 @@ Song, J., Meng, C., and Ermon, S.
 
 \bibitem[Tu et~al.(2024)Tu, Sun, Bai, Yu, Hou, and Li]{tu2024waterbench}
 Tu, S., Sun, Y., Bai, Y., Yu, J., Hou, L., and Li, J.
-\newblock {WaterBench}: Towards holistic evaluation of watermarks for large language models.
-\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pp.\  1517--1542, 2024.
+\newblock {WaterBench}: Towards holistic evaluation of watermarks for large
+  language models.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pp.\  1517--1542,
+  2024.
 
-\bibitem[Wen et~al.(2023)Wen, Kirchenbauer, Geiping, and Goldstein]{wen2023treering}
+\bibitem[Wen et~al.(2023)Wen, Kirchenbauer, Geiping, and
+  Goldstein]{wen2023treering}
 Wen, Y., Kirchenbauer, J., Geiping, J., and Goldstein, T.
-\newblock Tree-ring watermarks: Fingerprints for diffusion images that are invisible and robust.
+\newblock Tree-ring watermarks: Fingerprints for diffusion images that are
+  invisible and robust.
 \newblock \emph{arXiv preprint arXiv:2305.20030}, 2023.
 
-\bibitem[Ye et~al.(2025)Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and Kong]{ye2025dream7b}
+\bibitem[Ye et~al.(2025)Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and
+  Kong]{ye2025dream7b}
 Ye, J., Xie, Z., Zheng, L., Gao, J., Wu, Z., Jiang, X., Li, Z., and Kong, L.
 \newblock Dream 7b: Diffusion large language models.
 \newblock \emph{arXiv preprint arXiv:2508.15487}, 2025.

@@ -43,16 +43,20 @@ def main():
         gain.append(gain_by_state.mean())
         kl.append((beta * gain_by_state - np.log(normalizer)).mean())
 
-    fig, (gain_ax, kl_ax) = plt.subplots(1, 2, figsize=(6.4, 2.25), layout="constrained")
-    for ax, exact, approximation, label in [
-        (gain_ax, gain, betas * mean_variance, "Mean green-energy gain"),
-        (kl_ax, kl, 0.5 * betas**2 * mean_variance, "Mean order KL (nats)"),
+    fig, (gain_ax, kl_ax) = plt.subplots(1, 2, figsize=(6.6, 2.4), layout="constrained")
+    for ax, exact, approximation, label, title in [
+        (gain_ax, gain, betas * mean_variance, "Mean green-energy gain", "(a) Order-channel gain"),
+        (kl_ax, kl, 0.5 * betas**2 * mean_variance, "Mean order KL (nats)", "(b) Order-channel KL"),
     ]:
-        ax.plot(betas, exact, color=BLUE, label="Exact tilt")
-        ax.plot(betas, approximation, color=ORANGE, linestyle="--", label="Small-tilt approximation")
-        ax.set(xlabel=r"Tilt strength $\beta$", ylabel=label, xlim=(0, 2))
+        ax.plot(betas, exact, color=BLUE, lw=1.4, label="Exact tilt")
+        ax.plot(betas, approximation, color=ORANGE, lw=1.4, linestyle="--",
+                label="Small-tilt approximation")
+        ax.set(xlabel=r"Tilt strength $\beta$", ylabel=label, xlim=(0, 2), ylim=(0, 0.025))
         ax.set_xticks([0, 0.5, 1, 1.5, 2])
-    gain_ax.legend(frameon=False)
+        ax.set_title(title, fontsize=8)
+        ax.grid(color=".93", lw=.6)
+        ax.set_axisbelow(True)
+    gain_ax.legend(frameon=False, loc="upper left")
     save(fig, "small_tilt_validation")
 
 

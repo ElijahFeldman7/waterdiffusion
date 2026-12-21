@@ -1,74 +1,119 @@
 \subsection{Detection Power}
 
 \begin{proof}[Proof of Proposition~\ref{prop:power}]
-Let $x=\gamma+\eta$ and let $z_\alpha=\Phi^{-1}(1-\alpha)$.
-Under the normal approximation, the detector flags a text when
+Let $x=\gamma+\eta$ and $z_\alpha=\Phi^{-1}(1-\alpha)$.
+
+Under the unwatermarked assumption, $H_0: \mathcal G \sim
+\mathrm{Binomial}(n,\gamma)$. $\mathcal G$ is approximately
+normally distributed with mean $n\gamma$ and variance
+$n\gamma(1-\gamma)$. A piece of text is flagged as watermarked
+at significance level $\alpha$ if
 \[
     \mathcal G > \gamma n+z_\alpha\sqrt{n\gamma(1-\gamma)}.
 \]
-Under the watermarked distribution, $\mathcal G$ has approximate mean $nx$ and variance $nx(1-x)$. Standardizing the inequality gives
+
+Under the watermarked assumption, $H_a: \mathcal G \sim
+\mathrm{Binomial}(n,\gamma+\eta)$. $\mathcal G$ is approximately
+normally distributed with mean $nx$ and variance $nx(1-x)$.
+
+Let $\tau_\alpha=\gamma n+z_\alpha\sqrt{n\gamma(1-\gamma)}$ denote the critical threshold for being flagged as watermarked. Then,
 \begin{align}
     \mathrm{TPR}(\eta)
+    &= \Pr(\mathcal G > \tau_\alpha \mid H_a)\\
+    &= \Pr\left(
+        \frac{\mathcal G-nx}{\sqrt{nx(1-x)}}
+        > \frac{\tau_\alpha-nx}{\sqrt{nx(1-x)}}
+        \,\middle|\, H_a\right)\\
     &\approx 1-\Phi\left(
-        \frac{\gamma n+z_\alpha\sqrt{n\gamma(1-\gamma)}-nx}
-        {\sqrt{nx(1-x)}}\right)\\
-    &=\Phi\left(
+        \frac{\tau_\alpha-nx}{\sqrt{nx(1-x)}}\right)\\
+    &= 1-\Phi\left(
+        \frac{z_\alpha\sqrt{\gamma(1-\gamma)}-\eta\sqrt n}
+        {\sqrt{x(1-x)}}\right)\\
+    &= \Phi\left(
         \frac{\eta\sqrt n-z_\alpha\sqrt{\gamma(1-\gamma)}}
-        {\sqrt{(\gamma+\eta)(1-\gamma-\eta)}}\right).
+        {\sqrt{(\gamma+\eta)(1-\gamma-\eta)}}\right),
 \end{align}
+where the last equality follows from $1-\Phi(t)=\Phi(-t)$.
 \end{proof}
 
 \subsection{Trajectory KL Decomposition}
 
 \begin{proof}[Proof of Theorem~\ref{thm:trajectory}]
-Each trajectory $\xi$ maps to a single response $\omega(\xi)$.
-The probability of a response is the sum of the probabilities of all trajectories that produce it. By the log-sum inequality,
+Let $\Xi_\omega$ denote the set of all trajectories that produce
+$\omega$. By the log-sum inequality,
 \begin{align}
     \mathrm{KL}(Q_\omega\|P_{\tau,\omega})
-    &\le \mathrm{KL}(Q\|P_\tau)
-    =\mathbb E_Q\left[\log\frac{Q(\xi)}{P_\tau(\xi)}\right].
+    &\le\sum_\omega\sum_{\xi\in\Xi_\omega}
+        Q(\xi)\log\frac{Q(\xi)}{P_\tau(\xi)}\\
+    &=\mathrm{KL}(Q\|P_\tau).
 \end{align}
-Let $H_n$ be the trajectory up to step $n$, before drawing the proposals $v^{(n)}$. Using the factorization of the trajectory distributions, we can write
+
+Let $H_n$ be the collection of all proposals and scheduling
+decisions before step $n$. Let
+\[
+    \pi^{(n)}(S)=\pi(S\mid H_n,v^{(n)}),
+    \qquad
+    \pi_{0,\tau}^{(n)}(S)=\pi_{0,\tau}(S\mid H_n,v^{(n)}).
+\]
+By the conditional independence of proposals given $H_n$
+and Equation~(3),
 \begin{equation}
-    \log\frac{Q(\xi)}{P_\tau(\xi)}
-    =\sum_{n=0}^{N-1}\left[
-      \sum_{t\in M_n}\log\frac{q_t^{(n)}(v_t^{(n)})}{p_t^{(n)}(v_t^{(n)})}
-      +\log\frac{\pi(S_n\mid H_n,v^{(n)})}
-                      {\pi_{0,\tau}(S_n\mid H_n,v^{(n)})}
+    \mathrm{KL}(Q\|P_\tau)
+    =\sum_{n=0}^{N-1}\mathbb E_Q\left[
+        \sum_{t\in M_n}
+        \log\frac{q_t^{(n)}(v_t^{(n)})}
+                 {p_t^{(n)}(v_t^{(n)})}
+        +\log\frac{\pi^{(n)}(S_n)}
+                  {\pi_{0,\tau}^{(n)}(S_n)}
     \right].
 \end{equation}
-Conditioning on $H_n$, the expected log ratio of the token distributions is
+
+\textbf{Token channel.}
+Given $H_n$, the watermarked decoder proposes tokens
+$v_t^{(n)}$ from $q_t^{(n)}$. 
 \begin{equation}
-    \mathbb E_Q\left[\left.
-        \log\frac{q_t^{(n)}(v_t^{(n)})}{p_t^{(n)}(v_t^{(n)})}
+    \mathbb E_Q\left[
+        \left.\log\frac{q_t^{(n)}(v_t^{(n)})}
+                       {p_t^{(n)}(v_t^{(n)})}
         \right|H_n\right]
-    =\sum_v q_t^{(n)}(v)\log\frac{q_t^{(n)}(v)}{p_t^{(n)}(v)}
     =\mathrm{KL}(q_t^{(n)}\|p_t^{(n)}).
 \end{equation}
-Similarly, conditioning on both $H_n$ and $v^{(n)}$ gives
+
+\textbf{Order channel.}
+Given $H_n$ and $v^{(n)}$, the watermarked unmasking scheduler selects $S_n$, the positions to unmask, from $\pi^{(n)}$.
 \begin{equation}
-    \mathbb E_Q\left[\left.
-        \log\frac{\pi(S_n\mid H_n,v^{(n)})}
-                  {\pi_{0,\tau}(S_n\mid H_n,v^{(n)})}
+    \mathbb E_Q\left[
+        \left.\log\frac{\pi^{(n)}(S_n)}
+                       {\pi_{0,\tau}^{(n)}(S_n)}
         \right|H_n,v^{(n)}\right]
-    =\mathrm{KL}(\pi\|\pi_{0,\tau}).
+    =\mathrm{KL}(\pi^{(n)}\|\pi_{0,\tau}^{(n)}).
 \end{equation}
-Taking the expectation over the conditioning variables gives the sum of the token and order KL terms at each step.
+
+Applying the law of total expectation to both terms gives
+\begin{align}
+    \mathrm{KL}(Q_\omega\|P_{\tau,\omega})
+    &\le\mathrm{KL}(Q\|P_\tau)\\
+    &=\sum_{n=0}^{N-1}\mathbb E_Q\left[
+        \sum_{t\in M_n}\mathrm{KL}(q_t^{(n)}\|p_t^{(n)})
+        +\mathrm{KL}(\pi^{(n)}\|\pi_{0,\tau}^{(n)})
+    \right].
+\end{align}
 \end{proof}
+
 
 \subsection{Optimizing the Token and Order Channels}
 
-At a fixed step, let $d_t$ be the change in belief at position $t$. Expanding the green energy gives
+Let $d_t$ denote the change in the model's belief at position $t$ at a fixed denoising step. Then, 
 \begin{equation}
     J(b+d)-J(b)=\sum_t\langle d_t,a_t\rangle
         +\sum_{t\in R}d_{t-1}^TGd_t,
     \qquad
     a_t=G^Tb_{t-1}+Gb_{t+1},
 \end{equation}
-where we omit the corresponding term of $a_t$ if its pair is outside $R$. The second sum is the interaction between changes at adjacent positions. Dropping this quadratic term gives the first-order approximation used for the token channel.
+where only pairs in $R$ contribute to $a_t$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:token}]
-For a single position, the linearized gain from replacing $b_t$ by $q_t$ is $\langle q_t-b_t,a_t\rangle$. The term involving $b_t$ is constant, so for $\delta>0$ we maximize
+For a single position, the linearized gain from replacing $b_t$ by $q_t$ is $\langle q_t-b_t,a_t\rangle$. $a_t$ and $b_t$ are fixed, so for $\delta > 0$, we maximize
 \begin{equation}
     f(q_t)=\langle q_t,a_t\rangle
         -\frac{1}{\delta}\mathrm{KL}(q_t\|p_t).
@@ -77,7 +122,7 @@ Define $Z_t=\sum_v p_t(v)e^{\delta a_t(v)}$ and
 \(
     q_t^*(v)=p_t(v)e^{\delta a_t(v)}/Z_t.
 \)
-Since $\log(q_t^*(v)/p_t(v))=\delta a_t(v)-\log Z_t$, we can rewrite the objective as
+Since $\log(q_t^*(v)/p_t(v))=\delta a_t(v)-\log Z_t$, the objective function can be reformulated as: 
 \begin{align}
     f(q_t)
     &=\frac{1}{\delta}\sum_v q_t(v)
@@ -86,21 +131,21 @@ Since $\log(q_t^*(v)/p_t(v))=\delta a_t(v)-\log Z_t$, we can rewrite the objecti
     &=\frac{\log Z_t}{\delta}
          -\frac{1}{\delta}\mathrm{KL}(q_t\|q_t^*).
 \end{align}
-The KL divergence is nonnegative and is zero only when $q_t=q_t^*$. Thus the unique maximizer is $q_t^*$ on the support of $p_t$. This is equivalent to adding $\delta a_t(v)$ to the model's logits.
+The KL divergence is nonnegative and equals zero only when $q_t=q_t^*$. Thus, $q_t^*$ is the unique value that maximizes $f(q_t)$, and this maximum can be achieved by adding $\delta a_t(v)$ to each token's logit before applying softmax.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:order}]
-Fix the proposals and beliefs. When only position $t$ is committed, $d_t=e_{v_t}-b_t$ and all other changes in belief are zero. The interaction term vanishes, so the gain is exactly
+Since $d_t=e_{v_t}-b_t$ and $d_s=0$ for all $s\neq t$, the quadratic term $\sum_{s\in R}d_{s-1}^TGd_s$ in the green energy formula is zero. Therefore, the change in green energy is:   
 \begin{equation}
     \Delta_t=\langle e_{v_t}-b_t,a_t\rangle
         =a_t(v_t)-\sum_v b_t(v)a_t(v).
 \end{equation}
-The scheduling objective is
+The watermarked scheduler aims to maximize the expected green energy gain while including a KL penalty term. 
 \begin{equation}
     \max_\pi\left(\sum_{t\in M_n}\pi(t)\Delta_t
         -\frac{1}{\delta}\mathrm{KL}(\pi\|\pi_{0,\tau})\right).
 \end{equation}
-This has the same form as the token objective, with $\Delta_t$ as the reward and $\pi_{0,\tau}$ as the base distribution. By the preceding proof,
+Applying Theorem~\ref{thm:token} with reward $\Delta_t$ and base distribution $\pi_{0,\tau}(t)\propto e^{u_t/\tau}$ yields
 \begin{align}
     \pi^*(t)
     &=\frac{\pi_{0,\tau}(t)e^{\delta\Delta_t}}
@@ -108,39 +153,41 @@ This has the same form as the token objective, with $\Delta_t$ as the reward and
     &=\frac{e^{(u_t+\tau\delta\Delta_t)/\tau}}
              {\sum_{s\in M_n}e^{(u_s+\tau\delta\Delta_s)/\tau}}.
 \end{align}
-Letting $\lambda=\tau\delta$ gives the order tilt.
+Therefore, the optimal scheduler adds $\lambda\Delta_t$ to each position's confidence score $u_t$, where $\lambda=\tau\delta$.
 \end{proof}
 
-If several positions are committed in one step, the total gain also includes the interaction term above for each adjacent pair of commits. The deterministic top-$k_n$ scheduler uses the individual gains as an approximation.
 
 \subsection{Watermark Signal from Each Channel}
 
 \begin{proof}[Proof of Proposition~\ref{prop:smalltilt}]
-Let $\psi(\delta)=\log\sum_v r(v)e^{\delta f(v)}$ be the log normalizing constant of the tilt. Differentiating gives
+Let $\psi(\delta)=\log\sum_v r(v)e^{\delta f(v)}$. Then, 
 \begin{equation}
     \psi'(\delta)=\mathbb E_{r_\delta}[f],
     \qquad
     \psi''(\delta)=\mathrm{Var}_{r_\delta}(f).
 \end{equation}
-Since $r_0=r$ and $\psi(0)=0$, the Taylor expansions are
+Since $r_0=r$ and $\psi(0)=0$, the Taylor series for $\psi(\delta)$ and $\psi'(\delta)$ can be written out as below: 
 \begin{align}
     \psi(\delta)&=\delta\mathbb E_r[f]
         +\frac{\delta^2}{2}\mathrm{Var}_r(f)+O(\delta^3),\\
     \psi'(\delta)&=\mathbb E_r[f]
         +\delta\mathrm{Var}_r(f)+O(\delta^2).
 \end{align}
-The second expansion gives the expected gain. Using
-$\log(r_\delta(v)/r(v))=\delta f(v)-\psi(\delta)$,
-we also get
+The second Taylor expansion gives the expected gain.
 \begin{align}
     \mathrm{KL}(r_\delta\|r)
+    &=\sum_v r_\delta(v)\log\frac{r_\delta(v)}{r(v)}\\
+    &=\sum_v r_\delta(v)\left[\delta f(v)-\psi(\delta)\right]\\
     &=\delta\psi'(\delta)-\psi(\delta)\\
     &=\frac{\delta^2}{2}\mathrm{Var}_r(f)+O(\delta^3).
 \end{align}
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:value}]
-Let $\delta_t$ and $\delta_o$ denote the token and order tilt strengths in KL units. By Proposition~\ref{prop:smalltilt}, the leading-order optimization is
+Let $\delta_t$ and $\delta_o$ denote the token and order tilt
+strengths, respectively. Using the Taylor Series from
+Proposition~\ref{prop:smalltilt}, we aim to maximize the expected
+green energy gain under a KL budget of $\varepsilon$:
 \begin{equation}
     \max_{\delta_t,\delta_o\ge 0}\ 
       \delta_t V_{\mathrm{tok}}+\delta_o V_{\mathrm{ord}}
@@ -148,19 +195,27 @@ Let $\delta_t$ and $\delta_o$ denote the token and order tilt strengths in KL un
       \frac{1}{2}\left(\delta_t^2 V_{\mathrm{tok}}
          +\delta_o^2 V_{\mathrm{ord}}\right)\le\varepsilon.
 \end{equation}
-By the Cauchy--Schwarz inequality,
-\begin{align}
+From the Cauchy--Schwarz inequality,
+\begin{equation}
     (\delta_t V_{\mathrm{tok}}+\delta_o V_{\mathrm{ord}})^2
-    &\le (\delta_t^2 V_{\mathrm{tok}}+\delta_o^2 V_{\mathrm{ord}})
-         (V_{\mathrm{tok}}+V_{\mathrm{ord}})\\
-    &\le 2\varepsilon(V_{\mathrm{tok}}+V_{\mathrm{ord}}).
-\end{align}
-When the total variance is positive, equality is attained by using the same tilt strength in both channels,
+    \le (\delta_t^2 V_{\mathrm{tok}}+\delta_o^2 V_{\mathrm{ord}})
+        (V_{\mathrm{tok}}+V_{\mathrm{ord}}).
+\end{equation}
+Substituting the KL constraint gives
+\begin{equation}
+    (\delta_t V_{\mathrm{tok}}+\delta_o V_{\mathrm{ord}})^2
+    \le 2\varepsilon(V_{\mathrm{tok}}+V_{\mathrm{ord}}).
+\end{equation}
+Setting $\delta_t=\delta_o$ gives the equality case in the Cauchy--Schwarz
+inequality. We also use the full KL budget to maximize the expected green energy gain. 
+To satisfy both conditions when $V_{\mathrm{tok}}+V_{\mathrm{ord}}>0$, 
 \begin{equation}
     \delta_t=\delta_o=\sqrt{\frac{2\varepsilon}
         {V_{\mathrm{tok}}+V_{\mathrm{ord}}}}.
 \end{equation}
-Thus the maximum of the leading-order gain is
-$\sqrt{2\varepsilon(V_{\mathrm{tok}}+V_{\mathrm{ord}})}$.
-Setting $V_{\mathrm{ord}}=0$ gives the token-only result. If both variances are zero, the fixed rewards are constant on their respective supports and neither tilt provides a gain.
+Substituting these values into the Taylor approximation of the objective function maximizes the expected green energy gain. 
+\begin{equation}
+    \sqrt{2\varepsilon(V_{\mathrm{tok}}+V_{\mathrm{ord}})}.
+\end{equation}
+Setting $V_{\mathrm{ord}}=0$ gives the token-only gain $\sqrt{2\varepsilon V_{\mathrm{tok}}}$. If $V_{\mathrm{tok}}=V_{\mathrm{ord}}=0$, the gain is zero.
 \end{proof}

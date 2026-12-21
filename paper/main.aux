@@ -69,18 +69,16 @@
 \bibstyle{icml2026}
 \newlabel{sec:additional_results}{{A}{10}{Impact Statement}{appendix.A}{}}
 \newlabel{sec:full_sweep}{{A.1}{10}{Impact Statement}{subsection.A.1}{}}
-\newlabel{fig:strength_sweeps}{{3}{10}{Full development sweeps for the methods in Figure~\ref {fig:detection_quality}. Faded points show individual configurations and lines connect nondominated configurations}{figure.caption.8}{}}
+\newlabel{fig:strength_sweeps}{{3}{10}{Full development sweeps for the methods in Figure~\ref {fig:detection_quality}. (a, b)~Nondominated frontier of each method over the whole quality range; the shaded region is enlarged below. (c, d)~Every configuration in the low-cost region. JOLT is drawn as one line per order strength $\lambda $, and both JOLT and the token-only watermark increase $\delta $ along each line. dgMARK markers show base, 3-beam, and 5-beam decoding}{figure.caption.8}{}}
 \newlabel{tab:calibration}{{4}{10}{Thresholds calibrated on 400 unwatermarked prompts at each temperature, with observed FPR on 200 development prompts. Green-list thresholds are $-\log _{10}p$; dgMARK thresholds are parity-match rates}{table.caption.9}{}}
-\newlabel{sec:temperature_sensitivity}{{A.2}{10}{Impact Statement}{subsection.A.2}{}}
-\newlabel{fig:temperature_sensitivity}{{4}{10}{Temperature sensitivity at $\delta =2$, with $\lambda =1$ for JOLT ($n=80$). Commit replacements are relative to confidence-based scheduling}{figure.caption.10}{}}
+\newlabel{sec:temperature_sensitivity}{{A.2}{11}{Impact Statement}{subsection.A.2}{}}
+\newlabel{fig:temperature_sensitivity}{{4}{11}{Temperature sensitivity at $\delta =2$, with $\lambda =1$ for JOLT ($n=80$). (a)~TPR at calibrated 1\% FPR. (b)~Paired difference in TPR between JOLT and JOLT-token on the same prompts. (c)~Share of commit slots in which JOLT's scheduler replaced the confidence-based choice. Error bars are 95\% confidence intervals. Greedy decoding is set apart from the sampled temperatures}{figure.caption.10}{}}
 \newlabel{tab:temperature_cost}{{5}{11}{Change in log perplexity relative to unwatermarked text at each temperature, using the settings in Figure~\ref {fig:temperature_sensitivity}}{table.caption.11}{}}
 \newlabel{sec:scheduler_ablation}{{A.3}{11}{Impact Statement}{subsection.A.3}{}}
-\newlabel{fig:small_tilt_validation}{{5}{11}{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref {prop:smalltilt}). For each saved state, we hold the proposals and gains $\Delta $ fixed and tilt the confidence reference $\pi _0$ at scheduler temperature $\tau =0.5$ by $e^{\beta \Delta }$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$}{figure.caption.12}{}}
-\newlabel{sec:detection_length}{{A.4}{11}{Impact Statement}{subsection.A.4}{}}
-\newlabel{fig:scheduler_prefix}{{6a}{11}{Scheduling ablation on shared eligible prompts at each length}{figure.caption.13}{}}
-\newlabel{sub@fig:scheduler_prefix}{{a}{11}{Scheduling ablation on shared eligible prompts at each length}{figure.caption.13}{}}
-\newlabel{fig:fixed_cohort}{{6b}{11}{JOLT and 5-beam dgMARK on the same 140 prompts at every length}{figure.caption.13}{}}
-\newlabel{sub@fig:fixed_cohort}{{b}{11}{JOLT and 5-beam dgMARK on the same 140 prompts at every length}{figure.caption.13}{}}
-\newlabel{fig:prefix_detection}{{6}{11}{Detection by observed length at $T=0.5$, with thresholds calibrated independently at each length. The left panel uses JOLT with $\lambda =2$ from Table~\ref {tab:scheduler_effect}; the right panel uses the matched-detection settings in Table~\ref {tab:inference_comparison}}{figure.caption.13}{}}
-\newlabel{sec:proofs}{{B}{12}{Impact Statement}{appendix.B}{}}
-\gdef \@abspage@last{14}
+\newlabel{sec:small_tilt}{{A.4}{11}{Impact Statement}{subsection.A.4}{}}
+\newlabel{sec:detection_length}{{A.5}{11}{Impact Statement}{subsection.A.5}{}}
+\newlabel{fig:scheduler_prefix}{{5}{12}{Detection by observed length for the three schedulers, using JOLT with $\delta =2$ and $\lambda =2$ at $T=0.5$ (Table~\ref {tab:scheduler_effect}). Each length uses the prompts whose outputs reach that length under all three schedulers, with thresholds calibrated independently at each length. ``Full'' scores each complete output, which has at most 300 tokens (mean 229--256 tokens across schedulers)}{figure.caption.12}{}}
+\newlabel{fig:small_tilt_validation}{{6}{12}{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref {prop:smalltilt}): (a)~mean green-energy gain and (b)~mean order KL. For each saved state, we hold the proposals and gains $\Delta $ fixed and tilt the confidence reference $\pi _0$ at scheduler temperature $\tau =0.5$ by $e^{\beta \Delta }$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$}{figure.caption.13}{}}
+\newlabel{fig:fixed_cohort}{{7}{12}{Detection by observed length for JOLT and 5-beam dgMARK at $T=0.5$, using the matched-detection settings in Table~\ref {tab:inference_comparison}. Both methods are scored on the same 140 prompts at every length, with thresholds calibrated independently at each length}{figure.caption.14}{}}
+\newlabel{sec:proofs}{{B}{13}{Impact Statement}{appendix.B}{}}
+\gdef \@abspage@last{15}

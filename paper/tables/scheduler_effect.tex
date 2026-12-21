@@ -1,17 +1,19 @@
 \begin{table}[H]
 \centering
-\caption{Guided and shuffled TPR at $T=0.5$ ($n=80$).}
+\caption{Guided and shuffled scheduling at $T=0.5$ ($n=80$). Replay reports the shared override rate and the guided minus shuffled green-energy gain per commit.}
 \label{tab:scheduler_effect}
 \small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Configuration & Guided TPR (\%) & Shuffled TPR (\%) \\
+& \multicolumn{2}{c}{TPR (\%)} & \multicolumn{2}{c}{Same-state replay} \\
+\cmidrule(lr){2-3} \cmidrule(l){4-5}
+Configuration & Guided & Shuffled & Override (\%) & Gain diff. \\
 \midrule
-Order-only, weak & 12.5 & 6.3 \\
-Order-only, strong & 33.8 & 12.5 \\
-JOLT, weak & 46.3 & 28.8 \\
-JOLT, strong & 90.0 & 41.3 \\
+Order-only, weak & 12.5 & 6.3 & 7.9 & +0.0215 \\
+Order-only, strong & 33.8 & 12.5 & 19.8 & +0.0857 \\
+JOLT, weak & 46.3 & 28.8 & 7.6 & +0.0217 \\
+JOLT, strong & 90.0 & 41.3 & 20.2 & +0.0885 \\
 \bottomrule
 \end{tabular}
 \end{table}

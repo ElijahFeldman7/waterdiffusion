@@ -2,7 +2,7 @@ PWD /Users/eli/research/waterdiffusion/paper
 INPUT /usr/local/texlive/2026/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT main.tex
+INPUT /Users/eli/research/waterdiffusion/paper/main.tex
 OUTPUT main.log
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls
@@ -490,11 +490,11 @@ INPUT ./tables/temperature_cost.tex
 INPUT ./tables/temperature_cost.tex
 INPUT ./tables/temperature_cost.tex
 INPUT tables/temperature_cost.tex
-INPUT ./figures/scheduler_diagnostics.pdf
-INPUT ./figures/scheduler_diagnostics.pdf
-INPUT ./figures/scheduler_diagnostics.pdf
-INPUT ./figures/scheduler_diagnostics.pdf
-INPUT ./figures/scheduler_diagnostics.pdf
+INPUT ./figures/small_tilt_validation.pdf
+INPUT ./figures/small_tilt_validation.pdf
+INPUT ./figures/small_tilt_validation.pdf
+INPUT ./figures/small_tilt_validation.pdf
+INPUT ./figures/small_tilt_validation.pdf
 INPUT ./figures/scheduler_prefix.pdf
 INPUT ./figures/scheduler_prefix.pdf
 INPUT ./figures/scheduler_prefix.pdf

@@ -16,7 +16,7 @@ Current methods watermark either on token distribution or unmasking order, not b
 \textbf{Main Contributions} Our main contributions are:
 \begin{itemize}
    \item We decompose the decoding trajectory into token and order channels, deriving the selection of locally optimal perturbations and characterize the watermark signal obtainable from the order channel.
-   \item We introduce JOLT, a watermarking algorithm that perturbs token logits and unmasking order. Our scheduler prioritizes positions based on the expected green-token boost from committing their predictions.
+   \item We introduce JOLT, which perturbs token logits and unmasking order. Given the tilted proposals, its scheduler exactly solves a local KL-divergence constraint for choosing the next position to unmask.
    \item We compare JOLT against both Gloaguen et al. and dgMARK algorithms on LLaDA-8B under the same benchmarks, green list, and detector. JOLT matches the detection rate of DLM-KGW with an 83.3\% reduction in log-perplexity increase, and matches 5-beam dgMARK at 97.5\% TPR with comparable perplexity and 66.8\% lower inference time at 1\% FPR. (Section~\ref{sec:results}).
 \end{itemize}
 

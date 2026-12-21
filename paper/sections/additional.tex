@@ -20,12 +20,15 @@
 
 \subsection{Order-Channel Ablation}
 \label{sec:scheduler_ablation}
-The table reports TPR at a threshold calibrated to 1\% FPR (observed pilot FPR 2.5\%).
+Table~\ref{tab:scheduler_effect} reports TPR at a threshold calibrated to 1\% FPR (observed pilot FPR 2.5\%). In replay, the guided and shuffled schedulers receive the same states and proposals and override the confidence-only choice on the same steps. With $\delta=2$ and $\lambda=2$, guided and shuffled scheduling gain 0.114 and 0.025 expected green pairs per commit over the confidence-only scheduler, respectively.
+
+\paragraph{Small-tilt validation.}
+On 42,000 saved decoding states, the small-tilt formulas overestimate the exact mean order-channel gain and KL by about 1\% at $\beta=0.1$ and 10\% at $\beta=2$ (Figure~\ref{fig:small_tilt_validation}).
 \begin{figure}[H]
     \centering
-    \includegraphics[width=.9\linewidth]{figures/scheduler_diagnostics.pdf}
-    \caption{Green-energy gain over confidence-based scheduling by decoding phase for JOLT ($\lambda=2$) in Table~\ref{tab:scheduler_effect}.}
-    \label{fig:scheduler_diagnostics}
+    \includegraphics[width=.85\linewidth]{figures/small_tilt_validation.pdf}
+    \caption{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref{prop:smalltilt}). For each saved state, we hold the proposals and gains $\Delta$ fixed and tilt the confidence reference $\pi_0$ at scheduler temperature $\tau=0.5$ by $e^{\beta\Delta}$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$.}
+    \label{fig:small_tilt_validation}
 \end{figure}
 
 \subsection{Detection by Observed Length}

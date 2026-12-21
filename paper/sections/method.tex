@@ -113,6 +113,8 @@ and
 \end{equation}
 \end{proposition}
 
+Figure~\ref{fig:small_tilt_validation} compares these approximations with exact order-channel gain and KL on saved decoding states.
+
 We define the variance of the token and order channels
 as
 \begin{equation}
@@ -166,3 +168,9 @@ In practice, we retain the deterministic selection of the original decoder and t
 
 The scheduler then computes the gain of commiting each proposal $v_t$. It compares the expected green count when position $t$ is fixed to $v_t$, comparing this to when the token is averaged over the current tilted belief. The beliefs at the other positions are fixed. We add the estimated gain to the proposal's log confidence, which gives each position a score of $u_t + \lambda \Delta_t$, where $\Delta_t$ is the gain of commiting a proposal. The scheduler commits the $k_n$ highest scoring proposals and will discard the rest, then at the next decoding step the model makes the proposals again with the newly commited tokens as context.
 
+For the one-commit setting used in our experiments, this rule solves a local constraint on the KL divergence. Here, $u_t$ is the log confidence from the tilted logits. Given the proposals, define a confidence-only reference $\rho_\tau(t)\propto e^{u_t/\tau}$ for $\tau>0$. For $\lambda>0$, the scheduler solves
+\begin{equation}
+    \max_{t\in M_n}\left\{\Delta_t -
+    \frac{\tau}{\lambda}\mathrm{KL}(e_t\|\rho_\tau)\right\},
+\end{equation}
+where $e_t$ places all probability on committing position $t$. Since $\mathrm{KL}(e_t\|\rho_\tau)=-\log\rho_\tau(t)$, this is equivalent to maximizing $u_t+\lambda\Delta_t$.

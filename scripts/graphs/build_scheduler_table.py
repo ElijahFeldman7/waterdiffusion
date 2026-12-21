@@ -4,52 +4,46 @@ from decimal import Decimal, ROUND_HALF_UP
 from paper_style import SCHED, TABLES, pd
 
 
-def percent(value, *, signed=False):
+def percent(value):
     rounded = (Decimal(str(value)) * 100).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-    return f"{rounded:+}" if signed else str(rounded)
+    return str(rounded)
 
 
 def main():
     summary = pd.read_csv(SCHED / "summary.csv").set_index("method")
-    replay = pd.read_csv(SCHED / "replay_per_prompt.csv")
+    replay = pd.read_csv(SCHED / "replay_summary.csv")
     replay = replay[replay.phase_scope == "phase"]
-    replay_summary = pd.read_csv(SCHED / "replay_summary.csv")
-    replay_summary = replay_summary[replay_summary.phase_scope == "phase"]
+    replay = replay.groupby(["delta", "arm"])[["slots", "replaced", "energy_vs_confidence"]].sum()
     rows = [
-        r"\begin{tabular}{@{}lrrrrrr@{}}",
+        r"\begin{table}[H]",
+        r"\centering",
+        r"\caption{Guided and shuffled scheduling at $T=0.5$ ($n=80$). Replay reports the shared override rate and the guided minus shuffled green-energy gain per commit.}",
+        r"\label{tab:scheduler_effect}",
+        r"\small",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular}{@{}lrrrr@{}}",
         r"\toprule",
-        r"& \multicolumn{2}{c}{Score-guided} & \multicolumn{2}{c}{Shuffled} & \multicolumn{2}{c}{Same-state replay} \\",
-        r"\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}",
-        r"Method & TPR (\%) & $\Delta\log\mathrm{PPL}$ & TPR (\%) & $\Delta\log\mathrm{PPL}$ & Replaced (\%) & $\Delta$Energy \\",
+        r"& \multicolumn{2}{c}{TPR (\%)} & \multicolumn{2}{c}{Same-state replay} \\",
+        r"\cmidrule(lr){2-3} \cmidrule(l){4-5}",
+        r"Configuration & Guided & Shuffled & Override (\%) & Gain diff. \\",
         r"\midrule",
     ]
     for delta, strength in [(0, 1), (0, 2), (2, 1), (2, 2)]:
         guided = f"joint:delta=2,order={strength}" if delta else f"order:order={strength}"
         shuffled = guided + ",shuffle=1"
-        group = replay[replay.delta == delta].groupby(["pid", "arm"])[["slots", "energy_vs_confidence"]].sum()
-        gain = (group.energy_vs_confidence / group.slots).unstack()
-        diff = gain[f"order_{strength}"] - gain[f"shuffled_{strength}"]
-        replay_arm = replay_summary[(replay_summary.delta == delta) & (replay_summary.arm == f"order_{strength}")]
-        replacement = 100 * replay_arm.replaced.sum() / replay_arm.slots.sum()
+        guided_replay = replay.loc[(delta, f"order_{strength}")]
+        shuffled_replay = replay.loc[(delta, f"shuffled_{strength}")]
+        if (guided_replay.slots, guided_replay.replaced) != (shuffled_replay.slots, shuffled_replay.replaced):
+            raise ValueError("Guided and shuffled replay must match override counts")
+        replacement = 100 * guided_replay.replaced / guided_replay.slots
+        gain_diff = (guided_replay.energy_vs_confidence - shuffled_replay.energy_vs_confidence) / guided_replay.slots
         method = "JOLT" if delta else "Order-only"
         intensity = "weak" if strength == 1 else "strong"
-        guided_tpr = percent(summary.at[guided, "tpr"])
-        shuffled_tpr = percent(summary.at[shuffled, "tpr"])
-        guided_cost = f'{summary.at[guided, "dlog_ppl"]:.3f}'
-        shuffled_cost = f'{summary.at[shuffled, "dlog_ppl"]:.3f}'
-        if float(guided_tpr) >= float(shuffled_tpr):
-            guided_tpr = r"\textbf{" + guided_tpr + "}"
-        else:
-            shuffled_tpr = r"\textbf{" + shuffled_tpr + "}"
-        if float(guided_cost) <= float(shuffled_cost):
-            guided_cost = r"\textbf{" + guided_cost + "}"
-        else:
-            shuffled_cost = r"\textbf{" + shuffled_cost + "}"
         rows.append(" & ".join([
-            f"{method} ({intensity})", guided_tpr, guided_cost, shuffled_tpr, shuffled_cost,
-            f"{replacement:.1f}", f"{diff.mean():+.4f}",
+            f"{method}, {intensity}", percent(summary.at[guided, "tpr"]), percent(summary.at[shuffled, "tpr"]),
+            f"{replacement:.1f}", f"{gain_diff:+.4f}",
         ]) + r" \\")
-    rows.extend([r"\bottomrule", r"\end{tabular}"])
+    rows.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}"])
     (TABLES / "scheduler_effect.tex").write_text("\n".join(rows) + "\n")
 
 

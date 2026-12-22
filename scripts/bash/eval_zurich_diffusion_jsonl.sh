@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=water-diffusion-zurich
-#SBATCH --output=slurm_logs/%x-%A_%a.out
-#SBATCH --error=slurm_logs/%x-%A_%a.err
+#SBATCH --output=runs/slurm_logs/%x-%A_%a.out
+#SBATCH --error=runs/slurm_logs/%x-%A_%a.err
 #SBATCH --partition=contrib-gpuq
 #SBATCH --qos=gpu
 #SBATCH --nodes=1
@@ -29,7 +29,7 @@ NUM_SHARDS="${NUM_SHARDS:-3}"
 RUN_DIR="${PROJECT_DIR}/runs/remask_eval_${SLURM_ARRAY_JOB_ID}"
 
 mkdir -p "${RUN_DIR}"
-mkdir -p "${PROJECT_DIR}/slurm_logs"
+mkdir -p "${PROJECT_DIR}/runs/slurm_logs"
 
 echo "Job started on $(date)"
 echo "Job ID: ${SLURM_JOB_ID}"

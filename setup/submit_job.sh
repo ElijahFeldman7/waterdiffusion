@@ -1,8 +1,8 @@
 #!/bin/bash
 
 #SBATCH --job-name=water-diffusion
-#SBATCH --output=slurm_logs/%x-%j.out
-#SBATCH --error=slurm_logs/%x-%j.err
+#SBATCH --output=runs/slurm_logs/%x-%j.out
+#SBATCH --error=runs/slurm_logs/%x-%j.err
 #SBATCH --partition=gpuq
 #SBATCH --qos=gpu
 #SBATCH --nodes=1

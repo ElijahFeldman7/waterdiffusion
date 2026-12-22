@@ -2,8 +2,8 @@
 # Oracle PPL + summary for a finished joint_cmp run.
 #   sbatch --dependency=afterok:<ARRAY_JOB_ID> scripts/bash/run_joint_compare_post.sh runs/joint_cmp_T0.5_<ARRAY_JOB_ID>
 #SBATCH --job-name=joint-cmp-post
-#SBATCH --output=slurm_logs/%x-%j.out
-#SBATCH --error=slurm_logs/%x-%j.err
+#SBATCH --output=runs/slurm_logs/%x-%j.out
+#SBATCH --error=runs/slurm_logs/%x-%j.err
 #SBATCH --partition=contrib-gpuq
 #SBATCH --qos=gpu
 #SBATCH --nodes=1

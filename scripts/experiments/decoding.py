@@ -4,57 +4,11 @@ import torch
 from watermarks.watermark import _gumbel
 
 
-def native_tilted_logits(wm, x, logits, temperature):
+def tilted_logits(wm, x, logits, temperature):
     # Zurich adds delta * alpha / (|C| + 1) to raw logits. Scale delta by T
     # before sampling so the coefficient in the temperature-scaled logits is fixed.
     wm.core.delta = wm.delta * (temperature if temperature > 0 else 1.0)
     return wm.token_logits(x, logits, temperature)
-
-
-def tilted_logits(wm, x, logits, temperature):
-    """Analytic Zurich gradient for the experiment's single previous-token hash.
-
-    The two gradient contributions are weighted green indicators from the
-    previous and next rows. Retain the published FFT for hash top-k selection
-    (its floating-point ties can differ from a direct slice). Its derivative
-    for a single context offset is the identity.
-    """
-    core = wm.core
-    if (wm.kernel != [-1] or core.n_iter != 1 or core.enforce_kl or
-            core.booster_only or core.greenify_only):
-        return native_tilted_logits(wm, x, logits, temperature)
-    temp = temperature if temperature > 0 else 1.0
-    mask = x[0] == core.mask_token_id
-    rows = mask.nonzero(as_tuple=True)[0]
-    k = core.topk
-    probabilities = (logits[0, rows, :wm.vocab_size] / temp).softmax(-1)
-    top_probs, top_ids = probabilities.topk(k, dim=-1)
-
-    # For committed tokens only the one-hot entry can contribute to a masked
-    # neighbor's gradient. Other committed entries have zero weight.
-    ids = torch.zeros((x.shape[1], k), dtype=torch.long, device=x.device)
-    weights = logits.new_zeros(ids.shape)
-    ids[:, 0] = x[0]
-    weights[:, 0] = 1
-    ids[rows], weights[rows] = top_ids, top_probs
-    edges = (mask[:-1] | mask[1:]).nonzero(as_tuple=True)[0]
-    left_mask, right_mask = mask[edges], mask[edges + 1]
-    row_index = torch.zeros(x.shape[1], dtype=torch.long, device=x.device)
-    row_index[rows] = torch.arange(len(rows), device=x.device)
-    context = logits.new_zeros((len(edges), wm.vocab_size))
-    context[left_mask] = probabilities[row_index[edges[left_mask]]]
-    context[~left_mask, x[0, edges[~left_mask]]] = 1
-    nfft = 1 << ((wm.vocab_size - 1).bit_length())
-    hashes = torch.fft.irfft(torch.fft.rfft(context, n=nfft), n=nfft)[:, :wm.vocab_size]
-    hash_weights, hash_ids = hashes.topk(k, dim=-1)
-    green = wm.greenlist.lookup(hash_ids[:, :, None], ids[edges + 1, None, :]).to(logits.dtype)
-    direct = (green * hash_weights[:, :, None]).sum(1)
-    predictive = (green * weights[edges + 1, None, :]).sum(2)
-    output = logits.clone()
-    strength = wm.delta * temp / 2
-    output[0, (edges[right_mask] + 1)[:, None], ids[edges[right_mask] + 1]] += strength * direct[right_mask]
-    output[0, edges[left_mask, None], hash_ids[left_mask]] += strength * predictive[left_mask]
-    return output
 
 
 def shuffled_selection(base, gain, k, strength, generator):

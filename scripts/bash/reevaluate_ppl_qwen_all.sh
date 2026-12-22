@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=qwen-ppl-reeval
-#SBATCH --output=slurm_logs/%x-%j.out
-#SBATCH --error=slurm_logs/%x-%j.err
+#SBATCH --output=runs/slurm_logs/%x-%j.out
+#SBATCH --error=runs/slurm_logs/%x-%j.err
 #SBATCH --partition=contrib-gpuq
 #SBATCH --qos=gpu
 #SBATCH --nodes=1
@@ -25,7 +25,7 @@ echo "Job started on $(date)"
 echo "Node: $(hostname)"
 nvidia-smi
 
-mkdir -p slurm_logs
+mkdir -p runs/slurm_logs
 source "${BASE_DIR}/watervenv/bin/activate"
 export PYTHONPATH="${PROJECT_DIR}:${PYTHONPATH}"
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=water-diffusion
-#SBATCH --output=slurm_logs/%x-%A_%a.out
-#SBATCH --error=slurm_logs/%x-%A_%a.err
+#SBATCH --output=runs/slurm_logs/%x-%A_%a.out
+#SBATCH --error=runs/slurm_logs/%x-%A_%a.err
 #SBATCH --partition=contrib-gpuq
 #SBATCH --qos=gpu
 #SBATCH --nodes=1
@@ -30,7 +30,7 @@ if [ -n "$SLURM_ARRAY_JOB_ID" ]; then
 fi
 
 mkdir -p "$RUN_DIR"
-mkdir -p slurm_logs
+mkdir -p runs/slurm_logs
 
 echo "Job started on $(date)"
 source "${BASE_DIR}/watervenv/bin/activate"

@@ -1,0 +1,33 @@
+\begin{table}[!htbp]
+\centering
+\caption{Additional held-out results ($n=500$). Detection gives TPR/FPR (\%) and $\Delta$ is change in log PPL. Greedy LLaDA uses $\delta=3.5$ for JOLT-token and $(\delta,\lambda)=(3,0.5)$ and $(4,0.5)$ for JOLT. Dashes indicate pending Dream results.}
+\label{tab:heldout_greedy}
+\small
+\begin{tabular}{@{}rlcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{LLaDA-8B} & \multicolumn{2}{c}{Dream-7B} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Steps & Method & TPR/FPR & $\Delta$ & TPR/FPR & $\Delta$ \\
+\midrule
+\multicolumn{6}{@{}l}{Greedy ($T=0$)} \\
+100 & JOLT-token & 84.2/4.2 & 0.072 & -- & -- \\
+ & JOLT (lower) & 83.8/4.2 & 0.027 & -- & -- \\
+ & JOLT (higher) & 90.0/4.2 & 0.096 & -- & -- \\
+\addlinespace[2pt]
+300 & JOLT-token & 78.2/3.2 & 0.064 & -- & -- \\
+ & JOLT (lower) & 75.8/3.2 & 0.034 & -- & -- \\
+ & JOLT (higher) & 85.2/3.2 & 0.112 & -- & -- \\
+ & dgMARK ($B=5$) & 89.0/3.2 & 0.151 & & \\
+\midrule
+\multicolumn{6}{@{}l}{Additional sampled points ($T=0.5$)} \\
+100 & JOLT $(4,0.5)$ & 68.2/0.6 & -0.042 & -- & -- \\
+ & JOLT $(4,1)$ & 76.2/0.6 & -0.081 & -- & -- \\
+ & JOLT $(4,2)$ & 87.2/0.6 & -0.091 & -- & -- \\
+\addlinespace[2pt]
+300 & JOLT $(4,1)$ & 71.2/1.0 & 0.079 & -- & -- \\
+ & JOLT $(4,2)$ & 90.4/1.0 & 0.289 & -- & -- \\
+ & dgMARK ($B=1$) & 56.0/2.6 & 0.149 & & \\
+ & dgMARK ($B=3$) & 81.2/2.6 & 0.169 & & \\
+\bottomrule
+\end{tabular}
+\end{table}

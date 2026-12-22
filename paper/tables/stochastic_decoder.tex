@@ -1,0 +1,31 @@
+\begin{table}[!htbp]
+\centering
+\caption{TPR (\%) / mean log perplexity for the practical and stochastic implementations at shared nominal strengths. At $T=0$, token proposals are greedy in both implementations. Observed FPR is 1.5\% for the practical decoder at both temperatures and 1.0\% and 0.5\% for the stochastic decoder at $T=0$ and $T=0.5$, respectively. The unwatermarked row uses the corresponding reference decoder.}
+\label{tab:stochastic_decoder}
+\small
+\begin{tabular}{@{}rrcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Greedy ($T=0$)} & \multicolumn{2}{c}{$T=0.5$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$\delta$ & $\lambda$ & Practical & Stochastic & Practical & Stochastic \\
+\midrule
+0 & 0 & 1.5 / 0.930 & 1.0 / 1.145 & 1.5 / 0.981 & 0.5 / 1.164 \\
+\midrule
+1 & 0.5 & 30.5 / 0.983 & 26.0 / 1.135 & 11.0 / 0.983 & 5.0 / 1.173 \\
+1 & 1 & 59.0 / 0.965 & 44.0 / 1.244 & 31.0 / 1.014 & 13.0 / 1.248 \\
+1 & 2 & 76.5 / 1.027 & 57.5 / 1.326 & 72.5 / 1.131 & 20.0 / 1.338 \\
+\addlinespace
+2 & 0.5 & 72.5 / 0.994 & 72.5 / 1.113 & 30.5 / 1.004 & 14.0 / 1.058 \\
+2 & 1 & 88.0 / 1.033 & 74.5 / 1.238 & 51.0 / 1.054 & 18.0 / 1.140 \\
+2 & 2 & 92.0 / 1.080 & 87.0 / 1.374 & 89.5 / 1.179 & 42.0 / 1.260 \\
+\addlinespace
+3 & 0.5 & 94.0 / 1.047 & 90.5 / 1.207 & 56.5 / 1.030 & 29.5 / 1.082 \\
+3 & 1 & 95.0 / 1.072 & 91.5 / 1.278 & 75.0 / 1.062 & 35.0 / 1.129 \\
+3 & 2 & 98.0 / 1.166 & 93.5 / 1.419 & 94.0 / 1.220 & 46.0 / 1.222 \\
+\addlinespace
+4 & 0.5 & 97.0 / 1.127 & 96.0 / 1.339 & 76.5 / 1.050 & 54.0 / 1.112 \\
+4 & 1 & 98.0 / 1.186 & 97.5 / 1.444 & 89.5 / 1.106 & 54.5 / 1.147 \\
+4 & 2 & 99.0 / 1.312 & 97.5 / 1.521 & 97.5 / 1.277 & 65.0 / 1.241 \\
+\bottomrule
+\end{tabular}
+\end{table}

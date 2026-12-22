@@ -7,6 +7,11 @@ With greedy decoding, JOLT and random remasking DLM-KGW both reach 94.0\% TPR at
 Figure~\ref{fig:strength_sweeps} shows the full sweep behind these operating points. Figure~\ref{fig:fixed_cohort} compares JOLT with 5-beam dgMARK over the same prompts at each observed length.
 
 \input{tables/operating_points}
+
+%\subsection{Held-Out Evaluation Across Models and Step Counts}
+%We evaluated frozen LLaDA operating points on 500 additional WaterBench prompts disjoint from development, calibration, and the earlier greedy sweep. Table~\ref{tab:heldout_models} compares 100 and 300 denoising steps at $T=0.5$, with thresholds calibrated on 400 unwatermarked responses per setting. We group evaluated configurations by similar measured test quality costs for descriptive comparison. For Dream, the operating points are selected on a separate development subset. Greedy results and additional configurations are in Appendix~\ref{sec:heldout_greedy}.
+%\input{tables/heldout_models}
+
 \subsection{Order-Channel Ablation}
 
 Table \ref{tab:operating_points} compares JOLT with competing approaches at similar quality costs. With greedy decoding, JOLT has comparable detection to the token-only approach with a smalelr token bias, showing that the order channel can give an advantage over token-only perturbation. At $T=0.5$, increasing the order bias lets JOLT reach detection rates greater than those in the token-only sweep (Table~\ref{tab:scheduler_effect}, Appendix~\ref{sec:scheduler_ablation}).

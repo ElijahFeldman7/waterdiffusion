@@ -1,4 +1,4 @@
-This appendix collects the supporting results for Section~\ref{sec:results}: the full detection--quality sweeps and calibration (\ref{sec:full_sweep}), sensitivity to sampling temperature (\ref{sec:temperature_sensitivity}), the order-channel ablation (\ref{sec:scheduler_ablation}), a check of the small-tilt approximation (\ref{sec:small_tilt}), and detection by observed length against dgMARK (\ref{sec:detection_length}).
+This appendix collects the supporting results for Section~\ref{sec:results}: the full detection--quality sweeps and calibration (\ref{sec:full_sweep}), sensitivity to sampling temperature (\ref{sec:temperature_sensitivity}), the order-channel ablation (\ref{sec:scheduler_ablation}), a check of the small-tilt approximation (\ref{sec:small_tilt}), a comparison of stochastic and deterministic decoding (\ref{sec:stochastic_decoder}), and detection by observed length against dgMARK (\ref{sec:detection_length}).
 
 \subsection{Detection and Quality Across the Full Sweep}
 \label{sec:full_sweep}
@@ -41,6 +41,16 @@ On 42,000 saved decoding states, the small-tilt formulas overestimate the exact 
     \caption{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref{prop:smalltilt}): (a)~mean green-energy gain and (b)~mean order KL. For each saved state, we hold the proposals and gains $\Delta$ fixed and tilt the confidence reference $\pi_0$ at scheduler temperature $\tau=0.5$ by $e^{\beta\Delta}$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$.}
     \label{fig:small_tilt_validation}
 \end{figure}
+
+\subsection{Stochastic and Deterministic Decoding}
+\label{sec:stochastic_decoder}
+We also evaluate a finite-support implementation of the token and order tilts derived in Section~\ref{sec:approach}. It normalizes the model distribution over the top 50 tokens before applying the token tilt of Theorem~\ref{thm:token}. After drawing proposals, it computes the commit gains using the tilted beliefs and samples a position according to Theorem~\ref{thm:order}, with $u_t=\log p_t(v_t)$ and $\tau=\lambda/\delta$. The practical decoder uses the DLM-KGW token bias, ranks proposals by their confidence under the tilted logits plus the order gain, and commits the highest-scoring position. Table~\ref{tab:stochastic_decoder} compares the two implementations on the same 200 development prompts for each token temperature. Each implementation uses its own 400 unwatermarked calibration outputs to set the detection threshold at 1\% FPR. The stochastic decoder's unwatermarked reference uses $\tau=0.5$.
+\input{tables/stochastic_decoder}
+
+\subsection{Additional Held-Out Operating Points}
+\label{sec:heldout_greedy}
+Table~\ref{tab:heldout_greedy} reports the greedy comparison and additional sampled configurations from the held-out evaluation in Table~\ref{tab:heldout_models}.
+\input{tables/heldout_greedy}
 
 \subsection{Detection by Observed Length}
 \label{sec:detection_length}

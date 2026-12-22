@@ -76,9 +76,13 @@
 \newlabel{tab:temperature_cost}{{5}{11}{Change in log perplexity relative to unwatermarked text at each temperature, using the settings in Figure~\ref {fig:temperature_sensitivity}}{table.caption.11}{}}
 \newlabel{sec:scheduler_ablation}{{A.3}{11}{Impact Statement}{subsection.A.3}{}}
 \newlabel{sec:small_tilt}{{A.4}{11}{Impact Statement}{subsection.A.4}{}}
-\newlabel{sec:detection_length}{{A.5}{11}{Impact Statement}{subsection.A.5}{}}
+\newlabel{sec:stochastic_decoder}{{A.5}{11}{Impact Statement}{subsection.A.5}{}}
+\newlabel{sec:heldout_greedy}{{A.6}{11}{Impact Statement}{subsection.A.6}{}}
 \newlabel{fig:scheduler_prefix}{{5}{12}{Detection by observed length for the three schedulers, using JOLT with $\delta =2$ and $\lambda =2$ at $T=0.5$ (Table~\ref {tab:scheduler_effect}). Each length uses the prompts whose outputs reach that length under all three schedulers, with thresholds calibrated independently at each length. ``Full'' scores each complete output, which has at most 300 tokens (mean 229--256 tokens across schedulers)}{figure.caption.12}{}}
 \newlabel{fig:small_tilt_validation}{{6}{12}{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref {prop:smalltilt}): (a)~mean green-energy gain and (b)~mean order KL. For each saved state, we hold the proposals and gains $\Delta $ fixed and tilt the confidence reference $\pi _0$ at scheduler temperature $\tau =0.5$ by $e^{\beta \Delta }$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$}{figure.caption.13}{}}
-\newlabel{fig:fixed_cohort}{{7}{12}{Detection by observed length for JOLT and 5-beam dgMARK at $T=0.5$, using the matched-detection settings in Table~\ref {tab:inference_comparison}. Both methods are scored on the same 140 prompts at every length, with thresholds calibrated independently at each length}{figure.caption.14}{}}
-\newlabel{sec:proofs}{{B}{13}{Impact Statement}{appendix.B}{}}
-\gdef \@abspage@last{15}
+\newlabel{tab:stochastic_decoder}{{6}{13}{TPR (\%) / mean log perplexity for the practical and stochastic implementations at shared nominal strengths. At $T=0$, token proposals are greedy in both implementations. Observed FPR is 1.5\% for the practical decoder at both temperatures and 1.0\% and 0.5\% for the stochastic decoder at $T=0$ and $T=0.5$, respectively. The unwatermarked row uses the corresponding reference decoder}{table.caption.14}{}}
+\newlabel{tab:heldout_greedy}{{7}{13}{Additional held-out results ($n=500$). Detection gives TPR/FPR (\%) and $\Delta $ is change in log PPL. Greedy LLaDA uses $\delta =3.5$ for JOLT-token and $(\delta ,\lambda )=(3,0.5)$ and $(4,0.5)$ for JOLT. Dashes indicate pending Dream results}{table.caption.15}{}}
+\newlabel{sec:detection_length}{{A.7}{14}{Impact Statement}{subsection.A.7}{}}
+\newlabel{fig:fixed_cohort}{{7}{14}{Detection by observed length for JOLT and 5-beam dgMARK at $T=0.5$, using the matched-detection settings in Table~\ref {tab:inference_comparison}. Both methods are scored on the same 140 prompts at every length, with thresholds calibrated independently at each length}{figure.caption.16}{}}
+\newlabel{sec:proofs}{{B}{15}{Impact Statement}{appendix.B}{}}
+\gdef \@abspage@last{17}

@@ -1,7 +1,11 @@
 #!/bin/bash
-#SBATCH --output=/scratch/ef594/waterdiffusion/runs/slurm_logs/%x-%A_%a.log
 set -euo pipefail
-source "/scratch/ef594/waterdiffusion/scripts/experiments/amarel_env.sh"
+ROOT=/scratch/ef594/waterdiffusion-followup
+PYTHON=/scratch/ef594/scifact-cascade/env/bin/python
+export HF_HOME="$ROOT/huggingface" HF_HUB_OFFLINE=1 PYTHONNOUSERSITE=1
+export PYTHONPATH="$ROOT/deps:$ROOT/project"
+export OMP_NUM_THREADS=4
+cd "$ROOT/project"
 stage=$1
 shift
 if [[ $stage == check ]]; then
@@ -9,7 +13,7 @@ if [[ $stage == check ]]; then
     exit
 fi
 run_stage() {
-    "$PYTHON" -u -m scripts.theoretical.campaign --root "$RUN_ROOT/theoretical" \
+    "$PYTHON" -u -m scripts.theoretical.campaign --root "$ROOT/runs/theoretical" \
         --revision "$(<"$ROOT/llada_revision.txt")" "$@"
 }
 case "$stage" in

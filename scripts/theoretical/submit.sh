@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
-source "/scratch/ef594/waterdiffusion/scripts/experiments/amarel_env.sh"
+cd /scratch/ef594/waterdiffusion-followup/project
 batch=(sbatch --parsable --account=general --cpus-per-task=4 --kill-on-invalid-dep=yes
-       --output="$ROOT/runs/slurm_logs/theory-%x-%A_%a.log")
+       --output=../logs/theory-%x-%A_%a.log)
 gpu=(--partition=gpu '--constraint=ampere|adalovelace' --gres=gpu:1 --mem=24G)
 run=scripts/theoretical/run.sh
 check=${1:-}

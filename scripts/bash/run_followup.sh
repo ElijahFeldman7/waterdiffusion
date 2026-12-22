@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=water-followup
-#SBATCH --output=runs/slurm_logs/%x-%A_%a.out
-#SBATCH --error=runs/slurm_logs/%x-%A_%a.err
+#SBATCH --output=slurm_logs/%x-%A_%a.out
+#SBATCH --error=slurm_logs/%x-%A_%a.err
 #SBATCH --partition=contrib-gpuq
 #SBATCH --qos=gpu
 #SBATCH --nodes=1

@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=water-diff-p4
-#SBATCH --output=runs/slurm_logs/%x-%A_%a.out
-#SBATCH --error=runs/slurm_logs/%x-%A_%a.err
+#SBATCH --output=slurm_logs/%x-%A_%a.out
+#SBATCH --error=slurm_logs/%x-%A_%a.err
 #SBATCH --partition=contrib-gpuq
 #SBATCH --qos=gpu
 #SBATCH --nodes=1
@@ -38,7 +38,7 @@ fi
 
 RUN_DIR="${PARENT_DIR}/${DELTA_DIR}"
 mkdir -p "$RUN_DIR"
-mkdir -p runs/slurm_logs
+mkdir -p slurm_logs
 
 echo "Job started on $(date)"
 echo "Array task ${SLURM_ARRAY_TASK_ID} | Delta: ${DELTA} | Dir: ${RUN_DIR}"

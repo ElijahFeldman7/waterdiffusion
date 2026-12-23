@@ -1,22 +1,3 @@
-bash scripts/experiments/submit_heldout.sh
-
-For the other experiment pipelines in scripts/experiments:
-
-# Theoretical campaign: check, generation array, then score/report
-bash scripts/theoretical/submit.sh
-
-# Frontier, initial sweep
-venv/bin/python -m scripts.experiments.submit_frontier initial --workers 4 --submit
-
-# Frontier, main stages after the initial sweep finishes
-venv/bin/python -m scripts.experiments.submit_frontier main --conditions llada-300 dream-300 --workers 4 --after <INITIAL_REPORT_JOB_ID> --submit
-
-# High-TPR campaign controller
-venv/bin/python -u scripts/experiments/queue_high_tpr.py
-
-For the older follow-up experiments, submit each stage with the needed arguments. The examples in scripts/experiments/README.md are:
-
-sbatch --array=0-7 scripts/bash/run_followup.sh temperature generate --temperature 0.5
-sbatch --array=0-7 scripts/bash/run_followup.sh quality dev --temperature 0.5
-sbatch --array=0-7 scripts/bash/run_followup.sh local_edits transform --attack context_substitution
-sbatch scripts/bash/run_followup.sh quality ppl-dev --temperature 0.5
+rsync -avzP \
+  ef594@amarel.rutgers.edu:/scratch/ef594/waterdiffusion-followup/long-qa-256/runs/long_table_256/ \
+  runs/long_table_256/

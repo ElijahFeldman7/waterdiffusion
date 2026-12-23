@@ -38,13 +38,14 @@ def choose(wm, x, logits, candidates, proposals, confidence, count, start, end,
 
 @torch.no_grad()
 def generate(model, prompt, *, wm, gen_length, steps, block_length, temperature,
-             mask_id, dream=False, policy="topk", remasking="low_confidence", vocab_size=None):
+             mask_id, dream=False, policy="topk", remasking="low_confidence", vocab_size=None,
+             min_tokens=0, stop_ids=(), parity=False, block_dream=False):
     start = prompt.size(1)
     end = start + gen_length
     x = prompt.new_full((1, end), mask_id)
     x[:, :start] = prompt
     changed = changed_steps = calls = committed = 0
-    if dream:
+    if dream and not block_dream:
         # Native Dream maskgit_plus uses this linear time grid and counts the
         # current masks when deriving each step's transfer budget.
         times = torch.linspace(1, 1e-3, steps + 1, device=x.device)
@@ -61,14 +62,18 @@ def generate(model, prompt, *, wm, gen_length, steps, block_length, temperature,
             if dream:
                 raw = model(x, "full", None).logits.float()
                 logits = torch.cat((raw[:, :1], raw[:, :-1]), dim=1)
+            if dream and not block_dream:
                 count = int(len(candidates) * (1 - times[step + 1] / times[step])) if step < budget - 1 else len(candidates)
             else:
-                logits = model(x).logits.float()
+                if not dream:
+                    logits = model(x).logits.float()
                 count = (right - left) // budget + int(step < (right - left) % budget)
             calls += 1
             if vocab_size is not None:
                 logits[..., vocab_size:] = -torch.inf
             logits[..., mask_id] = -torch.inf
+            if min_tokens:
+                logits[:, start:start + min_tokens, list(stop_ids)] = -torch.inf
             if wm is not None and wm.delta > 0:
                 logits = tilted_logits(wm, x, logits, temperature)
             if count == 0:
@@ -82,6 +87,10 @@ def generate(model, prompt, *, wm, gen_length, steps, block_length, temperature,
             confidence = (candidate_logits / scale).log_softmax(-1).gather(-1, proposals[:, None]).squeeze(-1)
             if remasking == "random":
                 confidence = torch.rand_like(confidence).log()
+            if parity:
+                # Parallel dgMARK base: prefer compliant proposals, then confidence.
+                matches = proposals % 2 == (candidates + 1) % 2
+                confidence = confidence.exp() + 2 * matches.float()
             selected, replacements = choose(wm, x[0], logits[0], candidates, proposals, confidence,
                                              count, start, end, mask_id, temperature, policy)
             x[0, candidates[selected]] = proposals[selected]

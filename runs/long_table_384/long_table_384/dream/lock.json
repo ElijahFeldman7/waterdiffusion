@@ -1,0 +1,14 @@
+{
+  "methods": {
+    "DLM-KGW": "zurich:delta=3,random=1",
+    "Token-only": "zurich:delta=8",
+    "dgMARK": "dgmark:beam=1",
+    "JOLT": "joint:delta=6,order=1"
+  },
+  "thresholds": {
+    "green_score": 1.2628100975425909,
+    "dg_score": 0.5687203791469194
+  },
+  "anchor": 0.391339806218942,
+  "dev_spread": 0.9649309193094573
+}

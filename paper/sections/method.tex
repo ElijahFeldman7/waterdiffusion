@@ -3,7 +3,7 @@ We define the DLM decoding as a sequence of decisions, which we call a trajector
 We then give the algorithm and analyze whether the order channel helps in practice (Section~\ref{sec:results}).
 
 \subsection{DLM Decoding Trajectory}
-Let $\Sigma$ be the vocabulary. A masked DLM generates a response $\omega \in \Sigma^L$ of length $L$, starting from the all mask sequence and revealing tokens over $N$ steps. At step $n$, the sequence is $\tilde{\omega} \in \Sigma^L$. A forward pass returns for every masked position, a distribution over what that position should contain. During decoding, LLaDA, the model that we apply our watermark to, draws both a proposal $v_t \sim p_t$. A scheduler $\pi_0$ chooses a set $S_n \subset M_n$, where $M_n$ is the masked tokens. Their proposals are commited. Every other proposal is discarded, and those positions stay masked.
+We represent decoding process as a sequence of decisions. With a vocabulary $\Sigma$, the masked DLM generates a response $\omega \in \Sigma^L$ of length $L$, starting from the all mask sequence and revealing tokens over $N$ steps. During the forward pass, the model produces a probability distribution over $\Sigma$ for what that position should contain for each token $t$. During decoding, LLaDA, the model that we apply our watermark to, draws both a proposal $v_t \sim p_t$. A scheduler $\pi_0$ chooses a set $S_n \subseteq M_n$, where $M_n$ is the masked tokens at step $n$. Their proposals are commited, and every other token is kept masked.
 
 The standard scheduler scores each candidate by how sure the model is of its own proposal, 
 \begin{equation}

@@ -210,9 +210,16 @@ def cmd_ppl(args, scorer_cache=None):
         for i in range(0, len(todo), args.batch_size):
             batch = todo[i:i + args.batch_size]
             prompts = [r["prompt"] for r in batch]
-            full = [p + c for p, c in zip(prompts, [r["completion"] for r in batch])]
-            enc = tok(full, add_special_tokens=True, padding=True, return_tensors="pt").to(model.device)
-            plen = [len(tok(p, add_special_tokens=True)["input_ids"]) for p in prompts]
+            prompt_ids = tok(prompts, add_special_tokens=True)["input_ids"]
+            plen = [len(ids) for ids in prompt_ids]
+            if getattr(args, "separate_completion", False):
+                # Keep the first response token even when a BPE merge spans the boundary.
+                answers = tok([r["completion"] for r in batch], add_special_tokens=False)["input_ids"]
+                inputs = [{"input_ids": p + a} for p, a in zip(prompt_ids, answers)]
+                enc = tok.pad(inputs, padding=True, return_tensors="pt").to(model.device)
+            else:
+                full = [r["prompt"] + r["completion"] for r in batch]
+                enc = tok(full, add_special_tokens=True, padding=True, return_tensors="pt").to(model.device)
             with torch.no_grad():
                 logits = model(enc["input_ids"], attention_mask=enc["attention_mask"]).logits
             score_mask = enc["attention_mask"].clone()

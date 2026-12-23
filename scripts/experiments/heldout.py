@@ -59,7 +59,9 @@ class ParallelGenerator(common.Generator):
         if self.args.model != DREAM and self.args.steps == 300:
             return super().run(row, name, temperature)
         config = common.method(name)
-        if config['family'] == 'dgmark':
+        comparison = getattr(self.args, 'long_comparison', False)
+        parity = config['family'] == 'dgmark'
+        if parity and (not comparison or name != dgmark()):
             raise ValueError('Native dgMARK requires the original LLaDA single-commit decoder')
         messages = [{'role': 'user', 'content': row['prompt']}]
         if self.args.model == DREAM:
@@ -69,18 +71,23 @@ class ParallelGenerator(common.Generator):
             prompt = self.tokenizer(chat, return_tensors='pt')['input_ids'].to(self.device)
         length = prompt.shape[1]
         torch.manual_seed(stable_seed(self.args.seed, row['pid']))
-        wm = self.watermark(config) if name != 'none' else None
+        wm = self.watermark(config) if name != 'none' and not parity else None
         self.passes = 0
         common.sync(self.device)
         start = time.perf_counter()
         x, diag = generate(self.model, prompt, wm=wm, gen_length=self.args.gen_length, steps=self.args.steps,
                            block_length=self.args.block_length, temperature=temperature, mask_id=self.mask,
                            dream=self.args.model == DREAM, policy=self.args.commit_policy,
-                           remasking=config['remasking'], vocab_size=len(self.tokenizer.get_vocab()))
+                           remasking=config['remasking'], vocab_size=len(self.tokenizer.get_vocab()),
+                           min_tokens=getattr(self.args, 'min_tokens', 0), stop_ids=sorted(self.stops),
+                           parity=parity, block_dream=comparison and self.args.steps != 300)
         common.sync(self.device)
         elapsed = time.perf_counter() - start
         ids = trim_response(x[0, length:], sorted(self.stops)).tolist()
         completion = self.tokenizer.decode(ids, skip_special_tokens=True)
+        if comparison:
+            raw = x[0, length:].tolist()
+            row = dict(row, raw_ids=raw, first_stop=raw[len(ids)] if len(ids) < len(raw) else None)
         return {**row, **config, 'method': name, 'temperature': temperature, 'prompt_len': length,
                 'completion': completion, 'response_ids': ids, 'observed_tokens': len(self.tokenizer.encode(completion, add_special_tokens=False)),
                 'gpu_name': self.gpu_name, 'gen_time': elapsed, 'forward_passes': self.passes,

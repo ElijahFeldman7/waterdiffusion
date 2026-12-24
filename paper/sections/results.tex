@@ -7,9 +7,7 @@ With greedy decoding, JOLT and random remasking DLM-KGW both reach 94.0\% TPR at
 Figure~\ref{fig:strength_sweeps} shows the full sweep behind these operating points (see Appendix~\ref{sec:continuous_strength} for continuous scores). Figure~\ref{fig:fixed_cohort} compares JOLT with 5-beam dgMARK over the same prompts at each observed length.
 
 \input{tables/operating_points}
-
-\subsection{Held-Out Evaluation Across Models and Step Counts}
-We evaluated JOLT and JOLT-token on 500 additional WaterBench prompts disjoint from development, calibration, and the earlier greedy sweep, for both LLaDA-8B and Dream-v0-Instruct-7B at 100 and 300 denoising steps. For each model, step count, and temperature, operating points are selected on a separate 100-prompt development set targeting 90--99\% TPR at 1\% FPR (calibrated on 400 unwatermarked responses), and then evaluated once on the held-out split. Table~\ref{tab:high_tpr_heldout} shows that JOLT detects 94.8--99.2\% of LLaDA outputs. On Dream at $T=0.5$, JOLT detects 73.0\% (100 steps) and 67.2\% (300 steps), compared with 18.2\% and 6.4\% for separately tuned JOLT-token. Dream responses are often short, and JOLT leaves more token pairs for the detector to score (Appendix~\ref{sec:dream}). On longer 384-step QA prompts at $T=0.8$, detection saturates at 100\% TPR for JOLT, token-only, and base dgMARK on both models, which does not seperate these methods (Appendix~\ref{sec:long_qa}). Greedy results and additional LLaDA configurations are reported in Appendix~\ref{sec:heldout_greedy}.
+%make sure to discuss rn heldout is really bad :(
 \input{tables/high_tpr_heldout}
 
 \subsection{Order-Channel Ablation}

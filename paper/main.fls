@@ -447,13 +447,13 @@ INPUT ./tables/high_tpr_heldout.tex
 INPUT ./tables/high_tpr_heldout.tex
 INPUT tables/high_tpr_heldout.tex
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmb8t.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmb8t.vf
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
 INPUT ./tables/scheduler_effect.tex
 INPUT ./tables/scheduler_effect.tex
 INPUT ./tables/scheduler_effect.tex
 INPUT ./tables/scheduler_effect.tex
 INPUT tables/scheduler_effect.tex
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/times/ptmb8t.vf
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm
 INPUT ./tables/inference_comparison.tex
 INPUT ./tables/inference_comparison.tex
 INPUT ./tables/inference_comparison.tex

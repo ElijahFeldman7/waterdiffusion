@@ -67,41 +67,46 @@
 \bibcite{wen2023treering}{{25}{2023}{{Wen et~al.}}{{Wen, Kirchenbauer, Geiping, and Goldstein}}}
 \bibcite{ye2025dream7b}{{26}{2025}{{Ye et~al.}}{{Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and Kong}}}
 \bibstyle{icml2026}
-\newlabel{sec:additional_results}{{A}{10}{Impact Statement}{appendix.A}{}}
-\newlabel{sec:full_sweep}{{A.1}{10}{Impact Statement}{subsection.A.1}{}}
-\newlabel{fig:strength_sweeps}{{3}{10}{Full development sweeps for the methods in Figure~\ref {fig:detection_quality}. (a, b)~Nondominated frontier of each method over the whole quality range; the shaded region is enlarged below. (c, d)~Every configuration in the low-cost region. JOLT is drawn as one line per order strength $\lambda $, and both JOLT and the token-only watermark increase $\delta $ along each line. dgMARK markers show base, 3-beam, and 5-beam decoding}{figure.caption.8}{}}
-\newlabel{tab:calibration}{{4}{10}{Thresholds calibrated on 400 unwatermarked prompts at each temperature, with observed FPR on 200 development prompts. Green-list thresholds are $-\log _{10}p$; dgMARK thresholds are parity-match rates}{table.caption.9}{}}
-\newlabel{sec:high_tpr}{{A.2}{11}{Impact Statement}{subsection.A.2}{}}
-\newlabel{tab:high_tpr}{{5}{11}{High-detection operating points from the full development sweep ($n{=}200$). TPR is at calibrated 1\% FPR}{table.caption.10}{}}
-\newlabel{sec:gpu_runtime}{{A.3}{11}{Impact Statement}{subsection.A.3}{}}
-\newlabel{tab:runtime}{{6}{11}{Development inference cost by GPU. All methods use 300 denoising steps; dgMARK beam search issues extra forward passes}{table.caption.11}{}}
-\newlabel{sec:dream}{{B.1}{11}{Impact Statement}{subsection.B.1}{}}
-\newlabel{tab:dream_length}{{7}{11}{Dream on WaterBench at $T=0.5$ ($n=500$ per row). Length is measured in tokens. Mean pairs includes responses with zero distinct scored pairs. The last two columns count responses with no scorable pair and prompts with perplexity available for both the indicated method and the unwatermarked response}{table.caption.12}{}}
-\newlabel{sec:long_qa}{{B.2}{11}{Impact Statement}{subsection.B.2}{}}
-\newlabel{tab:long_qa}{{8}{11}{Long-form QA evaluation at 384 denoising steps ($T{=}0.8$, $n{=}80$ test prompts). Operating points are locked on a 40-prompt development split targeting 90\% TPR; thresholds are calibrated at 1\% FPR on the 200 unwatermarked calibration responses, and TPR/FPR (\%) is reported on the test split, with FPR measured independently on its 80 unwatermarked responses. $\Delta $ is change in log PPL}{table.caption.13}{}}
-\newlabel{sec:heldout_greedy}{{B.3}{12}{Impact Statement}{subsection.B.3}{}}
-\newlabel{tab:heldout_models}{{9}{12}{Held-out LLaDA results at $T=0.5$ ($n=500$), with configurations grouped by similar observed quality costs. Detection is TPR/FPR (\%); $\Delta $ is change in log PPL. JOLT-token uses $\delta =5$ and JOLT uses the indicated $(\delta ,\lambda )$}{table.caption.14}{}}
-\newlabel{tab:heldout_greedy}{{10}{12}{Additional held-out LLaDA results ($n=500$). Detection gives TPR/FPR (\%) and $\Delta $ is change in log PPL. Greedy uses $\delta =3.5$ for JOLT-token and $(\delta ,\lambda )=(3,0.5)$ and $(4,0.5)$ for JOLT. Dashes indicate configurations not run}{table.caption.15}{}}
-\newlabel{sec:continuous_strength}{{C.1}{13}{Impact Statement}{subsection.C.1}{}}
-\newlabel{fig:continuous_strength}{{4}{13}{Continuous watermark strength on the $T=0.5$ development sweep ($n=200$). (a)~Mean green-list z-score versus quality cost for JOLT-token ($\delta =1$--$6$) and JOLT at fixed order strength $\lambda $. (b)~TPR at calibrated 1\% FPR by observed prefix length (fixed cohort of 67--191 prompts per length); thresholds are calibrated separately at each length on unwatermarked responses, using the parity detector for dgMARK. dgMARK 5-beam reaches higher short-prefix TPR but at a substantially larger quality cost ($\Delta \log \mathrm {PPL}=0.293$)}{figure.caption.16}{}}
-\newlabel{sec:detection_length}{{C.2}{13}{Impact Statement}{subsection.C.2}{}}
-\newlabel{fig:fixed_cohort}{{5}{13}{Detection by observed length for JOLT and 5-beam dgMARK at $T=0.5$, using the matched-detection settings in Table~\ref {tab:inference_comparison}. Both methods are scored on the same 140 prompts at every length, with thresholds calibrated independently at each length}{figure.caption.17}{}}
-\newlabel{sec:temperature_sensitivity}{{C.3}{13}{Impact Statement}{subsection.C.3}{}}
-\newlabel{fig:temperature_sensitivity}{{6}{14}{Temperature sensitivity at $\delta =2$, with $\lambda =1$ for JOLT ($n=80$). (a)~TPR at calibrated 1\% FPR. (b)~Paired difference in TPR between JOLT and JOLT-token on the same prompts. (c)~Share of commit slots in which JOLT's scheduler replaced the confidence-based choice. Error bars are 95\% confidence intervals. Greedy decoding is set apart from the sampled temperatures}{figure.caption.18}{}}
-\newlabel{tab:temperature_cost}{{11}{14}{Change in log perplexity relative to unwatermarked text at each temperature, using the settings in Figure~\ref {fig:temperature_sensitivity}}{table.caption.19}{}}
-\newlabel{sec:scheduler_ablation}{{D.1}{14}{Impact Statement}{subsection.D.1}{}}
-\newlabel{fig:scheduler_prefix}{{7}{14}{Detection by observed length for the three schedulers, using JOLT with $\delta =2$ and $\lambda =2$ at $T=0.5$ (Table~\ref {tab:scheduler_effect}). Each length uses the prompts whose outputs reach that length under all three schedulers, with thresholds calibrated independently at each length. ``Full'' scores each complete output, which has at most 300 tokens (mean 229--256 tokens across schedulers)}{figure.caption.20}{}}
-\newlabel{fig:scheduler_diagnostics}{{8}{15}{Green-energy gain per commit from same-state replay ($T=0.5$, $\delta =2$, $\lambda =2$, $n=80$). Guided scheduling improves over the shuffled control across generation phases and within-block positions}{figure.caption.21}{}}
-\newlabel{tab:scheduler_replay}{{12}{15}{Identical-state replay diagnostics}{table.caption.22}{}}
-\newlabel{sec:stochastic_decoder}{{D.2}{15}{Impact Statement}{subsection.D.2}{}}
-\newlabel{tab:stochastic_decoder}{{13}{15}{TPR (\%) / mean log perplexity for the practical and stochastic implementations at shared nominal strengths. At $T=0$, token proposals are greedy in both implementations. Observed FPR is 1.5\% for the practical decoder at both temperatures and 1.0\% and 0.5\% for the stochastic decoder at $T=0$ and $T=0.5$, respectively. The unwatermarked row uses the corresponding reference decoder}{table.caption.23}{}}
-\newlabel{sec:small_tilt}{{D.3}{16}{Impact Statement}{subsection.D.3}{}}
-\newlabel{fig:small_tilt_validation}{{9}{16}{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref {prop:smalltilt}): (a)~mean green-energy gain and (b)~mean order KL. For each saved state, we hold the proposals and gains $\Delta $ fixed and tilt the confidence reference $\pi _0$ at scheduler temperature $\tau =0.5$ by $e^{\beta \Delta }$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$}{figure.caption.24}{}}
-\newlabel{sec:variance_theory}{{D.4}{16}{Impact Statement}{subsection.D.4}{}}
-\newlabel{fig:variance_theory}{{10}{16}{Saved-state test of the order-channel theory ($T{=}0.5$, $\delta {=}2$, $\lambda {=}2$, 48k states). (a)~Mean local green-energy gain over the confidence scheduler by $V_{\mathrm {ord}}$ quantile bin. (b)~Mean confidence sacrifice for JOLT's selected position. Higher-$V_{\mathrm {ord}}$ states yield larger local gains at larger confidence cost}{figure.caption.25}{}}
-\newlabel{sec:proofs}{{E}{16}{Impact Statement}{appendix.E}{}}
-\newlabel{sec:proof_power}{{E.1}{16}{Impact Statement}{subsection.E.1}{}}
-\newlabel{sec:proof_trajectory}{{E.2}{17}{Impact Statement}{subsection.E.2}{}}
-\newlabel{sec:proof_tilts}{{E.3}{17}{Impact Statement}{subsection.E.3}{}}
-\newlabel{sec:proof_value}{{E.4}{18}{Impact Statement}{subsection.E.4}{}}
-\gdef \@abspage@last{19}
+\newlabel{sec:experimental_details}{{A}{10}{Impact Statement}{appendix.A}{}}
+\newlabel{tab:splits}{{4}{10}{\add {WaterBench prompts by task. The pilot set is part of the development set. All other splits are disjoint.}}{table.caption.8}{}}
+\newlabel{sec:additional_results}{{B}{10}{Impact Statement}{appendix.B}{}}
+\newlabel{sec:full_sweep}{{B.1}{10}{Impact Statement}{subsection.B.1}{}}
+\newlabel{tab:calibration}{{5}{10}{\add {Detection thresholds calibrated on 400 unwatermarked LLaDA-8B responses and FPRs based on 200 separate responses. Response scores above the thresholds are classified as watermarked.}}{table.caption.9}{}}
+\newlabel{fig:strength_sweeps}{{3}{11}{\add {Detection (\text {TPR @ 1\% FPR} versus $\Delta \log \text {PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b),leaving DLM-KGW out of the picture. Each JOLT curve holds $\lambda $ fixed as $\delta $ increases.}}{figure.caption.10}{}}
+\newlabel{sec:high_tpr}{{B.2}{11}{Impact Statement}{subsection.B.2}{}}
+\newlabel{tab:high_tpr}{{6}{11}{\add {Maximum TPR based off of watermarking scheme and temperature. JOLT-token uses either random remasking (DLM-KGW) or confidence-based remasking. $B$ denotes beam width for beam search. }}{table.caption.11}{}}
+\newlabel{sec:gpu_runtime}{{B.3}{12}{Impact Statement}{subsection.B.3}{}}
+\newlabel{tab:runtime}{{7}{12}{\add {Average compute cost per response over 300 generation steps. $n$ represents the number of prompts per GPU. JOLT uses $(\delta ,\lambda )=(4,2)$.}}{table.caption.12}{}}
+\newlabel{sec:heldout}{{C}{12}{Impact Statement}{appendix.C}{}}
+\newlabel{sec:dream}{{C.1}{12}{Impact Statement}{subsection.C.1}{}}
+\newlabel{tab:dream_length}{{8}{12}{\add {Response lengths and distinct token pair counts on 500 held-out Dream-7B prompts at $T=0.5$. JOLT uses $(\delta ,\lambda )=(10,3)$ and JOLT-token uses $\delta =12$. Counts include zeros. PPL pairs denotes the number of prompts with perplexity scores for both watermarked and unwatermarked responses.}}{table.caption.13}{}}
+\newlabel{sec:long_qa}{{C.2}{12}{Impact Statement}{subsection.C.2}{}}
+\newlabel{tab:long_qa}{{9}{13}{\add {QA results on 80 test prompts per model using an L40S GPU. We select settings using 24 separate prompts and calibrate thresholds using 200 unwatermarked responses. Rates are percentages and time is per response.}}{table.caption.14}{}}
+\newlabel{sec:heldout_greedy}{{C.3}{13}{Impact Statement}{subsection.C.3}{}}
+\newlabel{tab:heldout_models}{{10}{13}{\add {Held-out TPR/FPR (\%) at $T=0.5$, grouped by similar $\Delta $. JOLT-token uses $\delta =5$. JOLT settings are given as $(\delta ,\lambda )$.}}{table.caption.15}{}}
+\newlabel{tab:heldout_greedy}{{11}{14}{\add {Additional held-out results for greedy decoding and $T=0.5$. Under greedy decoding, JOLT-token uses $\delta =3.5$ and JOLT uses $(3,0.5)$ (lower) or $(4,0.5)$ (higher). Rates are percentages.}}{table.caption.16}{}}
+\newlabel{sec:strength}{{D}{14}{Impact Statement}{appendix.D}{}}
+\newlabel{sec:continuous_strength}{{D.1}{14}{Impact Statement}{subsection.D.1}{}}
+\newlabel{fig:continuous_strength}{{4}{14}{\add {(a) Mean $z$-score across 200 prompts on LLaDA-8B and $T=0.5$ for all evaluated watermark settings. (b) TPR on all prompts with response length greater than or equal to the specified observed token length (For example, 191 prompts at 50 tokens, 67 at 250). The detection thresholds are set up separately for each output length to maintain \text {1 \% FPR}}}{figure.caption.17}{}}
+\newlabel{sec:detection_length}{{D.2}{15}{Impact Statement}{subsection.D.2}{}}
+\newlabel{fig:fixed_cohort}{{5}{15}{\add {Prefix detection on LLaDA-8B with $T=0.5$ for JOLT $(\delta ,\lambda )=(4,2)$ and 5-beam dgMARK across 140 prompts of length 200 tokens or more.}}{figure.caption.18}{}}
+\newlabel{sec:temperature_sensitivity}{{D.3}{15}{Impact Statement}{subsection.D.3}{}}
+\newlabel{fig:temperature_sensitivity}{{6}{15}{\add {Effect of sampling temperature on detectability across 80 LLaDA-8B responses. (a) TPR, (b) paired difference in TPR between JOLT and JOLT-token, and (c) fraction of unmasking choices changed by the order bias. Error bars show 95\% confidence intervals.}}{figure.caption.19}{}}
+\newlabel{tab:temperature_cost}{{12}{16}{\add {Mean $\Delta \log \mathrm {PPL}$ and 95\% confidence intervals relative to unwatermarked responses.}}{table.caption.20}{}}
+\newlabel{sec:ablations}{{E}{16}{Impact Statement}{appendix.E}{}}
+\newlabel{sec:scheduler_ablation}{{E.1}{16}{Impact Statement}{subsection.E.1}{}}
+\newlabel{fig:scheduler_prefix}{{7}{16}{\add {LLaDA-8B on 80 pilot prompts at $T=0.5$ and $\delta =2$. Guided and shuffled schedules use $\lambda =2$. Each prefix length uses its own threshold and the $n$ prompts for which all three responses reach that length.}}{figure.caption.21}{}}
+\newlabel{fig:scheduler_diagnostics}{{8}{16}{\add {Gain over confidence alone in each third of the 300-step sequence (left) and each 25-step block (right). We replay JOLT-token states at $\delta =2$ with $\lambda =2$.}}{figure.caption.22}{}}
+\newlabel{tab:scheduler_replay}{{13}{17}{\add {Replay of 24,000 states per $\delta $ (80 pilot prompts, LLaDA-8B, $T=0.5$). The gap is the probability difference between the top two candidates. Regret and gain measure log confidence lost and expected green pairs gained per step relative to confidence alone.}}{table.caption.23}{}}
+\newlabel{sec:stochastic_decoder}{{E.2}{17}{Impact Statement}{subsection.E.2}{}}
+\newlabel{tab:stochastic_decoder}{{14}{17}{\add {LLaDA-8B on 200 development prompts. Entries give TPR (\%) and mean log perplexity. The unwatermarked row reports FPR in place of TPR. Both decoders use greedy token proposals at $T=0$.}}{table.caption.24}{}}
+\newlabel{sec:small_tilt}{{E.3}{17}{Impact Statement}{subsection.E.3}{}}
+\newlabel{fig:small_tilt_validation}{{9}{18}{\add {Exact and approximate gain (a) and KL (b) over 42,000 LLaDA-8B states ($T=0.5$, 70 prompts at both $\delta =0$ and $2$). We hold proposals and gains fixed and tilt $\pi _{0,\tau }$ by $e^{\beta \Delta }$ at $\tau =0.5$.}}{figure.caption.25}{}}
+\newlabel{sec:variance_theory}{{E.4}{18}{Impact Statement}{subsection.E.4}{}}
+\newlabel{fig:variance_theory}{{10}{18}{\add {Gain and log confidence lost relative to confidence alone ($\lambda =2$, $\tau =0.5$). Each quintile contains 9,600 LLaDA-8B states (80 prompts, $T=0.5$, $\delta \in \{0,2\}$). We omit Q1 because its variance and gain are near zero. Bands show 95\% bootstrap intervals over trajectories.}}{figure.caption.26}{}}
+\newlabel{sec:proofs}{{F}{18}{Impact Statement}{appendix.F}{}}
+\newlabel{sec:proof_power}{{F.1}{18}{Impact Statement}{subsection.F.1}{}}
+\newlabel{sec:proof_trajectory}{{F.2}{19}{Impact Statement}{subsection.F.2}{}}
+\newlabel{sec:proof_tilts}{{F.3}{19}{Impact Statement}{subsection.F.3}{}}
+\newlabel{sec:proof_value}{{F.4}{20}{Impact Statement}{subsection.F.4}{}}
+\gdef \@abspage@last{21}

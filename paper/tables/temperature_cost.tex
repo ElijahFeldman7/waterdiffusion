@@ -1,14 +1,16 @@
 \begin{table}[H]
 \centering
-\caption{Change in log perplexity relative to unwatermarked text at each temperature, using the settings in Figure~\ref{fig:temperature_sensitivity}.}
+\caption{\add{\textbf{Quality Cost by Temperature} We report $\Delta\log\mathrm{PPL}$ relative to unwatermarked text at the same temperature, with 95\% confidence intervals, using the settings in Figure~\ref{fig:temperature_sensitivity}.}}
 \label{tab:temperature_cost}
 \small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Method & Greedy & $T=0.3$ & $T=0.5$ & $T=0.7$ \\
 \midrule
-JOLT-token & 0.058 & -0.011 & 0.025 & -0.032 \\
+JOLT-token & 0.058 & $-0.011$ & 0.025 & $-0.032$ \\
+ & \add{[0.010, 0.112]} & \add{[$-0.055$, 0.035]} & \add{[$-0.028$, 0.078]} & \add{[$-0.077$, 0.016]} \\
 JOLT & 0.103 & 0.017 & 0.067 & 0.024 \\
+ & \add{[0.053, 0.155]} & \add{[$-0.024$, 0.057]} & \add{[0.017, 0.120]} & \add{[$-0.022$, 0.070]} \\
 \bottomrule
 \end{tabular}
 \end{table}

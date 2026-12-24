@@ -1,0 +1,15 @@
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{15pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Steps & Method & TPR/FPR & $\Delta$ \\
+\midrule
+100 & JOLT-token & 72.2/0.6 & $-0.029$ \\
+ & JOLT $(3,2)$ & 82.4/0.6 & $-0.044$ \\
+\midrule
+300 & JOLT-token & 61.6/1.0 & 0.002 \\
+ & JOLT $(4,0.5)$ & 58.8/1.0 & 0.001 \\
+\addlinespace[3pt]
+ & JOLT $(3,2)$ & 84.2/1.0 & 0.244 \\
+ & dgMARK ($B=5$) & 89.2/2.6 & 0.221 \\
+\bottomrule
+\end{tabular}

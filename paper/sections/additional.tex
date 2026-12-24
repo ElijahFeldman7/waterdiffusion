@@ -1,9 +1,10 @@
 \subsection{Detection and Quality Across the Full Sweep}
 \label{sec:full_sweep}
+\add{With greedy decoding, JOLT and JOLT-token have similar detection at matched quality (Figure~\ref{fig:strength_sweeps}). At $T=0.5$, JOLT-token is stronger at costs between about 0.03 and 0.10, and JOLT reaches higher TPR at larger costs, which the JOLT-token sweep does not cover.}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{figures/strength_sweeps.pdf}
-    \caption{Full development sweeps for the methods in Figure~\ref{fig:detection_quality}. (a, b)~Nondominated frontier of each method over the whole quality range; the shaded region is enlarged below. (c, d)~Every configuration in the low-cost region. JOLT is drawn as one line per order strength $\lambda$, and both JOLT and the token-only watermark increase $\delta$ along each line. dgMARK markers show base, 3-beam, and 5-beam decoding.}
+    \caption{\add{\textbf{Detection and Quality Across the Full Sweep} We compare the trade-off between detectability (TPR at 1\% FPR) and quality ($\Delta\log\mathrm{PPL}$) for the methods in Figure~\ref{fig:detection_quality}. (a, b)~Nondominated configurations of each method, with the shaded region enlarged below. (c, d)~Every configuration in the low-cost region. Each JOLT line has a fixed $\lambda$, and $\delta$ increases along each line. DLM-KGW is omitted from (c, d), as its cost is at least 0.369. dgMARK markers show 1, 3, and 5 beams. Responses are generated with LLaDA-8B on 200 development prompts.}}
     \label{fig:strength_sweeps}
 \end{figure}
 \input{tables/calibration}
@@ -11,17 +12,23 @@
 
 \subsection{High-Detection Operating Points}
 \label{sec:high_tpr}
+\add{With greedy decoding, JOLT and JOLT-token both reach 99.0\% TPR, with JOLT-token at a lower quality cost (Table~\ref{tab:high_tpr}). At $T=0.5$, JOLT matches the 97.5\% TPR of 5-beam dgMARK at a similar cost, while JOLT-token reaches 89.0\% at a much lower cost.}
 \input{tables/high_tpr}
 
 \subsection{Inference Cost by GPU}
 \label{sec:gpu_runtime}
+\add{JOLT is 2.6--3.1$\times$ faster than 5-beam dgMARK on both GPUs, while base dgMARK is faster than JOLT (Table~\ref{tab:runtime}).}
 \input{tables/runtime}
 \section{Held-Out Evaluation Across Models and Tasks}
+\add{In this section, we evaluate JOLT on prompts, tasks, and models outside the development sweep.}
 \subsection{Parameter Transfer and Response Length on Dream}
 \label{sec:dream}
+\add{\textbf{Experimental Setup} We select strengths on 100 separate AlpacaFarm prompts. No setting reaches the 90\% TPR target, so we use the highest-TPR setting of each method, which is also the strongest tested.}
+
+\add{\textbf{Response Length Limits Detection} JOLT reaches 73.0\% and 67.2\% TPR at 100 and 300 steps, compared to 18.2\% and 6.4\% for JOLT-token. However, both have high quality costs (1.08--1.13 and 2.09--2.14), and JOLT also generates longer responses with more scored pairs (Table~\ref{tab:dream_length}). The gain therefore cannot be attributed to the order channel alone.}
 \begin{table}[H]
 \centering
-\caption{Dream on WaterBench at $T=0.5$ ($n=500$ per row). Length is measured in tokens. Mean pairs includes responses with zero distinct scored pairs. The last two columns count responses with no scorable pair and prompts with perplexity available for both the indicated method and the unwatermarked response.}
+\caption{\add{\textbf{Response Length on Dream} We report response length in tokens and the number of distinct token pairs scored by the detector, including responses with none. The last two columns count responses with no scorable pair and prompts with perplexity for both the method and the unwatermarked response. JOLT uses $(\delta,\lambda)=(10,3)$ and JOLT-token uses $\delta=12$. Responses are generated with Dream-7B at $T=0.5$ on 500 held-out prompts.}}
 \label{tab:dream_length}
 \small
 \begin{tabular}{@{}llrrrrr@{}}
@@ -42,81 +49,98 @@ Steps & Method & Mean length & Median length & Mean pairs & No pairs & PPL pairs
 
 \subsection{Long-Form QA at 384 Steps}
 \label{sec:long_qa}
+\add{\textbf{Experimental Setup} We use the two WaterBench QA tasks with 384 tokens, 384 steps, and 32-token blocks, and suppress stop tokens in the first 192 positions.}
+
+\add{\textbf{Detection Saturates on Long Responses} JOLT, JOLT-token, and base dgMARK all reach 100\% TPR on both models (Table~\ref{tab:long_qa}), so they differ only in cost, where JOLT is not the lowest on either model. On Dream-7B, the observed green-list FPR is 5.0\%, above the 1\% target.}
 \input{tables/long_table_384}
 
 \subsection{Additional LLaDA Operating Points}
 \label{sec:heldout_greedy}
+\add{\textbf{Experimental Setup} We evaluate LLaDA-8B on 500 held-out prompts using settings fixed on the development set (Tables~\ref{tab:heldout_models} and~\ref{tab:heldout_greedy}).}
+
+\add{\textbf{Gains Depend on the Number of Steps} At $T=0.5$ and 100 steps, JOLT $(3,2)$ raises TPR by 10.2 points over JOLT-token (95\% CI [5.8, 14.6]) at a similar cost. At 300 steps, JOLT $(4,0.5)$ is comparable to JOLT-token ($-2.8$ points, [$-7.0$, 1.4]), and JOLT $(3,2)$ is 5.0 points below 5-beam dgMARK ([$-8.8$, $-1.4$]).}
 \input{tables/heldout_models}
 \input{tables/heldout_greedy}
 
 \section{Watermark Strength, Response Length and Temperature}
+\add{In this section, we study how the watermark signal changes with strength, response length, and sampling temperature on LLaDA-8B.}
 \subsection{Continuous Watermark Strength}
 \label{sec:continuous_strength}
+\add{The z-score separates methods whose TPR is near 100\%. JOLT with $\lambda=2$ has the highest z-scores at the largest quality cost, while JOLT-token is similar or stronger at costs between about 0.03 and 0.10 (Figure~\ref{fig:continuous_strength}).}
 \begin{figure}[H]
     \centering
     \includegraphics[width=.91\linewidth]{figures/continuous_strength.pdf}
-    \caption{Continuous watermark strength on the $T=0.5$ development sweep ($n=200$). (a)~Mean green-list z-score versus quality cost for JOLT-token ($\delta=1$--$6$) and JOLT at fixed order strength $\lambda$. (b)~TPR at calibrated 1\% FPR by observed prefix length (fixed cohort of 67--191 prompts per length); thresholds are calibrated separately at each length on unwatermarked responses, using the parity detector for dgMARK. dgMARK 5-beam reaches higher short-prefix TPR but at a substantially larger quality cost ($\Delta\log\mathrm{PPL}=0.293$).}
+    \caption{\add{\textbf{Continuous Watermark Strength} (a)~We compare the mean green-list z-score with quality cost for JOLT-token ($\delta=1$--$6$) and JOLT ($\delta=1$--$4$) at fixed $\lambda$, where $\delta$ increases along each line. (b)~We compare TPR at 1\% FPR by observed length for JOLT, labeled $(\delta,\lambda)$, JOLT-token, where the upper solid blue line is $\delta=6$, and dgMARK. Each length uses the prompts whose responses reach it under every method (191 at 50 tokens, 67 at 250), with thresholds calibrated separately. dgMARK is stronger than JOLT $(4,2)$ on short prefixes at nearly the same cost (0.293 and 0.296). Responses are generated with LLaDA-8B at $T=0.5$ on 200 development prompts.}}
     \label{fig:continuous_strength}
 \end{figure}
 
 \subsection{Detection by Observed Length}
 \label{sec:detection_length}
-Figure~\ref{fig:fixed_cohort} compares JOLT with 5-beam dgMARK when only a prefix of each output is observed.
+Figure~\ref{fig:fixed_cohort} compares JOLT with 5-beam dgMARK when only a prefix of each output is observed. \add{dgMARK is stronger on short text, with 82.1\% TPR at 50 tokens compared to 59.3\% for JOLT. The gap falls to 2.9 points at 200 tokens.}
 \begin{figure}[H]
     \centering
     \includegraphics[width=.40\linewidth]{figures/fixed_cohort.pdf}
-    \caption{Detection by observed length for JOLT and 5-beam dgMARK at $T=0.5$, using the matched-detection settings in Table~\ref{tab:inference_comparison}. Both methods are scored on the same 140 prompts at every length, with thresholds calibrated independently at each length.}
+    \caption{\add{\textbf{Detection by Observed Length} We compare TPR at 1\% FPR for JOLT and 5-beam dgMARK as a function of observed length, using the matched-detection settings in Table~\ref{tab:inference_comparison}. Both methods are scored on the 140 development prompts with at least 200 tokens under both, and thresholds are calibrated independently at each length. Responses are generated with LLaDA-8B at $T=0.5$.}}
     \label{fig:fixed_cohort}
 \end{figure}
 
 \subsection{Effect of Sampling Temperature}
 \label{sec:temperature_sensitivity}
-Figure~\ref{fig:temperature_sensitivity} and Table~\ref{tab:temperature_cost} compare JOLT with JOLT-token at a fixed token bias as the sampling temperature varies.
+Figure~\ref{fig:temperature_sensitivity} and Table~\ref{tab:temperature_cost} compare JOLT with JOLT-token at a fixed token bias as the sampling temperature varies. \add{JOLT raises TPR by 22.5 to 41.3 points across temperatures, at an additional cost of 0.03 to 0.06 in log perplexity.}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{figures/temperature_sensitivity.pdf}
-    \caption{Temperature sensitivity at $\delta=2$, with $\lambda=1$ for JOLT ($n=80$). (a)~TPR at calibrated 1\% FPR. (b)~Paired difference in TPR between JOLT and JOLT-token on the same prompts. (c)~Share of commit slots in which JOLT's scheduler replaced the confidence-based choice. Error bars are 95\% confidence intervals. Greedy decoding is set apart from the sampled temperatures.}
+    \caption{\add{\textbf{Effect of the Sampling Temperature} We compare JOLT ($\delta=2$, $\lambda=1$) and JOLT-token ($\delta=2$) at each temperature. (a)~TPR at calibrated 1\% FPR. (b)~Paired difference in TPR on the same prompts. (c)~Share of commits in which JOLT's scheduler replaced the confidence-based choice. Error bars are 95\% confidence intervals. Responses are generated with LLaDA-8B on 80 pilot prompts.}}
     \label{fig:temperature_sensitivity}
 \end{figure}
 \input{tables/temperature_cost}
 
 \section{Order-Channel Ablations and Theory Checks}
+\add{In this section, we ablate the scheduler of JOLT and test the approximations behind the order channel, using LLaDA-8B at $T=0.5$ unless stated otherwise.}
 \subsection{Order-Channel Ablation}
 \label{sec:scheduler_ablation}
+\add{\textbf{Experimental Setup} We compare JOLT (guided) with a confidence-only scheduler and a shuffled control that randomly reassigns $\Delta_t$ among the candidates. We also replay saved decoding states, so that both guided and shuffled scheduling choose from the same proposals.}
+
+\add{\textbf{The Green-Gain Score Drives Detection} At 200 observed tokens, guided scheduling reaches 81.4\% TPR, compared to 34.9\% for shuffled and 14.0\% for confidence-only (Figure~\ref{fig:scheduler_prefix}). The guided advantage over shuffled is 46.5 points (95\% CI [30.2, 62.8], $n=43$).}
 \begin{figure}[H]
     \centering
     \includegraphics[width=.414\linewidth]{figures/scheduler_prefix.pdf}
-    \caption{Detection by observed length for the three schedulers, using JOLT with $\delta=2$ and $\lambda=2$ at $T=0.5$ (Table~\ref{tab:scheduler_effect}). Each length uses the prompts whose outputs reach that length under all three schedulers, with thresholds calibrated independently at each length. ``Full'' scores each complete output, which has at most 300 tokens (mean 229--256 tokens across schedulers).}
+    \caption{\add{\textbf{Ablation on the Scheduler} We compare TPR at 1\% FPR by observed length for score-guided (JOLT), shuffled, and confidence-only (JOLT-token) scheduling, using $\delta=2$ and $\lambda=2$ as in Table~\ref{tab:scheduler_effect}. Each length uses the $n$ prompts whose responses reach it under all three schedulers, with thresholds calibrated independently. ``Full'' scores each complete response (mean 229--256 tokens across schedulers). Responses are generated with LLaDA-8B at $T=0.5$ on 80 pilot prompts.}}
     \label{fig:scheduler_prefix}
 \end{figure}
 
-Figure~\ref{fig:scheduler_diagnostics} summarizes the same-state replay gain by generation phase and block position. The guided score yields larger per-commit green-energy gain than the shuffled control at the same override budget.
+Figure~\ref{fig:scheduler_diagnostics} summarizes the same-state replay gain by generation phase and block position. The guided score yields larger per-commit green-energy gain than the shuffled control at the same override budget. \add{At $\delta=2$ and $\lambda=2$, guided scheduling gains 0.114 expected green pairs per commit, compared to 0.025 for shuffled, with slightly higher confidence regret (Table~\ref{tab:scheduler_replay}).}
 \begin{figure}[H]
     \centering
     \includegraphics[width=.66\linewidth]{figures/scheduler_diagnostics.pdf}
-    \caption{Green-energy gain per commit from same-state replay ($T=0.5$, $\delta=2$, $\lambda=2$, $n=80$). Guided scheduling improves over the shuffled control across generation phases and within-block positions.}
+    \caption{\add{\textbf{Green-Energy Gain by Generation Phase} We compare the gain per commit of guided and shuffled scheduling over the confidence-only choice in same-state replay. (Left)~Thirds of the 300 steps. (Right)~Early, middle, and late steps within each 25-step block. Guided scheduling has a higher gain in every phase. States are from JOLT-token with $\delta=2$ on LLaDA-8B at $T=0.5$ and 80 pilot prompts, and scheduling uses $\lambda=2$.}}
     \label{fig:scheduler_diagnostics}
 \end{figure}
 \input{tables/scheduler_replay}
 
 \subsection{Stochastic and Deterministic Decoding}
 \label{sec:stochastic_decoder}
+\add{\textbf{Experimental Setup} We compare the practical decoder with a stochastic decoder that samples tokens and positions from Theorems~\ref{thm:token} and~\ref{thm:order}, using the full $\delta a_t$ and $\tau=\lambda/\delta$ ($\tau=0.5$ without a watermark).}
+
+\add{\textbf{The Practical Decoder is Stronger} The practical decoder has equal or higher TPR at every setting, with the largest gaps at $T=0.5$ (Table~\ref{tab:stochastic_decoder}). Since the two also scale $\delta$ differently, this does not isolate the effect of stochastic scheduling.}
 \input{tables/stochastic_decoder}
 
 \subsection{Validation of the Small-Tilt Approximation}
 \label{sec:small_tilt}
+\add{The small-tilt approximation slightly overestimates both gain and KL (Figure~\ref{fig:small_tilt_validation}). The errors are 4.7\% and 6.3\% at $\beta=0.5$, and 9.5\% and 10.5\% at $\beta=2$.}
 \begin{figure}[H]
     \centering
     \includegraphics[width=.79\linewidth]{figures/small_tilt_validation.pdf}
-    \caption{Exact and small-tilt predictions for the stochastic order channel (Proposition~\ref{prop:smalltilt}): (a)~mean green-energy gain and (b)~mean order KL. For each saved state, we hold the proposals and gains $\Delta$ fixed and tilt the confidence reference $\pi_0$ at scheduler temperature $\tau=0.5$ by $e^{\beta\Delta}$. Curves average over 42,000 states from 140 trajectories at token temperature $T=0.5$.}
+    \caption{\add{\textbf{Validation of the Small-Tilt Approximation} We compare the exact order tilt with the approximation in Proposition~\ref{prop:smalltilt} for (a)~mean green-energy gain and (b)~mean order KL. For each saved state, we fix the proposals and gains $\Delta$ and tilt the confidence reference $\pi_{0,\tau}$ at $\tau=0.5$ by $e^{\beta\Delta}$. Curves average over 42,000 states from LLaDA-8B at $T=0.5$ (70 prompts, each with $\delta=0$ and $\delta=2$).}}
     \label{fig:small_tilt_validation}
 \end{figure}
 
 \subsection{Variance Theory and Scheduling Benefit}
 \label{sec:variance_theory}
+\add{Theorem~\ref{thm:value} predicts a larger order-channel gain when $V_{\mathrm{ord}}$ is higher. Across replay states, the mean gain rises from 0.003 in Q2 to 0.398 in Q5, while the confidence sacrifice rises from 0.005 to 0.421 (Figure~\ref{fig:variance_theory}).}
 \begin{figure}[H]
     \centering
     \includegraphics[width=.79\linewidth]{figures/variance_theory.pdf}
-    \caption{Saved-state test of the order-channel theory ($T{=}0.5$, $\delta{=}2$, $\lambda{=}2$, 48k states). (a)~Mean local green-energy gain over the confidence scheduler by $V_{\mathrm{ord}}$ quantile bin. (b)~Mean confidence sacrifice for JOLT's selected position. Higher-$V_{\mathrm{ord}}$ states yield larger local gains at larger confidence cost.}
+    \caption{\add{\textbf{Order-Channel Variance and Scheduling Benefit} We compare (a)~the mean green-energy gain and (b)~the mean log confidence sacrificed by JOLT's choice, relative to the confidence scheduler, across quantile bins of $V_{\mathrm{ord}}$ at $\tau=0.5$. Each bin has 9,600 states, and Q1 is omitted, as its variance and gain are near zero. Bands are 95\% bootstrap intervals over trajectories. States are from LLaDA-8B at $T=0.5$ (80 prompts, each with $\delta=0$ and $\delta=2$), and scheduling uses $\lambda=2$.}}
     \label{fig:variance_theory}
 \end{figure}

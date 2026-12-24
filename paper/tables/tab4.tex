@@ -1,0 +1,16 @@
+\color{\editcolor}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Split & Total & Long-form QA & Finance QA & AlpacaFarm & Use \\
+\midrule
+Calibration & 400 & 130 & 135 & 135 & Detection thresholds \\
+Development & 200 & 69 & 64 & 67 & Sweeps and stochastic decoding \\
+Pilot & 80 & 29 & 25 & 26 & Temperature and scheduling \\
+Held-out & 500 & 0 & 0 & 500 & LLaDA and Dream tests \\
+\midrule
+QA calibration & 200 & 99 & 101 & 0 & 384-step thresholds \\
+QA development & 24 & 11 & 13 & 0 & 384-step settings \\
+QA test & 80 & 44 & 36 & 0 & 384-step results \\
+\bottomrule
+\end{tabular}

@@ -1,6 +1,6 @@
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
-\caption{TPR (\%) / mean log perplexity for the practical and stochastic implementations at shared nominal strengths. At $T=0$, token proposals are greedy in both implementations. Observed FPR is 1.5\% for the practical decoder at both temperatures and 1.0\% and 0.5\% for the stochastic decoder at $T=0$ and $T=0.5$, respectively. The unwatermarked row uses the corresponding reference decoder.}
+\caption{\add{\textbf{Practical and Stochastic Decoding} We compare TPR (\%) / mean log perplexity for both decoders at the same nominal strengths. At $T=0$, both use greedy token proposals. The unwatermarked row ($\delta=\lambda=0$) gives the observed FPR of each decoder. Responses are generated with LLaDA-8B on 200 development prompts.}}
 \label{tab:stochastic_decoder}
 \small
 \begin{tabular}{@{}rrcccc@{}}

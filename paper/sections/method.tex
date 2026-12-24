@@ -20,7 +20,7 @@ the list of all proposals and scheduling choices. The probability the unwatermar
 \end{equation}
 For our purposes of watermarking, we are able to change either factor. It replaces the $p_t^{(n)}$ by a watermarked distribution we call $q_t^{(n)}$, and perturb the scheduler. This gives a trajectory distribution $Q(\xi)$ of the same form. We denote the base trajectory distribution using $\pi_{0,\tau}$ by $P_\tau$.
 \subsection{Defining the Watermark Signal}
-We use the red-green scheme of \citet{kirchenbauer2023watermark}, as adapted to DLMs by \add{\citet{gloaguen2025dlm}}. A secret key seeds a binary green matrix $G\in\{0,1\}^{|\Sigma|\times|\Sigma|}$. Entry $G[h,v]=1$ means that token $v$ is green when it follows token $h$. We use the context $C=\{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. For a text independent of the key, each distinct scored pair is green with probability $\gamma$ under the independent green-matrix model. The detector tests this hypothesis with:
+We use the red-green scheme of \citet{kirchenbauer2023watermark}, as adapted to DLMs by \citet{gloaguen2025dlm}. A secret key seeds a binary green matrix $G\in\{0,1\}^{|\Sigma|\times|\Sigma|}$. Entry $G[h,v]=1$ means that token $v$ is green when it follows token $h$. We use the context $C=\{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. For a text independent of the key, each distinct scored pair is green with probability $\gamma$ under the independent green-matrix model. The detector tests this hypothesis with:
 \begin{equation}
   z(\omega) \;=\; \frac{\mathcal G(\omega) - \gamma\, n}{\sqrt{n\,\gamma(1-\gamma)}}, \qquad n = |R|,
 \end{equation}
@@ -59,7 +59,7 @@ The scheduling distributions are conditioned on the current proposals and decodi
 The DLM watermark can change the logits that a position writes with the token channel or when a position is written with the order channel.
 
 \subsection{Deriving Optimal Tilts}
-At step $n$, the model's belief at each position is represented by $b_t$. Following \add{\citet{gloaguen2025dlm}}, we approximate the expected green count by
+At step $n$, the model's belief at each position is represented by $b_t$. Following \citet{gloaguen2025dlm}, we approximate the expected green count by
 \begin{equation}
     J(b)=\sum_{t\in R}b^T_{t-1}Gb_t,
 \end{equation}

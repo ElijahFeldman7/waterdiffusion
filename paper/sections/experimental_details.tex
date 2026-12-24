@@ -1,0 +1,27 @@
+\add{In this section, we detail the default setup for all of our experiments.}
+
+\add{\textbf{Watermark Evaluation} We use prompts from the long-form QA, finance QA, and AlpacaFarm tasks of WaterBench, split as in Table~\ref{tab:splits}. JOLT, JOLT-token, and DLM-KGW share the green-list detector, and dgMARK uses its parity detector. We set each threshold at 1\% FPR on unwatermarked calibration responses for the same model, step count, and temperature. The held-out set contains only AlpacaFarm prompts while calibration mixes three tasks, which may explain why some held-out FPRs exceed 1\%. We measure quality by $\Delta\log\mathrm{PPL}$ (also written $\Delta$ or $\Delta$PPL), the mean paired change in log perplexity from the unwatermarked response, scored by Qwen2.5-32B-Instruct. Empty responses are excluded. Confidence intervals are 95\% bootstrap intervals over prompts with 2,000 resamples.}
+
+\add{\textbf{Watermark Parameters} We sample the green matrix $G$ from i.i.d.\ Bernoulli variables with $\gamma=0.25$, use the previous token as context ($C=\{-1\}$), and compute beliefs from the top 50 tokens at each position. The practical decoder follows the released DLM-KGW implementation, which divides $\delta$ by $|C|+1=2$, so it adds $\delta a_t/2$ to the temperature-scaled logits.}
+
+\add{\textbf{Model Parameters} We use LLaDA-8B-Instruct and Dream-v0-Instruct-7B, denoted LLaDA-8B and Dream-7B, with 300 tokens and 300 steps unless stated otherwise. LLaDA-8B fills 25-token blocks from left to right, committing one token per step at 300 steps and two to four at 100 steps. On WaterBench, Dream-7B uses its native schedule over the full response. Responses are cut at the first stop token, and we do not filter by length or repetition.}
+\begin{table}[H]
+\centering
+\caption{\add{\textbf{Prompt Splits} We report the number of prompts per split and WaterBench task. Splits are disjoint, except that the pilot set is a subset of the development set. The 384-step QA experiment uses separate splits.}}
+\label{tab:splits}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\add{Split} & \add{Total} & \add{Long-form QA} & \add{Finance QA} & \add{AlpacaFarm} & \add{Used for} \\
+\midrule
+\add{Calibration} & \add{400} & \add{130} & \add{135} & \add{135} & \add{Detection thresholds} \\
+\add{Development} & \add{200} & \add{69} & \add{64} & \add{67} & \add{Full sweeps, stochastic decoder} \\
+\add{Pilot} & \add{80} & \add{29} & \add{25} & \add{26} & \add{Temperature and scheduler tests} \\
+\add{Held-out} & \add{500} & \add{0} & \add{0} & \add{500} & \add{Held-out LLaDA and Dream results} \\
+\midrule
+\add{QA calibration} & \add{200} & \add{99} & \add{101} & \add{0} & \add{384-step thresholds} \\
+\add{QA development} & \add{24} & \add{11} & \add{13} & \add{0} & \add{384-step operating points} \\
+\add{QA test} & \add{80} & \add{44} & \add{36} & \add{0} & \add{384-step results} \\
+\bottomrule
+\end{tabular}
+\end{table}

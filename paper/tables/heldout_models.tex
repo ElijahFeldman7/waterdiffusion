@@ -2,7 +2,7 @@
 \setlength{\intextsep}{5pt}
 \begin{table}[H]
 \centering
-\caption{Held-out LLaDA results at $T=0.5$ ($n=500$), with configurations grouped by similar observed quality costs. Detection is TPR/FPR (\%); $\Delta$ is change in log PPL. JOLT-token uses $\delta=5$ and JOLT uses the indicated $(\delta,\lambda)$.}
+\caption{\add{\textbf{Held-Out Results at Similar Quality} We compare TPR/FPR (\%) and $\Delta\log\mathrm{PPL}$ ($\Delta$), with configurations grouped by similar observed cost. JOLT-token uses $\delta=5$, JOLT uses the indicated $(\delta,\lambda)$, and $B$ is beam width. dgMARK has a different FPR because it uses its own detector. Responses are generated with LLaDA-8B at $T=0.5$ on 500 held-out prompts.}}
 \label{tab:heldout_models}
 \small
 \setlength{\tabcolsep}{3pt}

@@ -1,12 +1,12 @@
 \begin{table}[!htbp]
 \centering
-\caption{Additional held-out LLaDA results ($n=500$). Detection gives TPR/FPR (\%) and $\Delta$ is change in log PPL. Greedy uses $\delta=3.5$ for JOLT-token and $(\delta,\lambda)=(3,0.5)$ and $(4,0.5)$ for JOLT. Dashes indicate configurations not run.}
+\caption{\add{\textbf{Additional Held-Out Results} We compare TPR/FPR (\%) and $\Delta\log\mathrm{PPL}$ ($\Delta$) for greedy decoding and further settings at $T=0.5$. Greedy uses $\delta=3.5$ for JOLT-token and $(\delta,\lambda)=(3,0.5)$ (lower) and $(4,0.5)$ (higher) for JOLT. Observed greedy FPR is 3.2--4.2\%, above the 1\% target. Responses are generated with LLaDA-8B on 500 held-out prompts.}}
 \label{tab:heldout_greedy}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-$T$ & Method & TPR/FPR & $\Delta$ \\
+\add{Steps} & Method & TPR/FPR & $\Delta$ \\
 \midrule
 \multicolumn{4}{@{}l}{Greedy ($T=0$)} \\
 100 steps & JOLT-token & 84.2/4.2 & 0.072 \\

@@ -26,7 +26,7 @@
 % Change \showeditstrue to \showeditsfalse to print everything in black.
 % ---------------------------------------------------------------
 \newif\ifshowedits
-\showeditsfalse
+\showeditstrue
 \ifshowedits \def\editcolor{red} \else \def\editcolor{black} \fi
 \newcommand{\add}[1]{\textcolor{\editcolor}{#1}}
 \icmltitlerunning{JOLT: Joint Order and Logit Tilting for Diffusion Watermarking}
@@ -80,9 +80,9 @@ Text watermarking supports the detection of AI generated text. Because detection
 \onecolumn
 \raggedbottom
 \setlength{\intextsep}{7pt plus 2pt minus 2pt}
-\section{Development Sweeps and Inference Cost}
-\label{sec:additional_results}
-\input{sections/additional}
+% Appendices A--E. \joltbreak forces page breaks in the standalone project; they are not needed here.
+\newcommand{\joltbreak}{\par}
+\input{appendix}
 \section{Proofs and Derivations}
 \label{sec:proofs}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}

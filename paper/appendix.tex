@@ -1,0 +1,30 @@
+% Include after \appendix and \onecolumn in the complete manuscript.
+\providecommand{\editcolor}{black}
+\providecommand{\add}[1]{#1}
+\providecommand{\joltmainref}[1]{\ref{#1}}
+\providecommand{\joltbreak}{\clearpage}
+\newcommand{\jolttable}[3]{%
+  \begin{table}[H]\centering
+  \caption{\add{#3}}\label{tab:#2}
+  \vspace{6pt}
+  \fontsize{9}{10}\selectfont
+  \input{tables/tab#1}
+  \end{table}}
+\newcommand{\joltfigure}[4]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=#2\linewidth]{plots/fig#1.pdf}\par
+  \vspace{6pt}
+  \caption{\add{#4}}\label{fig:#3}
+  \end{figure}}
+% Keep accepted sections, including captions and cross-references, in black.
+\newcommand{\joltcleansection}[1]{%
+  \begingroup
+  \renewcommand{\add}[1]{##1}%
+  \ifdefined\hypersetup\hypersetup{linkcolor=black}\fi
+  \input{#1}\par
+  \endgroup}
+\input{sections/A-experimental-details}
+\joltcleansection{sections/B-development}
+\input{sections/C-held-out}
+\joltcleansection{sections/D-strength}
+\input{sections/E-ablation}

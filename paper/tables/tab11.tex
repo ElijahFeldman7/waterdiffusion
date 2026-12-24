@@ -1,0 +1,26 @@
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{15pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\add{Steps} & Method & TPR/FPR & $\Delta$ \\
+\midrule
+\multicolumn{4}{l}{Greedy ($T=0$)} \\
+100 steps & JOLT-token & 84.2/4.2 & 0.072 \\
+ & JOLT (lower) & 83.8/4.2 & 0.027 \\
+ & JOLT (higher) & 90.0/4.2 & 0.096 \\
+\addlinespace[3pt]
+300 steps & JOLT-token & 78.2/3.2 & 0.064 \\
+ & JOLT (lower) & 75.8/3.2 & 0.034 \\
+ & JOLT (higher) & 85.2/3.2 & 0.112 \\
+ & dgMARK ($B=5$) & 89.0/3.2 & 0.151 \\
+\midrule
+\multicolumn{4}{l}{\add{Additional settings ($T=0.5$)}} \\
+100 steps & JOLT $(4,0.5)$ & 68.2/0.6 & $-0.042$ \\
+ & JOLT $(4,1)$ & 76.2/0.6 & $-0.081$ \\
+ & JOLT $(4,2)$ & 87.2/0.6 & $-0.091$ \\
+\addlinespace[3pt]
+300 steps & JOLT $(4,1)$ & 71.2/1.0 & 0.079 \\
+ & JOLT $(4,2)$ & 90.4/1.0 & 0.289 \\
+ & dgMARK ($B=1$) & 56.0/2.6 & 0.149 \\
+ & dgMARK ($B=3$) & 81.2/2.6 & 0.169 \\
+\bottomrule
+\end{tabular}

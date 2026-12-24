@@ -1,0 +1,33 @@
+\section{Order-Channel Ablations and Theory Checks}
+\label{sec:ablations}
+\subsection{Order-Channel Ablation}
+\label{sec:scheduler_ablation}
+\add{At 200 tokens, shuffling $\Delta_t$ among candidates lowers JOLT's TPR from 81.4\% to 34.9\%, a drop of 46.5 percentage points (95\% CI $[30.2,62.8]$, $n=43$). Confidence alone gives 14.0\% TPR (Figure~\ref{fig:scheduler_prefix}).}
+
+\joltfigure{7}{.48}{scheduler_prefix}{LLaDA-8B on 80 pilot prompts at $T=0.5$ and $\delta=2$. Guided and shuffled schedules use $\lambda=2$. Each prefix length uses its own threshold and the $n$ prompts for which all three responses reach that length.}
+\joltbreak
+
+\add{We give both schedulers the same saved proposals and match how often they override the confidence-based choice. At $(\delta,\lambda)=(2,2)$, guided scheduling gains 0.114 expected green pairs per step over confidence alone, compared with 0.025 after shuffling (Figure~\ref{fig:scheduler_diagnostics}, Table~\ref{tab:scheduler_replay}).}
+
+\joltfigure{8}{.74}{scheduler_diagnostics}{Gain over confidence alone in each third of the 300-step sequence (left) and each 25-step block (right). We replay JOLT-token states at $\delta=2$ with $\lambda=2$.}
+
+\jolttable{13}{scheduler_replay}{Replay of 24,000 states per $\delta$ (80 pilot prompts, LLaDA-8B, $T=0.5$). The gap is the probability difference between the top two candidates. Regret and gain measure log confidence lost and expected green pairs gained per step relative to confidence alone.}
+
+\subsection{Stochastic and Deterministic Decoding}
+\label{sec:stochastic_decoder}
+\add{The stochastic decoder samples tokens and positions as in Theorems~\joltmainref{thm:token} and~\joltmainref{thm:order}, with $\tau=\lambda/\delta$ ($0.5$ without watermarking). The practical decoder matches or exceeds its TPR (Table~\ref{tab:stochastic_decoder}), but also halves the token bias from $\delta a_t$ to $\delta a_t/2$. We cannot isolate the effect of position sampling.}
+
+\jolttable{14}{stochastic_decoder}{LLaDA-8B on 200 development prompts. Entries give TPR (\%) and mean log perplexity. The unwatermarked row reports FPR in place of TPR. Both decoders use greedy token proposals at $T=0$.}
+\joltbreak
+
+\subsection{Validation of the Small-Tilt Approximation}
+\label{sec:small_tilt}
+\add{The approximation in Proposition~\joltmainref{prop:smalltilt} overestimates mean gain and order KL by 4.7\% and 6.3\% at $\beta=0.5$, and by 9.5\% and 10.5\% at $\beta=2$ (Figure~\ref{fig:small_tilt_validation}).}
+
+\joltfigure{9}{.76}{small_tilt_validation}{Exact and approximate gain (a) and KL (b) over 42,000 LLaDA-8B states ($T=0.5$, 70 prompts at both $\delta=0$ and $2$). We hold proposals and gains fixed and tilt $\pi_{0,\tau}$ by $e^{\beta\Delta}$ at $\tau=0.5$.}
+
+\subsection{Variance Theory and Scheduling Benefit}
+\label{sec:variance_theory}
+\add{As $V_{\rm ord}$ increases from the second to the fifth quintile, mean gain rises from 0.003 to 0.398, consistent with Theorem~\joltmainref{thm:value}. Mean log confidence lost also rises, from 0.005 to 0.421 (Figure~\ref{fig:variance_theory}).}
+
+\joltfigure{10}{.76}{variance_theory}{Gain and log confidence lost relative to confidence alone ($\lambda=2$, $\tau=0.5$). Each quintile contains 9,600 LLaDA-8B states (80 prompts, $T=0.5$, $\delta\in\{0,2\}$). We omit Q1 because its variance and gain are near zero. Bands show 95\% bootstrap intervals over trajectories.}

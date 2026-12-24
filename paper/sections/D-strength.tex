@@ -1,0 +1,24 @@
+\section{Watermark Strength, Response Length and Temperature}
+\label{sec:strength}
+
+\subsection{Continuous Watermark Strength}
+\label{sec:continuous_strength}
+JOLT with $\lambda=2$, which had the highest overall mean detector $z$-score out of all evaluated watermark settings, also had significantly higher $\Delta \log \text{PPL}$ when evaluated on LLADA-8B prompts and $T = 0.5$ (Figure~\ref{fig:continuous_strength}). This implies a possible trade-off between watermark detectability and text quality preservation as $\lambda$ increases. 
+
+
+
+\joltfigure{4}{.96}{continuous_strength}{(a) Mean $z$-score across 200 prompts on LLaDA-8B and $T=0.5$ for  all evaluated watermark settings. (b) TPR on all prompts with response length greater than or equal to the specified observed token length (For example, 191 prompts at 50 tokens, 67 at 250). The detection thresholds are set up separately for each output length to maintain \text{1 \% FPR}}
+
+\subsection{Detection by Observed Length}
+\label{sec:detection_length}
+When evaluating the first 50 tokens of a response, 5-beam dgMARK has an 82.1\% TPR while JOLT has a 59.3\% TPR. At 200 tokens, this gap narrows to 2.9 percentage points (Figure~\ref{fig:fixed_cohort}). This suggests that dgMARK's detectability advantage over JOLT is most prominent on shorter prefixes.
+\joltfigure{5}{.55}{fixed_cohort}{Prefix detection on LLaDA-8B with $T=0.5$ for JOLT $(\delta,\lambda)=(4,2)$ and 5-beam dgMARK across 140 prompts of length 200 tokens or more.}
+\joltbreak
+
+\subsection{Effect of Sampling Temperature}
+\label{sec:temperature_sensitivity}
+At $\delta=2$, adding the order bias $\lambda=1$ increases TPR by 22.5--41.3 percentage points and $\Delta \log \text{PPL}$ by 0.03--0.06 across $T=0.3, 0.5, 0.7$ (Figure~\ref{fig:temperature_sensitivity}, Table~\ref{tab:temperature_cost}). It can be observed that adding the order bias improves detectability as sampling temperature increases.
+
+\joltfigure{6}{1}{temperature_sensitivity}{Effect of sampling temperature on detectability across 80 LLaDA-8B responses. (a) TPR, (b) paired difference in TPR between JOLT and JOLT-token, and (c) fraction of unmasking choices changed by the order bias. Error bars show 95\% confidence intervals.}
+
+\jolttable{12}{temperature_cost}{Mean $\Delta\log\mathrm{PPL}$ and 95\% confidence intervals relative to unwatermarked responses.}

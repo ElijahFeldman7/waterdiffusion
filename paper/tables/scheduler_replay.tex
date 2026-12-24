@@ -1,20 +1,20 @@
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Identical-state replay diagnostics.}
+\caption{\add{\textbf{Same-State Replay Diagnostics} We compare guided and shuffled scheduling on the same 24,000 saved states per $\delta$. Replacement is the share of commits that differ from the confidence-only choice, matched between arms. Confidence gap is the probability gap between the top two candidates. Confidence regret and green gain are the log confidence lost and expected green pairs gained per commit. States are from LLaDA-8B at $T=0.5$ on 80 pilot prompts.}}
 \label{tab:scheduler_replay}
 \small
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-$\delta$ & Arm ($\lambda$) & Replacement (\%) & Confidence gap & Confidence regret \\
+$\delta$ & Arm ($\lambda$) & Replacement (\%) & Confidence gap & Confidence regret & \add{Green gain} \\
 \midrule
-0 & Guided 1 & 7.94 & 0.140 & 0.0220 \\
-0 & Guided 2 & 19.76 & 0.140 & 0.1320 \\
-0 & Shuffle 1 & 7.94 & 0.140 & 0.0215 \\
-0 & Shuffle 2 & 19.76 & 0.140 & 0.1096 \\
-2 & Guided 1 & 7.59 & 0.132 & 0.0223 \\
-2 & Guided 2 & 20.20 & 0.132 & 0.1376 \\
-2 & Shuffle 1 & 7.59 & 0.132 & 0.0203 \\
-2 & Shuffle 2 & 20.20 & 0.132 & 0.1120 \\
+0 & Guided 1 & 7.94 & 0.140 & 0.0220 & \add{0.0395} \\
+0 & Guided 2 & 19.76 & 0.140 & 0.1320 & \add{0.1120} \\
+0 & Shuffle 1 & 7.94 & 0.140 & 0.0215 & \add{0.0180} \\
+0 & Shuffle 2 & 19.76 & 0.140 & 0.1096 & \add{0.0263} \\
+2 & Guided 1 & 7.59 & 0.132 & 0.0223 & \add{0.0380} \\
+2 & Guided 2 & 20.20 & 0.132 & 0.1376 & \add{0.1136} \\
+2 & Shuffle 1 & 7.59 & 0.132 & 0.0203 & \add{0.0163} \\
+2 & Shuffle 2 & 20.20 & 0.132 & 0.1120 & \add{0.0251} \\
 \bottomrule
 \end{tabular}
 \end{table}

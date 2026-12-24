@@ -1,0 +1,15 @@
+\begin{tabular}{@{}llcrrr@{}}
+\toprule
+Model & Method & $(\delta,\lambda)$ & TPR/FPR & $\Delta$ & Time (s) \\
+\midrule
+LLaDA-8B & DLM-KGW (random) & $(3,0)$ & 95.0/0.0 & 1.156 & 50.4 \\
+ & JOLT-token & $(8,0)$ & \textbf{100/0.0} & \textbf{0.305} & 48.4 \\
+ & dgMARK ($B=1$) & -- & \textbf{100/1.2} & 0.308 & \textbf{45.9} \\
+ & JOLT & $(8,1)$ & \textbf{100/0.0} & 0.419 & 50.7 \\
+\midrule
+Dream-7B & DLM-KGW (random) & $(3,0)$ & 97.5/5.0 & 1.315 & 28.5 \\
+ & JOLT-token & $(8,0)$ & \textbf{100/5.0} & 0.492 & 28.6 \\
+ & dgMARK ($B=1$) & -- & \textbf{100/0.0} & \textbf{0.343} & \textbf{25.5} \\
+ & JOLT & $(6,1)$ & \textbf{100/5.0} & 0.463 & 29.6 \\
+\bottomrule
+\end{tabular}

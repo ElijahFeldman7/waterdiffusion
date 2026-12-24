@@ -1,6 +1,6 @@
 \begin{table}[H]
 \centering
-\caption{Development inference cost by GPU. All methods use 300 denoising steps; dgMARK beam search issues extra forward passes.}
+\caption{\add{\textbf{Inference Cost by GPU} We compare the mean decoding time in seconds and forward passes per response, listed as A100/L40S, where $n$ is the number of prompts run on each GPU. All methods use 300 steps, and dgMARK beam search issues extra forward passes. JOLT uses $(\delta,\lambda)=(4,2)$. Responses are generated with LLaDA-8B.}}
 \label{tab:runtime}
 \small
 \setlength{\tabcolsep}{2.5pt}

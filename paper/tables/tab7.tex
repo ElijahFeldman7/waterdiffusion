@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+$T$ & Method & GPU & $n$ & Time (s) & Passes \\
+\midrule
+Greedy & dgMARK $B=1$ & A100/L40S & 119/81 & 14.6/18.3 & 300/300 \\
+Greedy & dgMARK $B=3$ & A100/L40S & 119/81 & 40.7/50.0 & 857/852 \\
+Greedy & dgMARK $B=5$ & A100/L40S & 119/81 & 57.0/69.0 & 1203/1187 \\
+Greedy & JOLT & A100/L40S & 119/81 & 19.9/26.5 & 300/300 \\
+\midrule
+0.5 & dgMARK $B=1$ & A100/L40S & 115/85 & 15.7/22.9 & 300/300 \\
+0.5 & dgMARK $B=3$ & A100/L40S & 116/84 & 43.6/61.5 & 852/846 \\
+0.5 & dgMARK $B=5$ & A100/L40S & 115/85 & 61.0/84.0 & 1195/1180 \\
+0.5 & JOLT & A100/L40S & 115/85 & 19.9/28.4 & 300/300 \\
+\bottomrule
+\end{tabular}

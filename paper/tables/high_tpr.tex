@@ -1,6 +1,6 @@
 \begin{table}[H]
 \centering
-\caption{High-detection operating points from the full development sweep ($n{=}200$). TPR is at calibrated 1\% FPR.}
+\caption{\add{\textbf{High-Detection Operating Points} We compare the highest-TPR setting of each method in the full sweep. JOLT-token uses random (rand., equivalent to DLM-KGW) or confidence (conf.) remasking, and $B$ is beam width. TPR (\%) is at calibrated 1\% FPR, and the highest TPR at each temperature is bolded. Responses are generated with LLaDA-8B on 200 development prompts.}}
 \label{tab:high_tpr}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -8,12 +8,12 @@
 \toprule
 $T$ & Method & $\delta$ & $\lambda$ & TPR & $\Delta$PPL \\
 \midrule
-Greedy & JOLT-token & 6 & 0 & 99.0 & \textbf{0.308} \\
+Greedy & JOLT-token \add{(conf.)} & 6 & 0 & \add{\textbf{99.0}} & 0.308 \\
 Greedy & JOLT & 4 & 2 & \textbf{99.0} & 0.382 \\
 Greedy & dgMARK ($B{=}5$) & -- & -- & 97.5 & 0.188 \\
 \addlinespace[2pt]
 $0.5$ & JOLT-token (rand.) & 6 & 0 & 85.5 & 0.695 \\
-$0.5$ & JOLT-token (conf.) & 6 & 0 & 89.0 & \textbf{0.103} \\
+$0.5$ & JOLT-token (conf.) & 6 & 0 & 89.0 & 0.103 \\
 $0.5$ & dgMARK ($B{=}5$) & -- & -- & \textbf{97.5} & 0.293 \\
 $0.5$ & JOLT & 4 & 2 & \textbf{97.5} & 0.296 \\
 \bottomrule

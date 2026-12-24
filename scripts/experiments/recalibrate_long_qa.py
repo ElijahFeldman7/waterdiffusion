@@ -1,4 +1,8 @@
-"""Recalibrate the 384-step QA test summaries at 1% FPR using all unwatermarked responses."""
+"""Recompute the 384-step QA test summaries at 1% FPR from calibration nulls only.
+
+Thresholds are locked on the 200 unwatermarked calibration responses; the 80
+unwatermarked test responses provide an independent FPR measurement.
+"""
 import json
 import math
 from pathlib import Path
@@ -26,14 +30,12 @@ def main():
         test = read(sorted((root / 'test').glob('gen_shard_*.jsonl')))
         null_cal = [r for r in cal if r['method'] == 'none']
         null_test = [r for r in test if r['method'] == 'none']
-        null = null_cal + null_test
-        thresholds = {col: threshold([r[col] for r in null]) for col in ('green_score', 'dg_score')}
-        locked = {col: threshold([r[col] for r in null_cal]) for col in ('green_score', 'dg_score')}
+        thresholds = {col: threshold([r[col] for r in null_cal]) for col in ('green_score', 'dg_score')}
         for m in dict.fromkeys(r['method'] for r in test):
             rows = [r for r in test if r['method'] == m]
             col = 'dg_score' if m.startswith('dgmark') else 'green_score'
             out.append(dict(model=model, method=m, detector=col, n=len(rows),
-                            threshold=thresholds[col], locked_threshold=locked[col],
+                            threshold=thresholds[col],
                             tpr=float(np.mean([r[col] > thresholds[col] for r in rows])),
                             fpr=float(np.mean([r[col] > thresholds[col] for r in null_test]))))
     df = pd.DataFrame(out)

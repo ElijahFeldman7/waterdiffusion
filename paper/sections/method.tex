@@ -24,7 +24,7 @@ We use the red-green scheme of \citet{kirchenbauer2023watermark}, as adapted to 
 \begin{equation}
   z(\omega) \;=\; \frac{\mathcal G(\omega) - \gamma\, n}{\sqrt{n\,\gamma(1-\gamma)}}, \qquad n = |R|,
 \end{equation}
-where $R$ contains one occurrence of each distinct scored pair and $\mathcal G(\omega)=\sum_{t\in R}G[\omega_{t-1},\omega_t]$. We use a one sided binomial test.
+where $R$ contains one occurrence of each distinct scored pair and $\mathcal G(\omega)=\sum_{t\in R}G[\omega_{t-1},\omega_t]$. We use a one sided binomial test (see Appendix~\ref{sec:proof_power} for detection power).
 
 \begin{proposition}[Detection power]\label{prop:power}
 If, at fixed $n$, a watermark raises the probability that a scored pair is green from $\gamma$ to $\gamma + \eta$, $\eta$ is the green lift. Under an independent Bernoulli approximation for scored pairs, $\mathcal{G}$ is approximately normal with mean $n(\gamma+\eta)$ and variance $n(\gamma+\eta)(1-\gamma-\eta)$. The true positive rate at false positive rate $\alpha$ is
@@ -54,7 +54,7 @@ For any watermarked decoder $(q,\pi)$, with conditionally independent proposals 
 \end{equation}
 \end{theorem}
 
-The scheduling distributions are conditioned on the current proposals and decoding state. The bound is finite when the watermarked trajectory distribution is supported by the base distribution.
+The scheduling distributions are conditioned on the current proposals and decoding state. The bound (proved in Appendix~\ref{sec:proof_trajectory}) is finite when the watermarked trajectory distribution is supported by the base distribution.
 
 The DLM watermark can change the logits that a position writes with the token channel or when a position is written with the order channel.
 
@@ -74,7 +74,7 @@ For the token channel, we linearize $J$ around the current beliefs to optimize t
         -\frac{1}{\delta}\mathrm{KL}(\pi\|\pi_{0,\tau})\right),
 \end{aligned}
 \end{equation}
-where $a_t$ is the token reward and $\Delta_t$ is the change in energy from committing position $t$. This approximates the gain and cost of the full decoding trajectory locally.
+where $a_t$ is the token reward and $\Delta_t$ is the change in energy from committing position $t$. This approximates the gain and cost of the full decoding trajectory locally (Appendix~\ref{sec:proof_tilts}).
 
 \begin{theorem}[Optimal token tilt]\label{thm:token}
 
@@ -113,7 +113,7 @@ and
 \end{equation}
 \end{proposition}
 
-Figure~\ref{fig:small_tilt_validation} compares these approximations with exact order-channel gain and KL on saved decoding states.
+Figure~\ref{fig:small_tilt_validation} compares these approximations with exact order-channel gain and KL on saved decoding states (Appendix~\ref{sec:small_tilt}).
 
 We define the variance of the token and order channels
 as
@@ -144,7 +144,7 @@ For the additive local objectives, the maximum expected green gains to leading o
 \end{equation}
 \end{theorem}
 
-Thus, we have found the main idea behind our algorithm. The signal is greatest when variance is higher. If we can exploit this to give a greater local green boost at the same fixed KL, in theory we will provide stronger detection.
+Thus, we have found the main idea behind our algorithm. The signal is greatest when variance is higher (Appendices~\ref{sec:proof_value} and~\ref{sec:variance_theory}). If we can exploit this to give a greater local green boost at the same fixed KL, in theory we will provide stronger detection.
 
 \subsection{Our Algorithm}
 \begin{algorithm}[H]
@@ -164,7 +164,7 @@ Thus, we have found the main idea behind our algorithm. The signal is greatest w
 \STATE \textbf{return} $\tilde{\omega}$
 \end{algorithmic}
 \end{algorithm}
-In practice, we retain the deterministic selection of the original decoder and tune $\lambda$ independently of $\delta$. At $\tau=0$, changing the deterministic scheduling choice incurs infinite trajectory KL. We use the stochastic derivation to motivate the score perturbation and evaluate the deterministic scheduler empirically. We commit the positions with the highest perturbed scores. At each decoding step, the model produces logits for each masked position (Algorithm~\ref{alg:jolt}). We use the predicted token distributions as beliefs and one-hot vectors at committed positions. We add $\delta a_t(v)$ to the logit of token $v$ at position $t$, where $a_t(v)$ measures the increase in green energy by placing token $v$ there. This is the sum of the two adjacent pairs it contributes to. We sample one proposal at each candidate position.
+In practice, we retain the deterministic selection of the original decoder and tune $\lambda$ independently of $\delta$. At $\tau=0$, changing the deterministic scheduling choice incurs infinite trajectory KL. We use the stochastic derivation to motivate the score perturbation and evaluate the deterministic scheduler empirically (Appendix~\ref{sec:stochastic_decoder}). We commit the positions with the highest perturbed scores. At each decoding step, the model produces logits for each masked position (Algorithm~\ref{alg:jolt}). We use the predicted token distributions as beliefs and one-hot vectors at committed positions. We add $\delta a_t(v)$ to the logit of token $v$ at position $t$, where $a_t(v)$ measures the increase in green energy by placing token $v$ there. This is the sum of the two adjacent pairs it contributes to. We sample one proposal at each candidate position.
 
 The scheduler then computes the gain of commiting each proposal $v_t$. It compares the expected green count when position $t$ is fixed to $v_t$, comparing this to when the token is averaged over the current tilted belief. The beliefs at the other positions are fixed. We add the estimated gain to the proposal's log confidence, which gives each position a score of $u_t + \lambda \Delta_t$, where $\Delta_t$ is the gain of commiting a proposal. The scheduler commits the $k_n$ highest scoring proposals and will discard the rest, then at the next decoding step the model makes the proposals again with the newly commited tokens as context.
 

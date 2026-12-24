@@ -1,4 +1,5 @@
 \subsection{Detection Power}
+\label{sec:proof_power}
 
 \begin{proof}[Proof of Proposition~\ref{prop:power}]
 Let $x=\gamma+\eta$ and $z_\alpha=\Phi^{-1}(1-\alpha)$.
@@ -37,6 +38,7 @@ where the last equality follows from $1-\Phi(t)=\Phi(-t)$.
 \end{proof}
 
 \subsection{Trajectory KL Decomposition}
+\label{sec:proof_trajectory}
 
 \begin{proof}[Proof of Theorem~\ref{thm:trajectory}]
 Let $\Xi_\omega$ denote the set of all trajectories that produce
@@ -102,6 +104,7 @@ Applying the law of total expectation to both terms gives
 
 
 \subsection{Optimizing the Token and Order Channels}
+\label{sec:proof_tilts}
 
 Let $d_t$ denote the change in the model's belief at position $t$ at a fixed denoising step. Then, 
 \begin{equation}
@@ -158,6 +161,7 @@ Therefore, the optimal scheduler adds $\lambda\Delta_t$ to each position's confi
 
 
 \subsection{Watermark Signal from Each Channel}
+\label{sec:proof_value}
 
 \begin{proof}[Proof of Proposition~\ref{prop:smalltilt}]
 Let $\psi(\delta)=\log\sum_v r(v)e^{\delta f(v)}$. Then, 

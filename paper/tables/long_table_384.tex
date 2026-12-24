@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
 \centering
-\caption{Long-form QA evaluation at 384 denoising steps ($T{=}0.8$, $n{=}80$ test prompts). Operating points are locked on a 40-prompt development split targeting 90\% TPR; thresholds are calibrated at 1\% FPR on all 280 unwatermarked responses (200 calibration and 80 test nulls), and TPR/FPR (\%) is reported on the test split. $\Delta$ is change in log PPL.}
+\caption{Long-form QA evaluation at 384 denoising steps ($T{=}0.8$, $n{=}80$ test prompts). Operating points are locked on a 40-prompt development split targeting 90\% TPR; thresholds are calibrated at 1\% FPR on the 200 unwatermarked calibration responses, and TPR/FPR (\%) is reported on the test split, with FPR measured independently on its 80 unwatermarked responses. $\Delta$ is change in log PPL.}
 \label{tab:long_qa}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -13,10 +13,10 @@ LLaDA-8B & DLM-KGW (random) & $(3,0)$ & 95.0/0.0 & 1.156 & 50.4 \\
  & dgMARK ($B{=}1$) & -- & \textbf{100/1.2} & 0.308 & \textbf{45.9} \\
  & JOLT & $(8,1)$ & \textbf{100/0.0} & 0.419 & 50.7 \\
 \midrule
-Dream-7B & DLM-KGW (random) & $(3,0)$ & 96.3/1.3 & 1.315 & 28.5 \\
- & JOLT-token & $(8,0)$ & \textbf{100/1.3} & \textbf{0.492} & 28.6 \\
+Dream-7B & DLM-KGW (random) & $(3,0)$ & 97.5/5.0 & 1.315 & 28.5 \\
+ & JOLT-token & $(8,0)$ & \textbf{100/5.0} & 0.492 & 28.6 \\
  & dgMARK ($B{=}1$) & -- & \textbf{100/0.0} & \textbf{0.343} & \textbf{25.5} \\
- & JOLT & $(6,1)$ & \textbf{100/1.3} & 0.463 & 29.6 \\
+ & JOLT & $(6,1)$ & \textbf{100/5.0} & 0.463 & 29.6 \\
 \bottomrule
 \end{tabular}
 \end{table}

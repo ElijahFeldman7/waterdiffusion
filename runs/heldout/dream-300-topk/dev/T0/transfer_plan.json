@@ -1,0 +1,21 @@
+{
+  "refine": true,
+  "regions": [
+    {
+      "target": 0.075,
+      "matched": false
+    },
+    {
+      "target": 0.175,
+      "matched": false
+    },
+    {
+      "target": 0.275,
+      "matched": true,
+      "token": "zurich:delta=3",
+      "joint": "joint:delta=3,order=0.5",
+      "token_cost": 0.24039905071258544,
+      "joint_cost": 0.25428320680345806
+    }
+  ]
+}

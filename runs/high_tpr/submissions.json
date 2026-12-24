@@ -1,0 +1,34 @@
+{
+  "high-tpr-llada-100-t0.5-dev-generate": {
+    "job": "65708044",
+    "attempts": 1
+  },
+  "high-tpr-llada-300-t0.5-dev-generate": {
+    "job": "65708045",
+    "attempts": 1
+  },
+  "high-tpr-dream-100-t0.5-dev-generate": {
+    "job": "65708046",
+    "attempts": 1
+  },
+  "high-tpr-dream-300-t0.5-dev-generate": {
+    "job": "65708047",
+    "attempts": 1
+  },
+  "high-tpr-llada-100-t0-dev-generate": {
+    "job": "65708048",
+    "attempts": 1
+  },
+  "high-tpr-llada-300-t0-dev-generate": {
+    "job": "65708049",
+    "attempts": 1
+  },
+  "high-tpr-dream-100-t0-dev-generate": {
+    "job": "65708050",
+    "attempts": 1
+  },
+  "high-tpr-dream-300-t0-dev-generate": {
+    "job": "65708051",
+    "attempts": 1
+  }
+}

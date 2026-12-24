@@ -1,21 +1,25 @@
-\begin{table}[H]
+\begin{table}[t]
 \centering
-\caption{Mean inference time at $T=0.5$ ($n=200$), matched by TPR. Higher TPR and faster times are bolded.}
+\caption{Inference cost at $T{=}0.5$ ($n{=}200$). All methods use 300 denoising steps; JOLT uses one forward pass per step.}
 \label{tab:inference_comparison}
-\small
+\scriptsize
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lccrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Method & $\delta$ & $\lambda$ & TPR (\%) & $\log\mathrm{PPL}$ & Time (s) \\
+Method & TPR & $\Delta$PPL & Passes & Pass/tok & Sec. \\
 \midrule
-dgMARK ($B=1$) & & & 83.5 & 1.212 & \textbf{18.76} \\
-JOLT & 4 & 1 & \textbf{89.5} & 1.106 & 23.52 \\
+Unwatermarked & 1.5 & 0.000 & 300 & 1.24 & \textbf{14.3} \\
+JOLT-token (conf.) & 79.5 & 0.072 & 300 & 1.22 & 19.6 \\
+DLM-KGW (random) & 85.5 & 0.695 & 300 & 1.25 & 19.5 \\
+\midrule
+dgMARK ($B{=}1$) & 83.5 & 0.230 & 300 & 1.32 & \textbf{18.8} \\
+JOLT (4,1) & \textbf{89.5} & \textbf{0.125} & \textbf{300} & \textbf{1.21} & 23.5 \\
 \addlinespace[1pt]
-dgMARK ($B=3$) & & & 93.5 & 1.246 & 51.14 \\
-JOLT & 3 & 2 & \textbf{94.0} & 1.220 & \textbf{23.52} \\
+dgMARK ($B{=}3$) & 93.5 & 0.265 & 849 & 3.58 & 51.1 \\
+JOLT (3,2) & \textbf{94.0} & \textbf{0.239} & \textbf{300} & \textbf{1.18} & \textbf{23.5} \\
 \addlinespace[1pt]
-dgMARK ($B=5$) & & & \textbf{97.5} & 1.275 & 70.78 \\
-JOLT & 4 & 2 & \textbf{97.5} & 1.277 & \textbf{23.51} \\
+dgMARK ($B{=}5$) & \textbf{97.5} & \textbf{0.293} & 1189 & 4.77 & 70.8 \\
+JOLT (4,2) & \textbf{97.5} & 0.296 & \textbf{300} & \textbf{1.15} & \textbf{23.5} \\
 \bottomrule
 \end{tabular}
 \end{table}

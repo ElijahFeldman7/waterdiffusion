@@ -1,0 +1,17 @@
+{
+  "refine": true,
+  "regions": [
+    {
+      "target": 0.075,
+      "matched": false
+    },
+    {
+      "target": 0.175,
+      "matched": false
+    },
+    {
+      "target": 0.275,
+      "matched": false
+    }
+  ]
+}

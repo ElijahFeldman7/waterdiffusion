@@ -1,0 +1,61 @@
+{
+  "selections": [
+    {
+      "target": 0.9,
+      "family": "zurich",
+      "reached": false,
+      "method": "zurich:delta=12",
+      "dev_tpr": 0.09,
+      "dev_log_ppl": 6.094481143739916
+    },
+    {
+      "target": 0.9,
+      "family": "joint",
+      "reached": false,
+      "method": "joint:delta=10,order=3",
+      "dev_tpr": 0.66,
+      "dev_log_ppl": 2.810368106161293
+    },
+    {
+      "target": 0.95,
+      "family": "zurich",
+      "reached": false,
+      "method": "zurich:delta=12",
+      "dev_tpr": 0.09,
+      "dev_log_ppl": 6.094481143739916
+    },
+    {
+      "target": 0.95,
+      "family": "joint",
+      "reached": false,
+      "method": "joint:delta=10,order=3",
+      "dev_tpr": 0.66,
+      "dev_log_ppl": 2.810368106161293
+    },
+    {
+      "target": 0.99,
+      "family": "zurich",
+      "reached": false,
+      "method": "zurich:delta=12",
+      "dev_tpr": 0.09,
+      "dev_log_ppl": 6.094481143739916
+    },
+    {
+      "target": 0.99,
+      "family": "joint",
+      "reached": false,
+      "method": "joint:delta=10,order=3",
+      "dev_tpr": 0.66,
+      "dev_log_ppl": 2.810368106161293
+    }
+  ],
+  "thresholds": {
+    "green_score": 1.0162687680832918,
+    "dg_score": 1.0
+  },
+  "methods": [
+    "none",
+    "zurich:delta=12",
+    "joint:delta=10,order=3"
+  ]
+}

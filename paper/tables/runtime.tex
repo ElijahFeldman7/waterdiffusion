@@ -1,28 +1,22 @@
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Development inference costs by GPU.}
+\caption{Development inference cost by GPU. All methods use 300 denoising steps; dgMARK beam search issues extra forward passes.}
 \label{tab:runtime}
 \small
-\begin{tabular}{lrrrrrr}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrr@{}}
 \toprule
-$T$ & Method & GPU & $n$ & Seconds & Passes & Tokens \\
+$T$ & Method & GPU & $n$ & Sec. & Passes \\
 \midrule
-Greedy & dgMARK 1 & A100 40GB & 119 & 14.58 & 300.0 & 242.8 \\
-Greedy & dgMARK 1 & L40S & 81 & 18.26 & 300.0 & 232.8 \\
-Greedy & dgMARK 3 & A100 40GB & 119 & 40.72 & 857.1 & 251.5 \\
-Greedy & dgMARK 3 & L40S & 81 & 50.03 & 851.8 & 243.4 \\
-Greedy & dgMARK 5 & A100 40GB & 119 & 56.96 & 1202.7 & 254.5 \\
-Greedy & dgMARK 5 & L40S & 81 & 69.02 & 1187.3 & 242.9 \\
-Greedy & JOLT & A100 40GB & 119 & 19.92 & 300.0 & 244.0 \\
-Greedy & JOLT & L40S & 81 & 26.50 & 300.0 & 251.5 \\
-$0.5$ & dgMARK 1 & A100 40GB & 115 & 15.67 & 300.0 & 222.1 \\
-$0.5$ & dgMARK 1 & L40S & 85 & 22.94 & 300.0 & 232.6 \\
-$0.5$ & dgMARK 3 & A100 40GB & 116 & 43.62 & 852.1 & 241.7 \\
-$0.5$ & dgMARK 3 & L40S & 84 & 61.52 & 845.7 & 231.8 \\
-$0.5$ & dgMARK 5 & A100 40GB & 115 & 60.99 & 1195.2 & 254.3 \\
-$0.5$ & dgMARK 5 & L40S & 85 & 84.02 & 1180.2 & 242.6 \\
-$0.5$ & JOLT & A100 40GB & 115 & 19.93 & 300.0 & 267.5 \\
-$0.5$ & JOLT & L40S & 85 & 28.35 & 300.0 & 251.3 \\
+Greedy & dgMARK $B{=}1$ & A100/L40S & 119/81 & 14.6/18.3 & 300/300 \\
+Greedy & dgMARK $B{=}3$ & A100/L40S & 119/81 & 40.7/50.0 & 857/852 \\
+Greedy & dgMARK $B{=}5$ & A100/L40S & 119/81 & 57.0/69.0 & 1203/1187 \\
+Greedy & JOLT & A100/L40S & 119/81 & 19.9/26.5 & 300/300 \\
+\addlinespace[2pt]
+$0.5$ & dgMARK $B{=}1$ & A100/L40S & 115/85 & 15.7/22.9 & 300/300 \\
+$0.5$ & dgMARK $B{=}3$ & A100/L40S & 116/84 & 43.6/61.5 & 852/846 \\
+$0.5$ & dgMARK $B{=}5$ & A100/L40S & 115/85 & 61.0/84.0 & 1195/1180 \\
+$0.5$ & JOLT & A100/L40S & 115/85 & 19.9/28.4 & 300/300 \\
 \bottomrule
 \end{tabular}
 \end{table}

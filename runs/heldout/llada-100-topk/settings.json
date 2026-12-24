@@ -1,0 +1,13 @@
+{
+  "model": "GSAI-ML/LLaDA-8B-Instruct",
+  "revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "seed": 0,
+  "steps": 100,
+  "gen_length": 300,
+  "block_length": 25,
+  "policy": "topk",
+  "ppl_model": "Qwen/Qwen2.5-32B-Instruct",
+  "gamma": 0.25,
+  "context": -1,
+  "split_source": "/scratch/ef594/waterdiffusion-followup/runs/followup/splits.json"
+}

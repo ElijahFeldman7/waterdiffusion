@@ -1,0 +1,43 @@
+{
+  "model": "GSAI-ML/LLaDA-8B-Instruct",
+  "revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "steps": 300,
+  "seed": 0,
+  "gen_length": 300,
+  "block_length": 25,
+  "policy": "topk",
+  "ppl_model": "Qwen/Qwen2.5-32B-Instruct",
+  "grid": [
+    "none",
+    "zurich:delta=4",
+    "zurich:delta=5",
+    "zurich:delta=6",
+    "zurich:delta=7",
+    "zurich:delta=8",
+    "zurich:delta=10",
+    "zurich:delta=12",
+    "joint:delta=3,order=1",
+    "joint:delta=3,order=2",
+    "joint:delta=3,order=3",
+    "joint:delta=4,order=1",
+    "joint:delta=4,order=2",
+    "joint:delta=4,order=3",
+    "joint:delta=5,order=1",
+    "joint:delta=5,order=2",
+    "joint:delta=5,order=3",
+    "joint:delta=6,order=1",
+    "joint:delta=6,order=2",
+    "joint:delta=6,order=3",
+    "joint:delta=8,order=1",
+    "joint:delta=8,order=2",
+    "joint:delta=8,order=3",
+    "joint:delta=10,order=1",
+    "joint:delta=10,order=2",
+    "joint:delta=10,order=3"
+  ],
+  "targets": [
+    0.9,
+    0.95,
+    0.99
+  ]
+}

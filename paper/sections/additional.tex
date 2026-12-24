@@ -1,4 +1,4 @@
-This appendix collects the supporting results for Section~\ref{sec:results}: the full detection--quality sweeps and calibration (\ref{sec:full_sweep}), sensitivity to sampling temperature (\ref{sec:temperature_sensitivity}), the order-channel ablation (\ref{sec:scheduler_ablation}), a check of the small-tilt approximation (\ref{sec:small_tilt}), a comparison of stochastic and deterministic decoding (\ref{sec:stochastic_decoder}), and detection by observed length against dgMARK (\ref{sec:detection_length}).
+This appendix collects the supporting results for Section~\ref{sec:results}: the full detection--quality sweeps and calibration (\ref{sec:full_sweep}), very-high-TPR operating points (\ref{sec:high_tpr}), continuous watermark-strength reanalysis (\ref{sec:continuous_strength}), sensitivity to sampling temperature (\ref{sec:temperature_sensitivity}), the order-channel ablation and its same-state diagnostics (\ref{sec:scheduler_ablation}), saved-state variance-theory check (\ref{sec:variance_theory}), a check of the small-tilt approximation and order-channel value (\ref{sec:small_tilt}), a comparison of stochastic and deterministic decoding (\ref{sec:stochastic_decoder}), long-form QA at 384 steps (\ref{sec:long_qa}), and detection by observed length against dgMARK (\ref{sec:detection_length}).
 
 \subsection{Detection and Quality Across the Full Sweep}
 \label{sec:full_sweep}
@@ -10,6 +10,12 @@ Figure~\ref{fig:strength_sweeps} shows every development configuration behind Fi
     \label{fig:strength_sweeps}
 \end{figure}
 \input{tables/calibration}
+\input{tables/runtime}
+
+\subsection{Reaching High TPR}
+\label{sec:high_tpr}
+Table~\ref{tab:high_tpr} reports the highest-detection operating points from the full development sweep. Under greedy decoding, JOLT reaches 99.0\% TPR at $\delta=4,\lambda=2$, while token-only watermarking reaches the same TPR only at $\delta=6$ with a smaller quality cost but a weaker sampled-temperature frontier. At $T=0.5$, JOLT reaches 97.5\% TPR at 0.296 $\Delta\log\mathrm{PPL}$; the strongest random-remasking token baseline reaches 85.5\% at 0.695, and the confidence-token baseline reaches 89.0\% at 0.103 but does not reach the same high-TPR regime in this sweep.
+\input{tables/high_tpr}
 
 \subsection{Effect of Sampling Temperature}
 \label{sec:temperature_sensitivity}
@@ -32,9 +38,18 @@ Table~\ref{tab:scheduler_effect} reports TPR at a threshold calibrated to 1\% FP
     \label{fig:scheduler_prefix}
 \end{figure}
 
+Figure~\ref{fig:scheduler_diagnostics} summarizes the same-state replay gain by generation phase and block position. The guided score yields larger per-commit green-energy gain than the shuffled control at the same override budget.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=.72\linewidth]{figures/scheduler_diagnostics.pdf}
+    \caption{Green-energy gain per commit from same-state replay ($T=0.5$, $\delta=2$, $\lambda=2$, $n=80$). Guided scheduling improves over the shuffled control across generation phases and within-block positions.}
+    \label{fig:scheduler_diagnostics}
+\end{figure}
+\input{tables/scheduler_replay}
+
 \subsection{Validation of the Small-Tilt Approximation}
 \label{sec:small_tilt}
-On 42,000 saved decoding states, the small-tilt formulas overestimate the exact mean order-channel gain and KL by about 1\% at $\beta=0.1$ and 10\% at $\beta=2$ (Figure~\ref{fig:small_tilt_validation}).
+On 42,000 saved decoding states, the small-tilt formulas overestimate the exact mean order-channel gain and KL by about 1\% at $\beta=0.1$ and 10\% at $\beta=2$ (Figure~\ref{fig:small_tilt_validation}). This supports the local approximation used by Theorem~\ref{thm:value}: at small tilt strengths the order channel's empirical gain/KL follows the predicted variance-controlled regime, while larger strengths show the expected second-order saturation.
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/small_tilt_validation.pdf}
@@ -44,13 +59,21 @@ On 42,000 saved decoding states, the small-tilt formulas overestimate the exact 
 
 \subsection{Stochastic and Deterministic Decoding}
 \label{sec:stochastic_decoder}
-We also evaluate a finite-support implementation of the token and order tilts derived in Section~\ref{sec:approach}. It normalizes the model distribution over the top 50 tokens before applying the token tilt of Theorem~\ref{thm:token}. After drawing proposals, it computes the commit gains using the tilted beliefs and samples a position according to Theorem~\ref{thm:order}, with $u_t=\log p_t(v_t)$ and $\tau=\lambda/\delta$. The practical decoder uses the DLM-KGW token bias, ranks proposals by their confidence under the tilted logits plus the order gain, and commits the highest-scoring position. Table~\ref{tab:stochastic_decoder} compares the two implementations on the same 200 development prompts for each token temperature. Each implementation uses its own 400 unwatermarked calibration outputs to set the detection threshold at 1\% FPR. The stochastic decoder's unwatermarked reference uses $\tau=0.5$.
+The trajectory-KL decomposition is stated for stochastic proposal and commit distributions. The deployed JOLT decoder keeps the deterministic confidence scheduler and uses the derived score perturbation $u_t+\lambda\Delta_t$ as a practical approximation. This makes the empirical quality cost finite and measurable by $\Delta\log\mathrm{PPL}$ and confidence regret, even though a hard reorder has infinite KL under a deterministic reference.
+
+We also evaluate a finite-support stochastic implementation of the token and order tilts derived in Section~\ref{sec:approach}. It normalizes the model distribution over the top 50 tokens before applying the token tilt of Theorem~\ref{thm:token}. After drawing proposals, it computes commit gains using the tilted beliefs and samples a position according to Theorem~\ref{thm:order}, with $u_t=\log p_t(v_t)$ and $\tau=\lambda/\delta$. Table~\ref{tab:stochastic_decoder} compares the two implementations on the same 200 development prompts. The deterministic implementation is substantially stronger at $T=0.5$, supporting the use of the derived score in the practical decoder while keeping the stochastic version as the theory-aligned reference.
 \input{tables/stochastic_decoder}
 
 \subsection{Additional Held-Out Operating Points}
 \label{sec:heldout_greedy}
-Table~\ref{tab:heldout_greedy} reports the greedy comparison and additional sampled configurations from the held-out evaluation in Table~\ref{tab:heldout_models}.
+Tables~\ref{tab:heldout_models} and~\ref{tab:heldout_greedy} report additional frozen LLaDA operating points on the 500-prompt held-out split, grouped by similar quality cost and including greedy decoding. The Dream operating points with model-specific selection are reported in Tables~\ref{tab:high_tpr_heldout} and~\ref{tab:long_qa}; moderate LLaDA-tuned strengths do not transfer to Dream, where they perturb perplexity without pushing the detector score past the calibrated threshold. For instance, at $T=0.5$ and 300 steps, transferring JOLT $(4,2)$ to Dream gives mean green z-score $0.42$ against a $1.02$ threshold at $\Delta\log\mathrm{PPL}=1.97$ (15.4\% TPR), whereas Dream-selected JOLT $(10,3)$ gives mean z-score $6.07$ at $\Delta\log\mathrm{PPL}=1.08$ (67.2\% TPR). Token-only $\delta=12$ on the same Dream split still has mean z-score $0.18$ at $\Delta\log\mathrm{PPL}=2.09$ (6.4\% TPR), showing that the order channel supplies the signal that the token tilt alone cannot on this model.
+\input{tables/heldout_models}
 \input{tables/heldout_greedy}
+
+\subsection{Long-Form QA at 384 Steps}
+\label{sec:long_qa}
+On longer, more constrained QA prompts (384 denoising steps, $T=0.8$), both models reach 100\% TPR with JOLT, JOLT-token, and base dgMARK at calibrated 1\% FPR (Table~\ref{tab:long_qa}). On Dream, JOLT $(\delta,\lambda)=(6,1)$ reaches 100\% TPR at 1.3\% observed FPR and $\Delta\log\mathrm{PPL}=0.463$, versus 96.3\% TPR at $\Delta\log\mathrm{PPL}=1.315$ for random-remasking DLM-KGW. The corresponding LLaDA operating points show the same pattern.
+\input{tables/long_table_384}
 
 \subsection{Detection by Observed Length}
 \label{sec:detection_length}
@@ -62,5 +85,24 @@ Figure~\ref{fig:fixed_cohort} compares JOLT with 5-beam dgMARK when only a prefi
     \label{fig:fixed_cohort}
 \end{figure}
 
-% Place every figure from this appendix before the proofs begin.
 \clearpage
+
+\subsection{Continuous Watermark Strength}
+\label{sec:continuous_strength}
+TPR at 300 tokens can saturate before the underlying detector signal does. We therefore reanalyze the $T=0.5$ development sweep using continuous strength metrics: mean green rate, mean detector z-score, and TPR as a function of observed text length. Figure~\ref{fig:continuous_strength} compares JOLT, JOLT-token, and dgMARK under the default low-confidence remasking (random-remasking variants are omitted from panel~(a) because they incur $\Delta\log\mathrm{PPL}\approx0.5$--$0.7$, far outside the matched-quality regime). At matched $\Delta\log\mathrm{PPL}$, adding the order channel raises mean z-score; at matched or lower quality cost, JOLT also reaches higher TPR on short prefixes.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/continuous_strength.pdf}
+    \caption{Continuous watermark strength on the $T=0.5$ development sweep ($n=200$). (a)~Mean green-list z-score versus quality cost for JOLT-token ($\delta=1$--$6$) and JOLT at fixed order strength $\lambda$. (b)~TPR at calibrated 1\% FPR by observed prefix length (fixed cohort of 67--191 prompts per length); thresholds are calibrated separately at each length on unwatermarked responses, using the parity detector for dgMARK. dgMARK 5-beam reaches higher short-prefix TPR but at a substantially larger quality cost ($\Delta\log\mathrm{PPL}=0.293$).}
+    \label{fig:continuous_strength}
+\end{figure}
+
+\subsection{Variance Theory and Scheduling Benefit}
+\label{sec:variance_theory}
+We test whether the order-channel variance predicts useful scheduling opportunities on the 48{,}000 saved same-state replay steps ($T{=}0.5$, $\delta{=}2$, $\lambda{=}2$). For each state we compute the order variance $V_{\mathrm{ord}}=\mathrm{Var}_{\pi_{0,\tau}}(\Delta)$ under the confidence reference $\pi_{0,\tau}$ ($\tau=0.5$), the confidence sacrifice $c=u_{\mathrm{confidence}}-u_{\mathrm{JOLT}}$, and the local green-energy gain $g=\Delta_{\mathrm{JOLT}}-\Delta_{\mathrm{confidence}}$. The replay traces do not store $V_{\mathrm{tok}}$, so we bin states by $V_{\mathrm{ord}}$ quantiles (Q2--Q5 shown; Q1 is the near-zero-variance mass). Intervals are 95\% bootstrap CIs over trajectories.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/variance_theory.pdf}
+    \caption{Saved-state test of the order-channel theory ($T{=}0.5$, $\delta{=}2$, $\lambda{=}2$, 48k states). (a)~Mean local green-energy gain over the confidence scheduler by $V_{\mathrm{ord}}$ quantile bin. (b)~Mean confidence sacrifice for JOLT's selected position. Higher-$V_{\mathrm{ord}}$ states yield larger local gains at larger confidence cost.}
+    \label{fig:variance_theory}
+\end{figure}

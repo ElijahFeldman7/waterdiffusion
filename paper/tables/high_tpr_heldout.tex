@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Held-out evaluation at high detection ($n{=}500$). For each model, JOLT and JOLT-token operating points are selected on a disjoint 100-prompt development set targeting 90--99\% TPR at 1\% FPR (falling back to the highest-TPR point when no target is reached); thresholds are calibrated on 400 unwatermarked responses. Detection reports observed TPR/FPR (\%), and $\Delta$ is change in log PPL.}
+\label{tab:high_tpr_heldout}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llc cccc cc@{}}
+\toprule
+ & & & \multicolumn{3}{c}{JOLT} & \multicolumn{3}{c}{JOLT-token} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Model & Steps & $T$ & $(\delta,\lambda)$ & TPR/FPR & $\Delta$ & $\delta$ & TPR/FPR & $\Delta$ \\
+\midrule
+LLaDA & 100 & 0 & (8,2) & 97.2/4.2 & 0.294 & 10 & 98.6/4.2 & 0.118 \\
+ & & 0.5 & (6,3) & 94.8/0.6 & 0.189 & 12 & 95.2/0.6 & $-0.378$ \\
+\addlinespace[1pt]
+ & 300 & 0 & (10,1) & \textbf{99.2/3.2} & 0.268 & 12 & 99.0/3.2 & \textbf{0.192} \\
+ & & 0.5 & (5,3) & \textbf{97.2/1.0} & 0.542 & 12 & 95.0/1.0 & \textbf{0.284} \\
+\midrule
+Dream & 100 & 0 & (10,3) & \textbf{46.2/2.0} & \textbf{3.202} & 12 & 34.8/2.0 & 3.998 \\
+ & & 0.5 & (10,3) & \textbf{73.0/2.2} & \textbf{1.125} & 12 & 18.2/2.2 & 2.136 \\
+\addlinespace[1pt]
+ & 300 & 0 & (10,3) & \textbf{42.4/3.0} & \textbf{2.793} & 12 & 13.4/3.0 & 3.151 \\
+ & & 0.5 & (10,3) & \textbf{67.2/1.8} & \textbf{1.082} & 12 & 6.4/1.8 & 2.087 \\
+\bottomrule
+\end{tabular*}
+\end{table}

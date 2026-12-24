@@ -8,9 +8,9 @@ Figure~\ref{fig:strength_sweeps} shows the full sweep behind these operating poi
 
 \input{tables/operating_points}
 
-%\subsection{Held-Out Evaluation Across Models and Step Counts}
-%We evaluated frozen LLaDA operating points on 500 additional WaterBench prompts disjoint from development, calibration, and the earlier greedy sweep. Table~\ref{tab:heldout_models} compares 100 and 300 denoising steps at $T=0.5$, with thresholds calibrated on 400 unwatermarked responses per setting. We group evaluated configurations by similar measured test quality costs for descriptive comparison. For Dream, the operating points are selected on a separate development subset. Greedy results and additional configurations are in Appendix~\ref{sec:heldout_greedy}.
-%\input{tables/heldout_models}
+\subsection{Held-Out Evaluation Across Models and Step Counts}
+We evaluated JOLT and JOLT-token on 500 additional WaterBench prompts disjoint from development, calibration, and the earlier greedy sweep, for both LLaDA-8B and Dream-v0-Instruct-7B at 100 and 300 denoising steps. For each model, step count, and temperature, operating points are selected on a separate 100-prompt development set targeting 90--99\% TPR at 1\% FPR (calibrated on 400 unwatermarked responses), and then evaluated once on the held-out split. Table~\ref{tab:high_tpr_heldout} shows that JOLT detects 94.8--99.2\% of LLaDA outputs and, with Dream-specific strong tilts, 73.0\% (100 steps) and 67.2\% (300 steps) of Dream outputs at $T=0.5$, with lower quality cost than token-only watermarking. At the same Dream tilts, JOLT-token reaches only 18.2\% and 6.4\% TPR. On longer 384-step QA prompts at $T=0.8$, JOLT reaches 100\% TPR on both models, including 100\% on Dream at $\Delta\log\mathrm{PPL}=0.463$ (Appendix~\ref{sec:long_qa}). Transferred LLaDA settings, greedy results, and additional configurations are reported in Appendix~\ref{sec:heldout_greedy}.
+\input{tables/high_tpr_heldout}
 
 \subsection{Order-Channel Ablation}
 
@@ -23,4 +23,4 @@ We ran replay to compare the schedulers on the same decoding states (Appendix~\r
 
 \input{tables/inference_comparison}
 \subsection{Inference Efficiency}
-Table~\ref{tab:inference_comparison} compares the inference time of JOLT and dgMARK. At $T=0.5$, JOLT reduces inference time by 54.0\% compare with 3-beam dgMARK with higher TPR @ 1\% FPR and lower log ppl. Against 5-beam dgMARK, JOLT reduces mean inference time by 66.8\% at nearly the same log ppl. Although base dgMARK is faster, JOLT has a 6 percentage point increase in TPR and lower log perplexity.
+Table~\ref{tab:inference_comparison} compares inference cost at matched TPR. Unwatermarked decoding takes 14.3\,s, and token-only watermarking adds about 5\,s (19.5--19.6\,s) while reaching 79.5--85.5\% TPR. All methods use 300 denoising steps, so JOLT and base dgMARK both use 300 forward passes, but dgMARK's candidate search uses 849 and 1189 passes on average for 3- and 5-beam decoding. At $T=0.5$, JOLT matches 3-beam dgMARK's detection with 54.0\% less wall-clock time, lower $\Delta\log\mathrm{PPL}$, and 3.0$\times$ fewer passes per token. Against 5-beam dgMARK, JOLT reaches the same 97.5\% TPR with 66.8\% less time and 4.1$\times$ fewer passes per token. Base dgMARK is faster in wall-clock time, but JOLT gives a 6.0-point higher TPR at lower quality cost.

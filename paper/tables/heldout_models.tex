@@ -2,24 +2,22 @@
 \setlength{\intextsep}{5pt}
 \begin{table}[H]
 \centering
-\caption{Held-out results at $T=0.5$ ($n=500$), grouped by similar observed quality costs. Detection is TPR/FPR (\%); $\Delta$ is change in log PPL. LLaDA uses $\delta=5$ for JOLT-token and the indicated $(\delta,\lambda)$ for JOLT.}
+\caption{Held-out LLaDA results at $T=0.5$ ($n=500$), with configurations grouped by similar observed quality costs. Detection is TPR/FPR (\%); $\Delta$ is change in log PPL. JOLT-token uses $\delta=5$ and JOLT uses the indicated $(\delta,\lambda)$.}
 \label{tab:heldout_models}
 \small
-\setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
- & & \multicolumn{2}{c}{LLaDA-8B} & \multicolumn{2}{c}{Dream-7B} \\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
-Steps & Method & TPR/FPR & $\Delta$ & TPR/FPR & $\Delta$ \\
+Steps & Method & TPR/FPR & $\Delta$ \\
 \midrule
-100 & JOLT-token & 72.2/0.6 & -0.029 & -- & -- \\
- & JOLT $(3,2)$ & 82.4/0.6 & -0.044 & -- & -- \\
+100 & JOLT-token & 72.2/0.6 & $-0.029$ \\
+ & JOLT $(3,2)$ & 82.4/0.6 & $-0.044$ \\
 \addlinespace[2pt]
-300 & JOLT-token & 61.6/1.0 & 0.002 & -- & -- \\
- & JOLT $(4,0.5)$ & 58.8/1.0 & 0.001 & -- & -- \\
+300 & JOLT-token & 61.6/1.0 & 0.002 \\
+ & JOLT $(4,0.5)$ & 58.8/1.0 & 0.001 \\
 \addlinespace[2pt]
- & JOLT $(3,2)$ & 84.2/1.0 & 0.244 & -- & -- \\
- & dgMARK ($B=5$) & 89.2/2.6 & 0.221 & & \\
+ & JOLT $(3,2)$ & 84.2/1.0 & 0.244 \\
+ & dgMARK ($B=5$) & 89.2/2.6 & 0.221 \\
 \bottomrule
 \end{tabular*}
 \end{table}

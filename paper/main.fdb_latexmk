@@ -1,13 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1798083371.88316 "main.aux" "main.bbl" "main" 1798083373.41815 0
+["bibtex main"] 1798083371.88316 "main.aux" "main.bbl" "main" 1798083414.37077 0
   "./icml2026.bst" 1762533924 27147 88eb4aed280e585571f8eac50f39a681 ""
   "./references.bib" 1797798911.29969 7607 fc41d04e2270b8516b1b365a969be61d ""
-  "main.aux" 1798083373.17814 13445 613be21268cc1090771dbf50ef87d6a8 "pdflatex"
+  "main.aux" 1798083414.14267 13445 613be21268cc1090771dbf50ef87d6a8 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1798083371.97296 "main.tex" "main.pdf" "main" 1798083373.41839 0
+["pdflatex"] 1798083412.92884 "/Users/eli/research/waterdiffusion/paper/main.tex" "main.pdf" "main" 1798083414.37103 0
+  "/Users/eli/research/waterdiffusion/paper/main.tex" 1798083190.42608 3001 eff124c7de8bc3857cbb9a270255ca3c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -247,9 +248,9 @@
   "figures/temperature_sensitivity.pdf" 1797893105.70394 35109 b73dad7b1f894069e5a49e6e2f14985e ""
   "figures/variance_theory.pdf" 1798065050.29164 16391 6564473447a71cb12aa6cb8c13c05d5e ""
   "icml2026.sty" 1762533924 27344 8c96f291f57623e81d0a232c8de55616 ""
-  "main.aux" 1798083373.17814 13445 613be21268cc1090771dbf50ef87d6a8 "pdflatex"
+  "main.aux" 1798083414.14267 13445 613be21268cc1090771dbf50ef87d6a8 "pdflatex"
   "main.bbl" 1798083371.96973 8150 56e84d95c4c15c67cd7a78af45cda767 "bibtex main"
-  "main.out" 1798083372.42338 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.out" 1798083413.43746 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   "main.tex" 1798083190.42608 3001 eff124c7de8bc3857cbb9a270255ca3c ""
   "sections/abstract.tex" 1798083071.85112 1341 3f08bb46845c7d15f6e9ea8d5887110b ""
   "sections/additional.tex" 1798083312.28477 13388 1bc07546645a18d95c00cb4c970bc057 ""

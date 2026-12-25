@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}"
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../../..}"
 root=${FRONTIER_ROOT:-$PWD}
 python_bin=${FRONTIER_PYTHON:-python3}
 export HF_HOME="${HF_HOME:-$HOME/.cache/huggingface}" HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}

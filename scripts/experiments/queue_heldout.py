@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 ROOT = Path('/scratch/ef594/waterdiffusion-followup')
-RUN = 'scripts/experiments/run_heldout.sh'
+RUN = 'scripts/experiments/launchers/run_heldout.sh'
 BASE = ['sbatch', '--parsable', '--account=general', '--cpus-per-task=4', '--kill-on-invalid-dep=yes',
         '--output=../logs/heldout-%x-%A_%a.log']
 GPU = ['--partition=gpu', '--constraint=ampere|adalovelace', '--exclude=gpuk004', '--gres=gpu:1', '--mem=32G']

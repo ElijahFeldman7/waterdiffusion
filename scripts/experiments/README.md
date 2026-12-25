@@ -1,5 +1,19 @@
 # WaterBench follow-up experiments
 
+## Layout
+
+Python entry points stay flat so `python -m scripts.experiments.<name>` keeps working. Shell launchers live in `launchers/`.
+
+| Area | Modules |
+| --- | --- |
+| Shared code | `common` (generation, PPL, detection, bootstrap), `decoding`, `parallel_decode` (JOLT decoders incl. Dream), `replay` |
+| Follow-up experiments 1-4 | `temperature`, `quality`, `scheduler`, `robustness` (`local_edits` and `paraphrasing` are entry shims) |
+| Held-out and high-TPR campaigns | `heldout`, `high_tpr`, `continuous_strength`, `long_table`, `recalibrate_long_qa` |
+| Operating-point study | `frontier`, `frontier_diagnostics`, `ppl_campaign`, `throughput`, `attacks` (see `FRONTIER.md`) |
+| Dream-7B runs | `dream_run` (current AlpacaFarm sweep, `launchers/run_dream_experiment.sh`), `dream_short`, `dream_frontier`, `dream_controlled` |
+| Slurm helpers | `queue_heldout`, `queue_high_tpr`, `submit_frontier` |
+| Shell launchers | `launchers/run_*.sh`, `launchers/frontier_node.sh`, `launchers/submit_heldout.sh` |
+
 Run the modules from the repository root in the existing LLaDA environment. The robustness stages additionally need RapidFuzz for exact word/token edit distances and the NLTK WordNet corpus for context-aware substitutions.
 
 ```bash

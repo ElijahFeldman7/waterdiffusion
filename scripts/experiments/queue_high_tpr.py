@@ -6,7 +6,7 @@ from pathlib import Path
 
 from scripts.experiments.queue_heldout import ROOT, BASE, GPU, PPL, save
 
-RUN = 'scripts/experiments/run_high_tpr_group.sh'
+RUN = 'scripts/experiments/launchers/run_high_tpr_group.sh'
 
 
 def campaign():

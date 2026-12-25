@@ -10,6 +10,7 @@ CONSTRAINT=${CONSTRAINT:-"ampere|adalovelace"}
 GENERATION_GPUS=${GENERATION_GPUS:-gpu:1}
 POST_GPUS=${POST_GPUS:-gpu:2}
 LOG_DIR=${LOG_DIR:-"$PROJECT_DIR/slurm_logs"}
+DREAM_ARRAY=${DREAM_ARRAY:-0-3%4}
 
 export PROJECT_DIR
 
@@ -17,7 +18,7 @@ if [[ -z "${STAGE:-}" ]]; then
     mkdir -p "$LOG_DIR"
     COMMON=(--parsable --account="$ACCOUNT" --partition="$PARTITION"
             --constraint="$CONSTRAINT" --cpus-per-task=8 --kill-on-invalid-dep=yes)
-    generation_job=$(sbatch "${COMMON[@]}" --array=0-3%4 --gres="$GENERATION_GPUS" \
+    generation_job=$(sbatch "${COMMON[@]}" --array="$DREAM_ARRAY" --requeue --gres="$GENERATION_GPUS" \
         --mem=80G --time=24:00:00 --job-name=dream-controlled \
         --output="$LOG_DIR/%x-%A_%a.out" --error="$LOG_DIR/%x-%A_%a.err" \
         --export=ALL,STAGE=generate "$SCRIPT")
@@ -32,4 +33,4 @@ if [[ -z "${STAGE:-}" ]]; then
     exit 0
 fi
 
-exec bash "$PROJECT_DIR/scripts/experiments/run_dream_controlled.sh" "$STAGE"
+exec bash "$PROJECT_DIR/scripts/experiments/launchers/run_dream_controlled.sh" "$STAGE"

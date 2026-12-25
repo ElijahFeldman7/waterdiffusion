@@ -19,7 +19,7 @@ def save(path, data):
     tmp.write_text(json.dumps(data, indent=2)+'\n')
     tmp.replace(path)
 
-RUN = 'scripts/experiments/run_frontier.sh'
+RUN = 'scripts/experiments/launchers/run_frontier.sh'
 CONDITIONS = ['llada-300','dream-300','llada-100','dream-100']
 # Each worker handles its strided logical shards sequentially across conditions.
 STAGES = {

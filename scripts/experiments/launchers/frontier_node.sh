@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Run on a single allocated node. Each worker sees exactly one assigned GPU.
 set -euo pipefail
-cd "$(dirname "$0")/../.."
-runner=scripts/experiments/run_frontier.sh
+cd "$(dirname "$0")/../../.."
+runner=scripts/experiments/launchers/run_frontier.sh
 group=${1:?initial, main, mechanism, edits, or rewrite}
 temp=${2:-0.5}
 shift "$(( $# >= 2 ? 2 : 1 ))"

@@ -9,6 +9,9 @@ stage=$1
 shift
 if [[ $stage == generate ]]; then
     export PYTHONPATH="$BASE/dream-deps:$PYTHONPATH"
+    if [[ -n ${SLURM_ARRAY_TASK_ID:-} ]]; then
+        set -- --shard "$SLURM_ARRAY_TASK_ID" --num-shards "${DREAM_NUM_SHARDS:-4}" "$@"
+    fi
 fi
 cd "$PROJECT"
 exec "$PYTHON" -u -m scripts.experiments.dream_controlled "$stage" "$@"

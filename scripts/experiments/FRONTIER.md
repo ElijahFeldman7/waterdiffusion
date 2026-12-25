@@ -20,13 +20,13 @@ Use the project's existing LLaDA/Dream environment with PyTorch, Transformers, A
 
 ```bash
 export CUDA_VISIBLE_DEVICES=0,1,2,3
-bash scripts/experiments/frontier_node.sh initial 0.5 llada-300
-bash scripts/experiments/frontier_node.sh main 0.5 llada-300
-bash scripts/experiments/frontier_node.sh mechanism 0.5 llada-300
-bash scripts/experiments/frontier_node.sh edits 0.5 llada-300
-bash scripts/experiments/run_frontier.sh cache 0.5
-bash scripts/experiments/frontier_node.sh rewrite 0.5 llada-300
-RATINGS=/absolute/path/filled.csv bash scripts/experiments/run_frontier.sh ratings 0.5 llada-300
+bash scripts/experiments/launchers/frontier_node.sh initial 0.5 llada-300
+bash scripts/experiments/launchers/frontier_node.sh main 0.5 llada-300
+bash scripts/experiments/launchers/frontier_node.sh mechanism 0.5 llada-300
+bash scripts/experiments/launchers/frontier_node.sh edits 0.5 llada-300
+bash scripts/experiments/launchers/run_frontier.sh cache 0.5
+bash scripts/experiments/launchers/frontier_node.sh rewrite 0.5 llada-300
+RATINGS=/absolute/path/filled.csv bash scripts/experiments/launchers/run_frontier.sh ratings 0.5 llada-300
 ```
 
 Omit the condition to process all four combinations, or pass a list such as dream-300 llada-100 dream-100. Use 0 for greedy. Skip initial for a completed compatible high_tpr development run. Each GPU handles independent prompts. Score stages use all visible devices for one Qwen scorer. Resume initial with the original worker count. The main refinement and test use 32 logical shards with up to 32 workers. Keep diagnostic worker counts fixed across restarts. Hold each phase until its predecessor succeeds. Review outputs under runs/frontier/<model>-<steps>-topk/{dev,test}/T*. Timing and variance require new generation. Prioritize the two 300-step sampled conditions before secondary analyses.

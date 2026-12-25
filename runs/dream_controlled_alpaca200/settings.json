@@ -1,0 +1,26 @@
+{
+  "model": "Dream-org/Dream-v0-Instruct-7B",
+  "revision": "cafd9f3a3442d87c6d976a6f2c9d039e46a421be",
+  "ppl_model": "Qwen/Qwen2.5-32B-Instruct",
+  "seed": 0,
+  "temperature": 0.5,
+  "steps": 300,
+  "gen_length": 300,
+  "block_length": 25,
+  "min_tokens": 192,
+  "block_dream": true,
+  "commit_policy": "topk",
+  "methods": [
+    "none",
+    "zurich:delta=5",
+    "zurich:delta=12",
+    "joint:delta=6,order=1",
+    "joint:delta=10,order=3",
+    "dgmark:beam=1"
+  ],
+  "test_size": 200,
+  "calibration_size": 200,
+  "split_source": "/scratch/ef594/waterdiffusion-followup/runs/high_tpr/dream-300-topk/splits.json",
+  "test_split": "AlpacaFarm heldout, hashed 200 subset",
+  "calibration_split": "AlpacaFarm outside heldout test, hashed 200 subset"
+}

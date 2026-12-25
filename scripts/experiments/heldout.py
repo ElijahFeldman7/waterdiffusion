@@ -75,12 +75,14 @@ class ParallelGenerator(common.Generator):
         self.passes = 0
         common.sync(self.device)
         start = time.perf_counter()
+        block_dream = (getattr(self.args, 'block_dream', False)
+                       or (comparison and self.args.steps != 300))
         x, diag = generate(self.model, prompt, wm=wm, gen_length=self.args.gen_length, steps=self.args.steps,
                            block_length=self.args.block_length, temperature=temperature, mask_id=self.mask,
                            dream=self.args.model == DREAM, policy=self.args.commit_policy,
                            remasking=config['remasking'], vocab_size=len(self.tokenizer.get_vocab()),
                            min_tokens=getattr(self.args, 'min_tokens', 0), stop_ids=sorted(self.stops),
-                           parity=parity, block_dream=comparison and self.args.steps != 300)
+                           parity=parity, block_dream=block_dream)
         common.sync(self.device)
         elapsed = time.perf_counter() - start
         ids = trim_response(x[0, length:], sorted(self.stops)).tolist()

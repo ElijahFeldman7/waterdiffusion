@@ -4,7 +4,7 @@ set -euo pipefail
 
 SCRIPT=$(realpath "${BASH_SOURCE[0]}")
 PROJECT_DIR=${PROJECT_DIR:-$(cd "$(dirname "$SCRIPT")/../.." && pwd)}
-VENV=${VENV:-"$PROJECT_DIR/../watervenv"}
+VENV=${VENV:-"$PROJECT_DIR/venv"}
 ACCOUNT=${ACCOUNT:-general}
 PARTITION=${PARTITION:-gpu}
 CONSTRAINT=${CONSTRAINT:-"ampere|adalovelace"}
@@ -13,6 +13,9 @@ PPL_GPUS=${PPL_GPUS:-gpu:2}
 LOG_DIR=${LOG_DIR:-"$PROJECT_DIR/slurm_logs"}
 
 export PROJECT_DIR VENV
+export HF_HOME=${HF_HOME:-"$PROJECT_DIR/huggingface"}
+export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
 
 if [[ -z "${STAGE:-}" ]]; then
     mkdir -p "$LOG_DIR"
@@ -31,10 +34,6 @@ if [[ -z "${STAGE:-}" ]]; then
         "$generation_job" "$post_job" "$generation_job"
     exit 0
 fi
-
-module load gnu10
-module load python/3.9.9-jh
-module load cuda
 
 if [[ ! -f "$VENV/bin/activate" ]]; then
     echo "Python environment not found: $VENV (set VENV to your Rutgers venv)" >&2

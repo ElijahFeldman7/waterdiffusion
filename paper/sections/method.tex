@@ -1,9 +1,9 @@
-We define the DLM decoding as a sequence of decisions, which we call a trajectory. We define the watermark signal, and show its relation to the expected green rate. We then define the quality cost as a KL divergence, and formalize the watermarking problem. We decompose that cost into both a token and order channel, and then solve for the optimal use of each of channel (Appendix~\ref{sec:proofs}). 
+We define the DLM decoding as a sequence of decisions, which we call a trajectory. We define the watermark signal, and show its relation to the expected green rate. We then define the quality cost as a KL divergence, and formalize the watermarking problem. We decompose that cost into both a token and order channel, and then solve for the optimal use of each channel (Appendix~\ref{sec:proofs}). 
 
 We then give the algorithm and analyze whether the order channel helps in practice (Section~\ref{sec:results}).
 
 \subsection{DLM Decoding Trajectory}
-We represent decoding process as a sequence of decisions. With a vocabulary $\Sigma$, the masked DLM generates a response $\omega \in \Sigma^L$ of length $L$, starting from the all mask sequence and revealing tokens over $N$ steps. During the forward pass, the model produces a probability distribution over $\Sigma$ for what that position should contain for each token $t$. During decoding, LLaDA, the model that we apply our watermark to, draws both a proposal $v_t \sim p_t$. A scheduler $\pi_0$ chooses a set $S_n \subseteq M_n$, where $M_n$ is the masked tokens at step $n$. Their proposals are commited, and every other token is kept masked.
+We represent the decoding process as a sequence of decisions. With a vocabulary $\Sigma$, the masked DLM generates a response $\omega \in \Sigma^L$ of length $L$, starting from the all-[MASK] sequence and revealing tokens over $N$ steps. During the forward pass, the model produces a probability distribution over $\Sigma$ for each position $t$. During decoding, LLaDA, the model that we apply our watermark to, draws a proposal $v_t \sim p_t$ at each masked position. A scheduler $\pi_0$ chooses a set $S_n \subseteq M_n$, where $M_n$ is the set of masked positions at step $n$. Their proposals are committed, and every other position stays masked.
 
 The standard scheduler scores each candidate by how sure the model is of its own proposal, 
 \begin{equation}
@@ -18,7 +18,7 @@ the list of all proposals and scheduling choices. The probability the unwatermar
 \begin{equation}
   P(\xi) \;=\; \prod_{n=0}^{N-1} \underbrace{\Big[\prod_{t \in M_n} p^{(n)}_t\big(v^{(n)}_t\big)\Big]}_{\text{proposals at step } n} \cdot \underbrace{\pi_0\big(S_n \mid \tilde\omega^{(n)}, v^{(n)}\big)}_{\text{schedule at step } n}.
 \end{equation}
-For our purposes of watermarking, we are able to change either factor. It replaces the $p_t^{(n)}$ by a watermarked distribution we call $q_t^{(n)}$, and perturb the scheduler. This gives a trajectory distribution $Q(\xi)$ of the same form. We denote the base trajectory distribution using $\pi_{0,\tau}$ by $P_\tau$.
+For our purposes of watermarking, we are able to change either factor. We replace $p_t^{(n)}$ by a watermarked distribution we call $q_t^{(n)}$, and perturb the scheduler. This gives a trajectory distribution $Q(\xi)$ of the same form. We denote the base trajectory distribution using $\pi_{0,\tau}$ by $P_\tau$.
 \subsection{Defining the Watermark Signal}
 We use the red-green scheme of \citet{kirchenbauer2023watermark}, as adapted to DLMs by \citet{gloaguen2025dlm}. A secret key seeds a binary green matrix $G\in\{0,1\}^{|\Sigma|\times|\Sigma|}$. Entry $G[h,v]=1$ means that token $v$ is green when it follows token $h$. We use the context $C=\{-1\}$, so the color of position $t$ is $G[\omega_{t-1}, \omega_t]$. For a text independent of the key, each distinct scored pair is green with probability $\gamma$ under the independent green-matrix model. The detector tests this hypothesis with:
 \begin{equation}
@@ -35,13 +35,13 @@ If, at fixed $n$, a watermark raises the probability that a scored pair is green
 \end{proposition}
 
 \subsection{Quality Cost}
-A change to $q$ or $\pi$ moves the distribution from the unwatermarked model's, which we measure by the KL divergence between the text distributions $KL(Q_\omega \parallel P_\omega)$. The core problem is in seeking the decoder that maximizes the expected green count subject to a quality budget $\epsilon$
+A change to $q$ or $\pi$ moves the distribution away from the unwatermarked model's, which we measure by the KL divergence between the text distributions $KL(Q_\omega \parallel P_\omega)$. The core problem is to find the decoder that maximizes the expected green count subject to a quality budget $\epsilon$
 
 \begin{equation} 
 \max_{q,\,\pi}\;\; \mathbb{E}_{\omega \sim Q_\omega}\big[\mathcal{G}(\omega)\big] \qquad \text{s.t.} \qquad \mathrm{KL}\big(Q_\omega \,\|\, P_\omega\big) \;\le\; \varepsilon
 \end{equation}
 
-We cannot solve this problem directly since $Q_\omega$ and $P_\omega$ are sums over all trajectories that yield the same text. For $L=300$ there are then $300!$ commit orders. 
+We cannot solve this problem directly since $Q_\omega$ and $P_\omega$ are sums over all trajectories that yield the same text. For $L=300$ there are $300!$ possible commit orders. 
 \begin{theorem}[Trajectory KL decomposition]\label{thm:trajectory}
 For any watermarked decoder $(q,\pi)$, with conditionally independent proposals and a stochastic base scheduler,
 \begin{equation}
@@ -56,7 +56,7 @@ For any watermarked decoder $(q,\pi)$, with conditionally independent proposals 
 
 The scheduling distributions are conditioned on the current proposals and decoding state. The bound (proved in Appendix~\ref{sec:proof_trajectory}) is finite when the watermarked trajectory distribution is supported by the base distribution.
 
-The DLM watermark can change the logits that a position writes with the token channel or when a position is written with the order channel.
+The DLM watermark can change which token is written (token channel) or when a position is written (order channel).
 
 \subsection{Deriving Optimal Tilts}
 At step $n$, the model's belief at each position is represented by $b_t$. Following \citet{gloaguen2025dlm}, we approximate the expected green count by
@@ -144,7 +144,15 @@ For the additive local objectives, the maximum expected green gains to leading o
 \end{equation}
 \end{theorem}
 
-Thus, we have found the main idea behind our algorithm. The signal is greatest when variance is higher (Appendices~\ref{sec:proof_value} and~\ref{sec:variance_theory}). If we can exploit this to give a greater local green boost at the same fixed KL, in theory we will provide stronger detection.
+\begin{corollary}[Unequal tilts] 
+    Let $V_{\mathrm{tok}}, V_{\mathrm{ord}} > 0$, $r = \delta_o/\delta_t > 0$, and $\rho = V_{\mathrm{ord}}/V_{\mathrm{tok}}$. At equal KL budget, $$
+    \frac{\mathrm{Gain}_{\mathrm{joint}}}{\mathrm{Gain}_{\mathrm{token}}}
+    = \frac{1 + r\rho}{\sqrt{1 + r^2\rho}},
+    $$ which exceeds $1$ if $r(1-\rho)<2$.
+\end{corollary}
+When $\rho<1$, a strong order tilt can be less efficient than tilting tokens alone.
+
+This motivates our algorithm. The signal is greatest when variance is higher (Appendices~\ref{sec:proof_value} and~\ref{sec:variance_theory}). If we can exploit this to give a greater local green boost at the same fixed KL, this should, in theory, strengthen detection.
 
 \subsection{Our Algorithm}
 \begin{algorithm}[H]
@@ -166,11 +174,18 @@ Thus, we have found the main idea behind our algorithm. The signal is greatest w
 \end{algorithm}
 In practice, we retain the deterministic selection of the original decoder and tune $\lambda$ independently of $\delta$. At $\tau=0$, changing the deterministic scheduling choice incurs infinite trajectory KL. We use the stochastic derivation to motivate the score perturbation and evaluate the deterministic scheduler empirically (Appendix~\ref{sec:stochastic_decoder}). We commit the positions with the highest perturbed scores. At each decoding step, the model produces logits for each masked position (Algorithm~\ref{alg:jolt}). We use the predicted token distributions as beliefs and one-hot vectors at committed positions. We add $\delta a_t(v)$ to the logit of token $v$ at position $t$, where $a_t(v)$ measures the increase in green energy by placing token $v$ there. This is the sum of the two adjacent pairs it contributes to. We sample one proposal at each candidate position.
 
-The scheduler then computes the gain of commiting each proposal $v_t$. It compares the expected green count when position $t$ is fixed to $v_t$, comparing this to when the token is averaged over the current tilted belief. The beliefs at the other positions are fixed. We add the estimated gain to the proposal's log confidence, which gives each position a score of $u_t + \lambda \Delta_t$, where $\Delta_t$ is the gain of commiting a proposal. The scheduler commits the $k_n$ highest scoring proposals and will discard the rest, then at the next decoding step the model makes the proposals again with the newly commited tokens as context.
+The scheduler then computes the gain of committing each proposal $v_t$. It compares the expected green count when position $t$ is fixed to $v_t$ with the count when the token is averaged over the current tilted belief. The beliefs at the other positions are fixed. We add the estimated gain to the proposal's log confidence, which gives each position a score of $u_t + \lambda \Delta_t$, where $\Delta_t$ is the gain of committing a proposal. The scheduler commits the $k_n$ highest scoring proposals and discards the rest, then at the next decoding step the model makes the proposals again with the newly committed tokens as context.
 
-For the one-commit setting used in our experiments, this rule solves a local constraint on the KL divergence. Here, $u_t$ is the log confidence from the tilted logits. Given the proposals, define a confidence-only reference $\rho_\tau(t)\propto e^{u_t/\tau}$ for $\tau>0$. For $\lambda>0$, the scheduler solves
-\begin{equation}
-    \max_{t\in M_n}\left\{\Delta_t -
-    \frac{\tau}{\lambda}\mathrm{KL}(e_t\|\rho_\tau)\right\},
-\end{equation}
-where $e_t$ places all probability on committing position $t$. Since $\mathrm{KL}(e_t\|\rho_\tau)=-\log\rho_\tau(t)$, this is equivalent to maximizing $u_t+\lambda\Delta_t$.
+Although the decoder we run selects positions deterministically, the selection run guarantees the following.
+\begin{proposition}[Deterministic scheduler]
+    $\lambda > 0$, and let $S^*$ contain the $k_n$ eligible positions with
+    the highest scores $u_t + \lambda\Delta_t$. Then $S^*$ maximizes
+    $\sum_{t \in S} \Delta_t$ over all eligible sets $S$ of size $k_n$ with
+    $\sum_{t \in S} u_t \ge \sum_{t \in S^*} u_t$. 
+\end{proposition}
+\begin{proof}
+    $S^*$ maximizes $\sum_{t \in S} (u_t + \lambda\Delta_t)$ over sets of
+    size $k_n$. A feasible set with a larger total $\Delta_t$ would have a
+    larger total score, a contradiction.
+\end{proof}
+No other selection with at least the same total log confidence has a larger total estimated green gain.

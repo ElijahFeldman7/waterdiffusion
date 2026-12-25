@@ -3,11 +3,11 @@
 
 \subsection{Continuous Watermark Strength}
 \label{sec:continuous_strength}
-JOLT with $\lambda=2$, which had the highest overall mean detector $z$-score out of all evaluated watermark settings, also had significantly higher $\Delta \log \text{PPL}$ when evaluated on LLADA-8B prompts and $T = 0.5$ (Figure~\ref{fig:continuous_strength}). This implies a possible trade-off between watermark detectability and text quality preservation as $\lambda$ increases. 
+JOLT with $\lambda=2$, which had the highest overall mean detector $z$-score out of all evaluated watermark settings, also had substantially higher $\Delta \log \text{PPL}$ when evaluated on LLaDA-8B prompts and $T = 0.5$ (Figure~\ref{fig:continuous_strength}). This implies a possible trade-off between watermark detectability and text quality preservation as $\lambda$ increases. 
 
 
 
-\joltfigure{4}{.96}{continuous_strength}{(a) Mean $z$-score across 200 prompts on LLaDA-8B and $T=0.5$ for  all evaluated watermark settings. (b) TPR on all prompts with response length greater than or equal to the specified observed token length (For example, 191 prompts at 50 tokens, 67 at 250). The detection thresholds are set up separately for each output length to maintain \text{1 \% FPR}}
+\joltfigure{4}{.96}{continuous_strength}{(a) Mean $z$-score across 200 prompts on LLaDA-8B and $T=0.5$ for  all evaluated watermark settings. (b) TPR on all prompts with response length greater than or equal to the specified observed token length (for example, 191 prompts at 50 tokens, 67 at 250). The detection thresholds are set up separately for each output length to maintain \text{1\% FPR}.}
 
 \subsection{Detection by Observed Length}
 \label{sec:detection_length}
@@ -17,7 +17,7 @@ When evaluating the first 50 tokens of a response, 5-beam dgMARK has an 82.1\% T
 
 \subsection{Effect of Sampling Temperature}
 \label{sec:temperature_sensitivity}
-At $\delta=2$, adding the order bias $\lambda=1$ increases TPR by 22.5--41.3 percentage points and $\Delta \log \text{PPL}$ by 0.03--0.06 across $T=0.3, 0.5, 0.7$ (Figure~\ref{fig:temperature_sensitivity}, Table~\ref{tab:temperature_cost}). It can be observed that adding the order bias improves detectability as sampling temperature increases.
+At $\delta=2$, adding the order bias $\lambda=1$ increases TPR by 22.5--41.3 percentage points and $\Delta \log \text{PPL}$ by 0.03--0.06 across $T=0.3, 0.5, 0.7$ (Figure~\ref{fig:temperature_sensitivity}, Table~\ref{tab:temperature_cost}). The gain from the order bias grows with sampling temperature.
 
 \joltfigure{6}{1}{temperature_sensitivity}{Effect of sampling temperature on detectability across 80 LLaDA-8B responses. (a) TPR, (b) paired difference in TPR between JOLT and JOLT-token, and (c) fraction of unmasking choices changed by the order bias. Error bars show 95\% confidence intervals.}
 

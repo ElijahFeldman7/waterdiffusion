@@ -2,26 +2,26 @@
 \label{sec:additional_results}
 \subsection{Detection Rate and Text Quality}
 \label{sec:full_sweep}
-Table~\ref{tab:calibration} shows the detection thresholds for all 200 prompts on LLaDA-8B. On greedy decoding, JOLT and JOLT-token have similar \text{TPR @ 1\% FPR} at similar ranges of $\Delta \log \text{PPL}$ (Figure~\ref{fig:strength_sweeps}). JOLT-token's \text{TPR @ 1\% FPR} at a $\Delta \log \text{PPL}$ between 0.03 and 0.10 is usually higher than JOLT's for $T = 0.5$.  JOLT's maximum TPR is higher than JOLT-token's
-(97.5\% vs. 89.0\%), but at a larger $\Delta \log \text{PPL}$ (0.296 vs. 0.103). These results seem to suggest that JOLT-token preserves text quality well while keeping text detectable. However, JOLT obtains a higher peak detection rate than JOLT-token when $T = 0.5$. 
+Table~\ref{tab:calibration} shows the detection thresholds for all 200 prompts on LLaDA-8B. Under greedy decoding, JOLT and JOLT-token have similar \text{TPR @ 1\% FPR} over similar ranges of $\Delta \log \text{PPL}$ (Figure~\ref{fig:strength_sweeps}). JOLT-token's \text{TPR @ 1\% FPR} at a $\Delta \log \text{PPL}$ between 0.03 and 0.10 is usually higher than JOLT's for $T = 0.5$.  JOLT's maximum TPR is higher than JOLT-token's
+(97.5\% vs. 89.0\%), but at a larger $\Delta \log \text{PPL}$ (0.296 vs. 0.103). These results suggest that JOLT-token preserves text quality well while keeping text detectable. However, JOLT obtains a higher peak detection rate than JOLT-token when $T = 0.5$. 
 
 \jolttable{5}{calibration}{Detection thresholds calibrated on
 400 unwatermarked LLaDA-8B responses and FPRs based on
 200 separate responses. Response scores above the thresholds are classified as watermarked.}
 \joltbreak
 
-\joltfigure{3}{1}{strength_sweeps}{Detection (\text{TPR @ 1\% FPR} versus $\Delta \log \text{PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b),leaving DLM-KGW out of the picture. Each JOLT curve holds $\lambda$ fixed as $\delta$ increases.}
+\joltfigure{3}{1}{strength_sweeps}{Detection (\text{TPR @ 1\% FPR}) versus $\Delta \log \text{PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b), leaving DLM-KGW out of the picture. Each JOLT curve holds $\lambda$ fixed as $\delta$ increases.}
 
 \subsection{Maximum Detection Rates}
 \label{sec:high_tpr}
 Both JOLT and JOLT-token reach 99\% TPR with greedy decoding, but JOLT-token has lower $\Delta \log \text{PPL}$ (Table~\ref{tab:high_tpr}). At $T=0.5$, JOLT matches 5-beam dgMARK at 97.5\% TPR, 8.5 percentage points higher than JOLT-token's peak TPR. 
 
-\jolttable{6}{high_tpr}{Maximum TPR based off of watermarking scheme and temperature. JOLT-token uses either random remasking (DLM-KGW) or confidence-based remasking. $B$ denotes beam width for beam search. }
+\jolttable{6}{high_tpr}{Maximum TPR by watermarking scheme and temperature. JOLT-token uses either random remasking (DLM-KGW) or confidence-based remasking. $B$ denotes beam width for beam search. }
 \joltbreak
 
-\subsection{Text Generation Time based on GPUs}
+\subsection{Text Generation Time by GPU}
 \label{sec:gpu_runtime}
-JOLT is around $2.6$--$3.1$ times faster than 5-beam dgMARK, but slower than base dgMARK. It should be noted hat JOLT needs only one forward pass per generation step,
+JOLT is around $2.6$--$3.1$ times faster than 5-beam dgMARK, but slower than base dgMARK. It should be noted that JOLT needs only one forward pass per generation step,
 while 5-beam dgMARK needs approximately four (Table~\ref{tab:runtime}), reducing the computational cost
 of watermarking for JOLT.
 

@@ -48,12 +48,12 @@
 \bibcite{dhariwal2021diffusion}{{7}{2021}{{Dhariwal \& Nichol}}{{Dhariwal and Nichol}}}
 \bibcite{fan2019eli5}{{8}{2019}{{Fan et~al.}}{{Fan, Jernite, Perez, Grangier, Weston, and Auli}}}
 \bibcite{fernandez2023three}{{9}{2023}{{Fernandez et~al.}}{{Fernandez, Chaffin, Tit, Chappelier, and Furon}}}
+\newlabel{tab:inference_comparison}{{3}{8}{Inference cost at $T{=}0.5$ ($n{=}200$). All methods use 300 denoising steps; JOLT uses one forward pass per step}{table.caption.5}{}}
 \bibcite{gloaguen2025blackbox}{{10}{2025{a}}{{Gloaguen et~al.}}{{Gloaguen, Jovanovi{\'c}, Staab, and Vechev}}}
 \bibcite{gloaguen2025dlm}{{11}{2025{b}}{{Gloaguen et~al.}}{{Gloaguen, Staab, Jovanovi{\'c}, and Vechev}}}
 \bibcite{google2025gemini}{{12}{2025}{{Google DeepMind}}{{}}}
 \bibcite{llama3herd2024}{{13}{2024}{{Grattafiori et~al.}}{{}}}
 \bibcite{hong2026dgmark}{{14}{2026}{{Hong \& No}}{{Hong and No}}}
-\newlabel{tab:inference_comparison}{{3}{8}{Inference cost at $T{=}0.5$ ($n{=}200$). All methods use 300 denoising steps; JOLT uses one forward pass per step}{table.caption.5}{}}
 \bibcite{kim2025train}{{15}{2025}{{Kim et~al.}}{{Kim, Shah, Kontonis, Kakade, and Chen}}}
 \bibcite{kirchenbauer2023watermark}{{16}{2023}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Katz, Miers, and Goldstein}}}
 \bibcite{kirchenbauer2024reliability}{{17}{2024}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Shu, Saifullah, Kong, Fernando, Saha, Goldblum, and Goldstein}}}
@@ -72,9 +72,9 @@
 \newlabel{sec:additional_results}{{B}{10}{Impact Statement}{appendix.B}{}}
 \newlabel{sec:full_sweep}{{B.1}{10}{Impact Statement}{subsection.B.1}{}}
 \newlabel{tab:calibration}{{5}{10}{\add {Detection thresholds calibrated on 400 unwatermarked LLaDA-8B responses and FPRs based on 200 separate responses. Response scores above the thresholds are classified as watermarked.}}{table.caption.9}{}}
-\newlabel{fig:strength_sweeps}{{3}{11}{\add {Detection (\text {TPR @ 1\% FPR} versus $\Delta \log \text {PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b),leaving DLM-KGW out of the picture. Each JOLT curve holds $\lambda $ fixed as $\delta $ increases.}}{figure.caption.10}{}}
+\newlabel{fig:strength_sweeps}{{3}{11}{\add {Detection (\text {TPR @ 1\% FPR}) versus $\Delta \log \text {PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b), leaving DLM-KGW out of the picture. Each JOLT curve holds $\lambda $ fixed as $\delta $ increases.}}{figure.caption.10}{}}
 \newlabel{sec:high_tpr}{{B.2}{11}{Impact Statement}{subsection.B.2}{}}
-\newlabel{tab:high_tpr}{{6}{11}{\add {Maximum TPR based off of watermarking scheme and temperature. JOLT-token uses either random remasking (DLM-KGW) or confidence-based remasking. $B$ denotes beam width for beam search. }}{table.caption.11}{}}
+\newlabel{tab:high_tpr}{{6}{11}{\add {Maximum TPR by watermarking scheme and temperature. JOLT-token uses either random remasking (DLM-KGW) or confidence-based remasking. $B$ denotes beam width for beam search. }}{table.caption.11}{}}
 \newlabel{sec:gpu_runtime}{{B.3}{12}{Impact Statement}{subsection.B.3}{}}
 \newlabel{tab:runtime}{{7}{12}{\add {Average compute cost per response over 300 generation steps. $n$ represents the number of prompts per GPU. JOLT uses $(\delta ,\lambda )=(4,2)$.}}{table.caption.12}{}}
 \newlabel{sec:heldout}{{C}{12}{Impact Statement}{appendix.C}{}}
@@ -87,7 +87,7 @@
 \newlabel{tab:heldout_greedy}{{11}{14}{\add {Additional held-out results for greedy decoding and $T=0.5$. Under greedy decoding, JOLT-token uses $\delta =3.5$ and JOLT uses $(3,0.5)$ (lower) or $(4,0.5)$ (higher). Rates are percentages.}}{table.caption.16}{}}
 \newlabel{sec:strength}{{D}{14}{Impact Statement}{appendix.D}{}}
 \newlabel{sec:continuous_strength}{{D.1}{14}{Impact Statement}{subsection.D.1}{}}
-\newlabel{fig:continuous_strength}{{4}{14}{\add {(a) Mean $z$-score across 200 prompts on LLaDA-8B and $T=0.5$ for all evaluated watermark settings. (b) TPR on all prompts with response length greater than or equal to the specified observed token length (For example, 191 prompts at 50 tokens, 67 at 250). The detection thresholds are set up separately for each output length to maintain \text {1 \% FPR}}}{figure.caption.17}{}}
+\newlabel{fig:continuous_strength}{{4}{14}{\add {(a) Mean $z$-score across 200 prompts on LLaDA-8B and $T=0.5$ for all evaluated watermark settings. (b) TPR on all prompts with response length greater than or equal to the specified observed token length (for example, 191 prompts at 50 tokens, 67 at 250). The detection thresholds are set up separately for each output length to maintain \text {1\% FPR}.}}{figure.caption.17}{}}
 \newlabel{sec:detection_length}{{D.2}{15}{Impact Statement}{subsection.D.2}{}}
 \newlabel{fig:fixed_cohort}{{5}{15}{\add {Prefix detection on LLaDA-8B with $T=0.5$ for JOLT $(\delta ,\lambda )=(4,2)$ and 5-beam dgMARK across 140 prompts of length 200 tokens or more.}}{figure.caption.18}{}}
 \newlabel{sec:temperature_sensitivity}{{D.3}{15}{Impact Statement}{subsection.D.3}{}}

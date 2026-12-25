@@ -4,7 +4,7 @@
 
 \add{\textbf{Text quality.} We report the mean paired change in log perplexity ($\Delta$, watermarked minus unwatermarked) scored by Qwen2.5-32B-Instruct. We exclude pairs with an empty response. Unless noted, 95\% confidence intervals use 2,000 bootstrap resamples of prompts.}
 
-\add{\textbf{Watermark.} We sample $G$ with independent Bernoulli entries ($\gamma=0.25$), use the preceding token as context and estimate each belief from the 50 most likely tokens. Following the DLM-KGW implementation, we add $\delta a_t/(|\mathcal C|+1)=\delta a_t/2$ to the temperature-scaled logits.}
+\add{\textbf{Watermark.} We sample $G$ with independent Bernoulli entries ($\gamma=0.25$), use the preceding token as context and estimate each belief from the 50 most likely tokens. We add $\delta a_t/(|\mathcal C|+1)=\delta a_t/2$ to the temperature-scaled logits. The DLM-KGW implementation adds this term before dividing by $T$, so its $\delta$ corresponds to $\delta/T$ in our units for $T>0$. At $T=0.5$, its $\delta=4$ is our $\delta=8$.}
 
 \add{\textbf{Decoding.} By default, we use 300 steps and a 300-token limit. LLaDA-8B-Instruct fills 25-token blocks from left to right, unmasking one token per step at 300 steps and two to four at 100 steps. Dream-v0-Instruct-7B uses its full-sequence schedule. We truncate at the first stop token and apply no length or repetition filters.}
 

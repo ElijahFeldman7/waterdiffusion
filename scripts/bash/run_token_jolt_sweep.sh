@@ -18,14 +18,14 @@ if [[ -z "${STAGE:-}" ]]; then
     mkdir -p "$LOG_DIR"
     COMMON=(--parsable --account="$ACCOUNT" --partition="$PARTITION"
             --constraint="$CONSTRAINT" --cpus-per-task=8 --kill-on-invalid-dep=yes)
-    generation_job=$(sbatch "${COMMON[@]}" --array=0-3%4 --gres="$GENERATION_GPUS"
-        --mem=80G --time=36:00:00 --job-name=token-jolt-delta
-        --output="$LOG_DIR/%x-%A_%a.out" --error="$LOG_DIR/%x-%A_%a.err"
+    generation_job=$(sbatch "${COMMON[@]}" --array=0-3%4 --gres="$GENERATION_GPUS" \
+        --mem=80G --time=36:00:00 --job-name=token-jolt-delta \
+        --output="$LOG_DIR/%x-%A_%a.out" --error="$LOG_DIR/%x-%A_%a.err" \
         --export=ALL,STAGE=generate "$SCRIPT")
     generation_job=${generation_job%%;*}
-    post_job=$(sbatch "${COMMON[@]}" --gres="$PPL_GPUS" --mem=120G --time=36:00:00
-        --dependency="afterok:$generation_job" --job-name=token-jolt-figure
-        --output="$LOG_DIR/%x-%j.out" --error="$LOG_DIR/%x-%j.err"
+    post_job=$(sbatch "${COMMON[@]}" --gres="$PPL_GPUS" --mem=120G --time=36:00:00 \
+        --dependency="afterok:$generation_job" --job-name=token-jolt-figure \
+        --output="$LOG_DIR/%x-%j.out" --error="$LOG_DIR/%x-%j.err" \
         --export=ALL,STAGE=post "$SCRIPT")
     printf 'Generation array: %s (4 tasks, 4 GPUs)\nPost-processing: %s (afterok:%s)\n' \
         "$generation_job" "$post_job" "$generation_job"

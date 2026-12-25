@@ -89,4 +89,12 @@ sbatch --array=0-7 scripts/bash/run_followup.sh local_edits transform --attack c
 sbatch scripts/bash/run_followup.sh quality ppl-dev --temperature 0.5
 ```
 
+To extend the T=0.5 token-only JOLT sweep and regenerate Figure 2 plus the full-sweep figure, submit the four-GPU Rutgers pipeline from the login node:
+
+```bash
+bash scripts/bash/run_token_jolt_sweep.sh
+```
+
+It evaluates deltas 7, 8, 10, and 12 on four disjoint shards, then runs PPL scoring, refreshes the development summary, and regenerates both figures after the array succeeds. Set `PROJECT_DIR`, `VENV`, or the Slurm resource variables documented in the script when your Rutgers paths or GPU types differ.
+
 Run each report, lock and PPL stage in a single process after the relevant generation/transform shards finish. Use separate output roots for different global settings. The scripts check prompt coverage before every report or configuration lock.

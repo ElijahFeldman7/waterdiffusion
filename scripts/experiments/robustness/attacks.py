@@ -62,11 +62,14 @@ def local_edit(text, attack, severity, rng, vocabulary, editor=None):
 
 
 class ContextSubstitution:
-    def __init__(self, device):
+    def __init__(self, device, skip_original=False):
         from nltk.corpus import wordnet
         from transformers import AutoModelForMaskedLM, AutoTokenizer
         wordnet.ensure_loaded()
         self.wordnet = wordnet
+        # By default a word is left unedited when the model predicts it. With
+        # skip_original the next-best word is used, so edit budgets are met.
+        self.skip_original = skip_original
         self.eligible_cache = {}
         self.tokenizer = AutoTokenizer.from_pretrained(MLM_MODEL)
         self.model = AutoModelForMaskedLM.from_pretrained(MLM_MODEL).to(device).eval()
@@ -108,6 +111,8 @@ class ContextSubstitution:
                 for word in tokenizer.convert_ids_to_tokens(top):
                     if re.fullmatch(r"[A-Za-z]+", word):
                         if word.lower() == match[2].lower():
+                            if self.skip_original:
+                                continue
                             break
                         if match[2].isupper():
                             word = word.upper()

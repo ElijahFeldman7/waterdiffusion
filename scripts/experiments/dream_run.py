@@ -76,11 +76,6 @@ class DreamLogits:
         return SimpleNamespace(logits=logits / self.temperature)
 
 
-def repeat4(ids):
-    grams = list(zip(ids, ids[1:], ids[2:], ids[3:]))
-    return 1 - len(set(grams)) / len(grams) if grams else 0.
-
-
 class DreamGenerator(ParallelGenerator):
     def __init__(self, args):
         super().__init__(args)
@@ -93,7 +88,7 @@ class DreamGenerator(ParallelGenerator):
         ids = record['response_ids']
         if len(ids) < self.args.min_tokens:
             raise RuntimeError(f"{row['pid']} {name}: {len(ids)} tokens despite stop suppression")
-        record['repeat4'] = repeat4(ids)
+        record['repeat4'] = c.repeat4(ids)
         for size in PREFIXES:
             scores = self.detectors.score(ids[:size], record['prompt_len'])
             for key in ('green_score', 'dg_score'):
@@ -131,16 +126,6 @@ class DreamGenerator(ParallelGenerator):
                 'gpu_name': self.gpu_name, 'gen_time': elapsed, 'forward_passes': self.passes,
                 'forward_passes_per_token': self.passes / len(ids) if ids else None,
                 'frac_order_changed': None, 'frac_steps_changed': None, **self.detectors.score(ids, length)}
-
-
-def repair(path):
-    """Drop a final line cut short by preemption, so that a requeued job resumes."""
-    if not path.exists():
-        return
-    data = path.read_bytes()
-    if data and not data.endswith(b'\n'):
-        with path.open('r+b') as handle:
-            handle.truncate(data.rfind(b'\n') + 1)
 
 
 def pilot(args, engine, rows):
@@ -268,13 +253,13 @@ def main():
         engine = DreamGenerator(args)
         pilot(args, engine, parts['calibration'])
         for path, rows, methods in runs:
-            repair(path / f'gen_shard_{args.shard}_of_{args.num_shards}.jsonl')
+            c.repair(path / f'gen_shard_{args.shard}_of_{args.num_shards}.jsonl')
             c.generate_run(args, path, rows, methods, TEMP, engine)
         return
     path, rows, methods = runs[0]
     c.load_frame(path, rows, methods)
     null = c.load_frame(*runs[1])
-    repair(path / f"ppl_{args.ppl_model.replace('/', '_')}.jsonl")
+    c.repair(path / f"ppl_{args.ppl_model.replace('/', '_')}.jsonl")
     c.ppl(args, [path])
     report(args.root, c.load_frame(path, rows, methods, args.ppl_model), null)
 

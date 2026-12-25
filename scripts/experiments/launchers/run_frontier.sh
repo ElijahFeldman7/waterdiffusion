@@ -12,7 +12,7 @@ shift 2
 if [[ $stage == cache ]]; then
     export HF_HUB_OFFLINE=0
     exec "$python_bin" -c 'from huggingface_hub import snapshot_download
-from scripts.experiments.attacks import INSTRUCTION_MODEL
+from scripts.experiments.robustness.attacks import INSTRUCTION_MODEL
 print(snapshot_download(INSTRUCTION_MODEL, allow_patterns=["*.json","*.safetensors","*.txt","*.model"]))'
 fi
 for condition in "$@"; do

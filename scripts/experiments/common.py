@@ -62,6 +62,22 @@ def iter_jsonl(path):
                 yield json.loads(line)
 
 
+def repair(path):
+    """Drop a final line cut short by preemption, so that a requeued job resumes."""
+    if not path.exists():
+        return
+    data = path.read_bytes()
+    if data and not data.endswith(b"\n"):
+        with path.open("r+b") as handle:
+            handle.truncate(data.rfind(b"\n") + 1)
+
+
+def repeat4(ids):
+    """Fraction of 4-grams that repeat an earlier one."""
+    grams = list(zip(ids, ids[1:], ids[2:], ids[3:]))
+    return 1 - len(set(grams)) / len(grams) if grams else 0.0
+
+
 def write_json(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

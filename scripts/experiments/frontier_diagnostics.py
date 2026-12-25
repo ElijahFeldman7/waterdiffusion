@@ -143,7 +143,7 @@ def run(args,parts,lock,dev,test,null):
     frame = c.load_frame(test,parts['test'],lock['methods'])
     if stage == 'diagnostics':
         return diagnostics(args,parts['test'],lock,test,frame)
-    from scripts.experiments import robustness as rb
+    from scripts.experiments.robustness import compare as rb
     pair = lock['comparisons']['detection']
     names = ['none',pair['token'],pair['joint']]
     source = pd.concat([frame[frame.method.isin(names)].assign(split='test'),

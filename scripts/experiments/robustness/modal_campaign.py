@@ -1,4 +1,4 @@
-"""Run the middle-point WaterBench robustness campaign on Modal."""
+"""Run the middle-point WaterBench robustness campaign on Modal (run from the repository root)."""
 import modal
 
 app = modal.App('waterdiffusion-robustness')
@@ -25,7 +25,7 @@ def options(shard=0, count=1):
 
 def run(module, stage, extra):
     import subprocess
-    subprocess.run(['python', '-u', '-m', 'scripts.experiments.' + module, stage, *extra], cwd='/project', check=True)
+    subprocess.run(['python', '-u', '-m', 'scripts.experiments.robustness.' + module, stage, *extra], cwd='/project', check=True)
 
 
 @app.function(image=image, gpu='B200', timeout=86400, volumes={'/results': volume, '/cache': cache}, max_containers=8)

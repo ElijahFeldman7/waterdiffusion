@@ -7,7 +7,7 @@ import torch
 from scipy.stats import rankdata
 
 from scripts.benchmark import stable_seed
-from scripts.experiments.attacks import (
+from scripts.experiments.robustness.attacks import (
     DIPPER_MODEL, DIPPER_TOKENIZER, INSTRUCTION_MODEL, LOCAL_ATTACKS, MLM_MODEL, PARAPHRASES,
     PARAPHRASE_PROMPT, SEVERITIES, TRANSLATION_MODELS, edit_vocabulary, load_editor, local_edit,
 )

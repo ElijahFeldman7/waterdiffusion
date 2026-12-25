@@ -1,0 +1,7 @@
+{
+  "support": 50,
+  "control_tau": 0.5,
+  "joint_tau": "order/delta",
+  "confidence": "log_p",
+  "greedy_belief_temperature": 1
+}

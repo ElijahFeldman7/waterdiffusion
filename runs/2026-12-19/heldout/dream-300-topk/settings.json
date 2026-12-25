@@ -1,0 +1,13 @@
+{
+  "model": "Dream-org/Dream-v0-Instruct-7B",
+  "revision": "cafd9f3a3442d87c6d976a6f2c9d039e46a421be",
+  "seed": 0,
+  "steps": 300,
+  "gen_length": 300,
+  "block_length": 25,
+  "policy": "topk",
+  "ppl_model": "Qwen/Qwen2.5-32B-Instruct",
+  "gamma": 0.25,
+  "context": -1,
+  "split_source": "/scratch/ef594/waterdiffusion-followup/runs/followup/splits.json"
+}

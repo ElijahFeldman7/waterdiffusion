@@ -1,0 +1,6 @@
+{
+  "name": "NVIDIA A100-PCIE-40GB",
+  "memory_gib": 39.4925537109375,
+  "torch": "2.9.0+cu128",
+  "cuda": "12.8"
+}

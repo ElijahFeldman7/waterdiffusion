@@ -1,0 +1,38 @@
+{
+  "methods": [
+    "none",
+    "order:order=2",
+    "zurich:delta=3",
+    "zurich:delta=4",
+    "zurich:delta=5",
+    "zurich:delta=6",
+    "joint:delta=3,order=0.5",
+    "joint:delta=3,order=2",
+    "joint:delta=4,order=2",
+    "zurich:delta=3.5",
+    "joint:delta=4,order=0.5",
+    "joint:delta=2,order=0.5"
+  ],
+  "regions": [
+    {
+      "target": 0.075,
+      "matched": false
+    },
+    {
+      "target": 0.175,
+      "matched": false
+    },
+    {
+      "target": 0.275,
+      "matched": true,
+      "token": "zurich:delta=5",
+      "joint": "joint:delta=2,order=0.5",
+      "token_cost": 0.308021536895207,
+      "joint_cost": 0.3086153779711042
+    }
+  ],
+  "thresholds": {
+    "green_score": 0.6860524583754092,
+    "dg_score": 1.0
+  }
+}

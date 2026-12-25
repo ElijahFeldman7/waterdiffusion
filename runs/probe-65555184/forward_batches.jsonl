@@ -1,3 +1,0 @@
-{"batch": 1, "status": "ok", "sequence_tokens": 353, "seconds_per_forward": 0.04678722824974102, "sequences_per_second": 21.37335416969342, "peak_gib": 15.02871036529541}
-{"batch": 2, "status": "ok", "sequence_tokens": 353, "seconds_per_forward": 0.077455286624172, "sequences_per_second": 25.821349157280714, "peak_gib": 15.113725662231445}
-{"batch": 4, "status": "ok", "sequence_tokens": 353, "seconds_per_forward": 0.15254806274970178, "sequences_per_second": 26.22124416331088, "peak_gib": 15.285420894622803}

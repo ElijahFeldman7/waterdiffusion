@@ -38,5 +38,13 @@ Thumbs.db
 
 # Project specific
 *.log
+# Keep slurm/experiment logs under runs/, ignore stray logs elsewhere
+!runs/**/*.log
 
 .env
+
+# Run artifacts: keep logs, summaries, configs, and plots; ignore raw bulk data
+runs/**/*.jsonl
+runs/**/*.jsonl.gz
+runs/**/*.gz
+runs/**/*.bak_*

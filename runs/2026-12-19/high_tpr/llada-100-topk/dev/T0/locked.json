@@ -1,0 +1,62 @@
+{
+  "selections": [
+    {
+      "target": 0.9,
+      "family": "zurich",
+      "reached": true,
+      "method": "zurich:delta=10",
+      "dev_tpr": 1.0,
+      "dev_log_ppl": 1.5092729553580284
+    },
+    {
+      "target": 0.9,
+      "family": "joint",
+      "reached": true,
+      "method": "joint:delta=3,order=3",
+      "dev_tpr": 0.97,
+      "dev_log_ppl": 1.4101362830400468
+    },
+    {
+      "target": 0.95,
+      "family": "zurich",
+      "reached": true,
+      "method": "zurich:delta=10",
+      "dev_tpr": 1.0,
+      "dev_log_ppl": 1.5092729553580284
+    },
+    {
+      "target": 0.95,
+      "family": "joint",
+      "reached": true,
+      "method": "joint:delta=3,order=3",
+      "dev_tpr": 0.97,
+      "dev_log_ppl": 1.4101362830400468
+    },
+    {
+      "target": 0.99,
+      "family": "zurich",
+      "reached": true,
+      "method": "zurich:delta=10",
+      "dev_tpr": 1.0,
+      "dev_log_ppl": 1.5092729553580284
+    },
+    {
+      "target": 0.99,
+      "family": "joint",
+      "reached": true,
+      "method": "joint:delta=8,order=2",
+      "dev_tpr": 1.0,
+      "dev_log_ppl": 1.4915190570056438
+    }
+  ],
+  "thresholds": {
+    "green_score": 1.2291334861873613,
+    "dg_score": 0.7718120805369127
+  },
+  "methods": [
+    "none",
+    "zurich:delta=10",
+    "joint:delta=3,order=3",
+    "joint:delta=8,order=2"
+  ]
+}

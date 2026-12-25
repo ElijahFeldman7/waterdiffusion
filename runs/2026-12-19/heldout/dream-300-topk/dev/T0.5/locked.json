@@ -1,0 +1,33 @@
+{
+  "methods": [
+    "none",
+    "order:order=2",
+    "zurich:delta=3",
+    "zurich:delta=4",
+    "zurich:delta=5",
+    "zurich:delta=6",
+    "joint:delta=3,order=0.5",
+    "joint:delta=3,order=2",
+    "joint:delta=4,order=2",
+    "joint:delta=4,order=0.5",
+    "joint:delta=4,order=1"
+  ],
+  "regions": [
+    {
+      "target": 0.075,
+      "matched": false
+    },
+    {
+      "target": 0.175,
+      "matched": false
+    },
+    {
+      "target": 0.275,
+      "matched": false
+    }
+  ],
+  "thresholds": {
+    "green_score": 1.0162687680832918,
+    "dg_score": 1.0
+  }
+}

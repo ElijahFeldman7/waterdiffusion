@@ -1,0 +1,5 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 3/6 [00:00<00:00, 25.76it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 30.07it/s]
+[2026-12-25T19:50:36.322] error: *** JOB 65910499 ON gpuk001 CANCELLED AT 2026-12-25T19:50:36 DUE TO PREEMPTION ***
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 107.64it/s]

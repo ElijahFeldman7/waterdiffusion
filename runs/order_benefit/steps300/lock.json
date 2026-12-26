@@ -1,0 +1,74 @@
+{
+  "threshold": 1.622723065920405,
+  "selections": [
+    {
+      "target": 0.05,
+      "label": "JOLT-token",
+      "method": "zurich:delta=4",
+      "dev_tpr": 0.675,
+      "dev_dlog_ppl": 0.038212955966591834
+    },
+    {
+      "target": 0.05,
+      "label": "JOLT",
+      "method": "joint:delta=3,order=0.5",
+      "dev_tpr": 0.575,
+      "dev_dlog_ppl": 0.04893898904323578
+    },
+    {
+      "target": 0.1,
+      "label": "JOLT-token",
+      "method": "zurich:delta=5",
+      "dev_tpr": 0.81,
+      "dev_dlog_ppl": 0.07218494549393654
+    },
+    {
+      "target": 0.1,
+      "label": "JOLT",
+      "method": "joint:delta=4,order=0.5",
+      "dev_tpr": 0.775,
+      "dev_dlog_ppl": 0.06919767260551453
+    },
+    {
+      "target": 0.25,
+      "label": "JOLT-token",
+      "method": "zurich:delta=8",
+      "dev_tpr": 0.98,
+      "dev_dlog_ppl": 0.22257571041584015
+    },
+    {
+      "target": 0.25,
+      "label": "JOLT",
+      "method": "joint:delta=6,order=1",
+      "dev_tpr": 0.97,
+      "dev_dlog_ppl": 0.20034410312771797
+    },
+    {
+      "target": null,
+      "label": "JOLT-token",
+      "method": "zurich:delta=8",
+      "dev_tpr": 0.98,
+      "dev_dlog_ppl": 0.22257571041584015
+    },
+    {
+      "target": null,
+      "label": "JOLT",
+      "method": "joint:delta=6,order=2",
+      "dev_tpr": 1.0,
+      "dev_dlog_ppl": 0.4187907072901726
+    }
+  ],
+  "methods": [
+    "none",
+    "zurich:delta=0,random=1",
+    "zurich:delta=6",
+    "zurich:delta=6,random=1",
+    "zurich:delta=4",
+    "joint:delta=3,order=0.5",
+    "zurich:delta=5",
+    "joint:delta=4,order=0.5",
+    "zurich:delta=8",
+    "joint:delta=6,order=1",
+    "joint:delta=6,order=2"
+  ]
+}

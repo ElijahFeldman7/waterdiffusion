@@ -1,0 +1,248 @@
+runs/robustness_jolt/eval: shard 3, 1/37
+runs/robustness_jolt/eval: shard 3, 2/37
+runs/robustness_jolt/eval: shard 3, 3/37
+runs/robustness_jolt/eval: shard 3, 4/37
+runs/robustness_jolt/eval: shard 3, 5/37
+runs/robustness_jolt/eval: shard 3, 6/37
+runs/robustness_jolt/eval: shard 3, 7/37
+runs/robustness_jolt/eval: shard 3, 8/37
+runs/robustness_jolt/eval: shard 3, 9/37
+runs/robustness_jolt/eval: shard 3, 10/37
+runs/robustness_jolt/eval: shard 3, 11/37
+runs/robustness_jolt/eval: shard 3, 12/37
+runs/robustness_jolt/eval: shard 3, 13/37
+runs/robustness_jolt/eval: shard 3, 14/37
+runs/robustness_jolt/eval: shard 3, 15/37
+runs/robustness_jolt/eval: shard 3, 16/37
+runs/robustness_jolt/eval: shard 3, 17/37
+runs/robustness_jolt/eval: shard 3, 18/37
+runs/robustness_jolt/eval: shard 3, 19/37
+runs/robustness_jolt/eval: shard 3, 20/37
+runs/robustness_jolt/eval: shard 3, 21/37
+runs/robustness_jolt/eval: shard 3, 22/37
+runs/robustness_jolt/eval: shard 3, 23/37
+runs/robustness_jolt/eval: shard 3, 24/37
+runs/robustness_jolt/eval: shard 3, 25/37
+runs/robustness_jolt/eval: shard 3, 26/37
+runs/robustness_jolt/eval: shard 3, 27/37
+runs/robustness_jolt/eval: shard 3, 28/37
+runs/robustness_jolt/eval: shard 3, 29/37
+runs/robustness_jolt/eval: shard 3, 30/37
+runs/robustness_jolt/eval: shard 3, 31/37
+runs/robustness_jolt/eval: shard 3, 32/37
+runs/robustness_jolt/eval: shard 3, 33/37
+runs/robustness_jolt/eval: shard 3, 34/37
+runs/robustness_jolt/eval: shard 3, 35/37
+runs/robustness_jolt/eval: shard 3, 36/37
+runs/robustness_jolt/eval: shard 3, 37/37
+                        green_rate  n_scored_green  repeat4
+method                                                     
+joint:delta=10,order=1       0.527         200.973    0.339
+none                         0.243         233.649    0.238
+runs/robustness_jolt/calibration: shard 3, 1/125
+runs/robustness_jolt/calibration: shard 3, 2/125
+runs/robustness_jolt/calibration: shard 3, 3/125
+runs/robustness_jolt/calibration: shard 3, 4/125
+runs/robustness_jolt/calibration: shard 3, 5/125
+runs/robustness_jolt/calibration: shard 3, 6/125
+runs/robustness_jolt/calibration: shard 3, 7/125
+runs/robustness_jolt/calibration: shard 3, 8/125
+runs/robustness_jolt/calibration: shard 3, 9/125
+runs/robustness_jolt/calibration: shard 3, 10/125
+runs/robustness_jolt/calibration: shard 3, 11/125
+runs/robustness_jolt/calibration: shard 3, 12/125
+runs/robustness_jolt/calibration: shard 3, 13/125
+runs/robustness_jolt/calibration: shard 3, 14/125
+runs/robustness_jolt/calibration: shard 3, 15/125
+runs/robustness_jolt/calibration: shard 3, 16/125
+runs/robustness_jolt/calibration: shard 3, 17/125
+runs/robustness_jolt/calibration: shard 3, 18/125
+runs/robustness_jolt/calibration: shard 3, 19/125
+runs/robustness_jolt/calibration: shard 3, 20/125
+runs/robustness_jolt/calibration: shard 3, 21/125
+runs/robustness_jolt/calibration: shard 3, 22/125
+runs/robustness_jolt/calibration: shard 3, 23/125
+runs/robustness_jolt/calibration: shard 3, 24/125
+runs/robustness_jolt/calibration: shard 3, 25/125
+runs/robustness_jolt/calibration: shard 3, 26/125
+runs/robustness_jolt/calibration: shard 3, 27/125
+runs/robustness_jolt/calibration: shard 3, 28/125
+runs/robustness_jolt/calibration: shard 3, 29/125
+runs/robustness_jolt/calibration: shard 3, 30/125
+runs/robustness_jolt/calibration: shard 3, 31/125
+runs/robustness_jolt/calibration: shard 3, 32/125
+runs/robustness_jolt/calibration: shard 3, 33/125
+runs/robustness_jolt/calibration: shard 3, 34/125
+runs/robustness_jolt/calibration: shard 3, 35/125
+runs/robustness_jolt/calibration: shard 3, 36/125
+runs/robustness_jolt/calibration: shard 3, 37/125
+runs/robustness_jolt/calibration: shard 3, 38/125
+runs/robustness_jolt/calibration: shard 3, 39/125
+runs/robustness_jolt/calibration: shard 3, 40/125
+runs/robustness_jolt/calibration: shard 3, 41/125
+runs/robustness_jolt/calibration: shard 3, 42/125
+runs/robustness_jolt/calibration: shard 3, 43/125
+runs/robustness_jolt/calibration: shard 3, 44/125
+runs/robustness_jolt/calibration: shard 3, 45/125
+runs/robustness_jolt/calibration: shard 3, 46/125
+runs/robustness_jolt/calibration: shard 3, 47/125
+runs/robustness_jolt/calibration: shard 3, 48/125
+runs/robustness_jolt/calibration: shard 3, 49/125
+runs/robustness_jolt/calibration: shard 3, 50/125
+runs/robustness_jolt/calibration: shard 3, 51/125
+runs/robustness_jolt/calibration: shard 3, 52/125
+runs/robustness_jolt/calibration: shard 3, 53/125
+runs/robustness_jolt/calibration: shard 3, 54/125
+runs/robustness_jolt/calibration: shard 3, 55/125
+runs/robustness_jolt/calibration: shard 3, 56/125
+runs/robustness_jolt/calibration: shard 3, 57/125
+runs/robustness_jolt/calibration: shard 3, 58/125
+runs/robustness_jolt/calibration: shard 3, 59/125
+runs/robustness_jolt/calibration: shard 3, 60/125
+runs/robustness_jolt/calibration: shard 3, 61/125
+runs/robustness_jolt/calibration: shard 3, 62/125
+runs/robustness_jolt/calibration: shard 3, 63/125
+runs/robustness_jolt/calibration: shard 3, 64/125
+runs/robustness_jolt/calibration: shard 3, 65/125
+runs/robustness_jolt/calibration: shard 3, 66/125
+runs/robustness_jolt/calibration: shard 3, 67/125
+runs/robustness_jolt/calibration: shard 3, 68/125
+runs/robustness_jolt/calibration: shard 3, 69/125
+runs/robustness_jolt/calibration: shard 3, 70/125
+runs/robustness_jolt/calibration: shard 3, 71/125
+runs/robustness_jolt/calibration: shard 3, 72/125
+runs/robustness_jolt/calibration: shard 3, 73/125
+runs/robustness_jolt/calibration: shard 3, 74/125
+runs/robustness_jolt/calibration: shard 3, 75/125
+runs/robustness_jolt/calibration: shard 3, 76/125
+runs/robustness_jolt/calibration: shard 3, 77/125
+runs/robustness_jolt/calibration: shard 3, 78/125
+runs/robustness_jolt/calibration: shard 3, 79/125
+runs/robustness_jolt/calibration: shard 3, 80/125
+runs/robustness_jolt/calibration: shard 3, 81/125
+runs/robustness_jolt/calibration: shard 3, 82/125
+runs/robustness_jolt/calibration: shard 3, 83/125
+runs/robustness_jolt/calibration: shard 3, 84/125
+runs/robustness_jolt/calibration: shard 3, 85/125
+runs/robustness_jolt/calibration: shard 3, 86/125
+runs/robustness_jolt/calibration: shard 3, 87/125
+runs/robustness_jolt/calibration: shard 3, 88/125
+runs/robustness_jolt/calibration: shard 3, 89/125
+runs/robustness_jolt/calibration: shard 3, 90/125
+runs/robustness_jolt/calibration: shard 3, 91/125
+runs/robustness_jolt/calibration: shard 3, 92/125
+runs/robustness_jolt/calibration: shard 3, 93/125
+runs/robustness_jolt/calibration: shard 3, 94/125
+runs/robustness_jolt/calibration: shard 3, 95/125
+runs/robustness_jolt/calibration: shard 3, 96/125
+runs/robustness_jolt/calibration: shard 3, 97/125
+runs/robustness_jolt/calibration: shard 3, 98/125
+runs/robustness_jolt/calibration: shard 3, 99/125
+runs/robustness_jolt/calibration: shard 3, 100/125
+runs/robustness_jolt/calibration: shard 3, 101/125
+runs/robustness_jolt/calibration: shard 3, 102/125
+runs/robustness_jolt/calibration: shard 3, 103/125
+runs/robustness_jolt/calibration: shard 3, 104/125
+runs/robustness_jolt/calibration: shard 3, 105/125
+runs/robustness_jolt/calibration: shard 3, 106/125
+runs/robustness_jolt/calibration: shard 3, 107/125
+runs/robustness_jolt/calibration: shard 3, 108/125
+runs/robustness_jolt/calibration: shard 3, 109/125
+runs/robustness_jolt/calibration: shard 3, 110/125
+runs/robustness_jolt/calibration: shard 3, 111/125
+runs/robustness_jolt/calibration: shard 3, 112/125
+runs/robustness_jolt/calibration: shard 3, 113/125
+runs/robustness_jolt/calibration: shard 3, 114/125
+runs/robustness_jolt/calibration: shard 3, 115/125
+runs/robustness_jolt/calibration: shard 3, 116/125
+runs/robustness_jolt/calibration: shard 3, 117/125
+runs/robustness_jolt/calibration: shard 3, 118/125
+runs/robustness_jolt/calibration: shard 3, 119/125
+runs/robustness_jolt/calibration: shard 3, 120/125
+runs/robustness_jolt/calibration: shard 3, 121/125
+runs/robustness_jolt/calibration: shard 3, 122/125
+runs/robustness_jolt/calibration: shard 3, 123/125
+runs/robustness_jolt/calibration: shard 3, 124/125
+runs/robustness_jolt/calibration: shard 3, 125/125
+edits: 1/74
+edits: 2/74
+edits: 3/74
+edits: 4/74
+edits: 5/74
+edits: 6/74
+edits: 7/74
+edits: 8/74
+edits: 9/74
+edits: 10/74
+edits: 11/74
+edits: 12/74
+edits: 13/74
+edits: 14/74
+edits: 15/74
+edits: 16/74
+edits: 17/74
+edits: 18/74
+edits: 19/74
+edits: 20/74
+edits: 21/74
+edits: 22/74
+edits: 23/74
+edits: 24/74
+edits: 25/74
+edits: 26/74
+edits: 27/74
+edits: 28/74
+edits: 29/74
+edits: 30/74
+edits: 31/74
+edits: 32/74
+edits: 33/74
+edits: 34/74
+edits: 35/74
+edits: 36/74
+edits: 37/74
+edits: 38/74
+edits: 39/74
+edits: 40/74
+edits: 41/74
+edits: 42/74
+edits: 43/74
+edits: 44/74
+edits: 45/74
+edits: 46/74
+edits: 47/74
+edits: 48/74
+edits: 49/74
+edits: 50/74
+edits: 51/74
+edits: 52/74
+edits: 53/74
+edits: 54/74
+edits: 55/74
+edits: 56/74
+edits: 57/74
+edits: 58/74
+edits: 59/74
+edits: 60/74
+edits: 61/74
+edits: 62/74
+edits: 63/74
+edits: 64/74
+edits: 65/74
+edits: 66/74
+edits: 67/74
+edits: 68/74
+edits: 69/74
+edits: 70/74
+edits: 71/74
+edits: 72/74
+edits: 73/74
+edits: 74/74
+back_translation: 100 tokens done
+back_translation: 200 tokens done
+back_translation: 300 tokens done
+back_translation: 400 tokens done
+paraphrase: 100 tokens done
+paraphrase: 200 tokens done
+paraphrase: 300 tokens done
+paraphrase: 400 tokens done

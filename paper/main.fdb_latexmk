@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1798323649.59025 "main.aux" "main.bbl" "main" 1798323651.06837 0
+["bibtex main"] 1798325686.21011 "main.aux" "main.bbl" "main" 1798325687.97211 0
   "./icml2026.bst" 1762533924 27147 88eb4aed280e585571f8eac50f39a681 ""
   "./references.bib" 1798323068.47511 8524 dc38c1b6e7e42335ccfd564d64969908 ""
-  "main.aux" 1798323650.84241 14759 efc5961ee566407a1169c1824f9a3436 "pdflatex"
+  "main.aux" 1798325687.59922 14723 86a8bc2bdd5dedf42dd182736f211ac7 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1798323649.67575 "/Users/eli/research/waterdiffusion/paper/main.tex" "main.pdf" "main" 1798323651.06856 0
+["pdflatex"] 1798325686.31278 "/Users/eli/research/waterdiffusion/paper/main.tex" "main.pdf" "main" 1798325687.97233 0
   "/Users/eli/research/waterdiffusion/paper/main.tex" 1798323647.96361 2930 1e30d7fabc6a502c929cc90333e0d663 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -243,9 +243,9 @@
   "figures/robustness.pdf" 1798321649.15435 17655 56e59e4aaf83da33eb89362a9eef887f ""
   "figures/robustness.tex" 1798321628.53829 379 98a34f92901c738391a6f19f6eff7013 ""
   "icml2026.sty" 1762533924 27344 8c96f291f57623e81d0a232c8de55616 ""
-  "main.aux" 1798323650.84241 14759 efc5961ee566407a1169c1824f9a3436 "pdflatex"
-  "main.bbl" 1798323649.67262 9066 6b90c9cc4c57c12daeaf96d959072ea7 "bibtex main"
-  "main.out" 1798323650.10803 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.aux" 1798325687.59922 14723 86a8bc2bdd5dedf42dd182736f211ac7 "pdflatex"
+  "main.bbl" 1798325686.30966 9066 6b90c9cc4c57c12daeaf96d959072ea7 "bibtex main"
+  "main.out" 1798325686.80655 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   "main.tex" 1798323647.96361 2930 1e30d7fabc6a502c929cc90333e0d663 ""
   "plots/fig10.pdf" 1798151129.67262 16156 e4094946f444fa93da85c47b55fc5a7d ""
   "plots/fig3.pdf" 1798151129.67295 40670 db7065afb0ec9d88bfff4bdb22685143 ""
@@ -261,7 +261,7 @@
   "sections/D-strength.tex" 1798236084.35811 2320 9159e3545078dbd15aa13181fd712e26 ""
   "sections/E-ablation.tex" 1798151129.67598 3412 6b4e4fe1b55fc818631d057f71822337 ""
   "sections/F-robustness.tex" 1798321628.53844 481 c1726b88fe0be5bbb7c661a3beae7ad8 ""
-  "sections/G-additional-tests.tex" 1798323631.30521 3468 423c03eb2778e0d2af53e10185d83047 ""
+  "sections/G-additional-tests.tex" 1798325684.52367 4356 ce9259de1faced19d02c9d6aa9d256db ""
   "sections/abstract.tex" 1798236084.35679 1373 cf2e8db477f854880f2ebc264ddccc27 ""
   "sections/background.tex" 1798323369.88383 9717 3ddbc3faddf29ea3e22dd2f13fe50ed9 ""
   "sections/conclusion.tex" 1798083071.89817 576 5f420f009aca7c0cdf533618fb781e2d ""
@@ -278,7 +278,7 @@
   "tables/tab12.tex" 1798151129.68174 390 3d338b41b714e387bb4f19b8fb5db72c ""
   "tables/tab13.tex" 1798151129.68214 715 6a3014149b6e05e163c59fd85286f56b ""
   "tables/tab14.tex" 1798151129.68238 1194 6bb630148888d1bdf782eb927d320108 ""
-  "tables/tab15.tex" 1798323631.3049 416 fe2c8db3a36cf0e4d1a0858ce9109171 ""
+  "tables/tab15.tex" 1798325643.9772 379 8cf7cc67498e243395775d5d55ccd0e4 ""
   "tables/tab16.tex" 1798323619.87712 460 ff79e6f05b96a0bbe6ba376f99123d33 ""
   "tables/tab17.tex" 1798323619.88167 731 29bdf3a5a3c04f5e93e01d84ae7b96f7 ""
   "tables/tab4.tex" 1798151129.68264 612 9b4f4c02c5aac4be73507a971ff594f7 ""

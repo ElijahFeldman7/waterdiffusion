@@ -623,6 +623,7 @@ INPUT ./tables/tab15.tex
 INPUT ./tables/tab15.tex
 INPUT ./tables/tab15.tex
 INPUT tables/tab15.tex
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr8t.tfm
 INPUT ./tables/tab16.tex
 INPUT ./tables/tab16.tex
 INPUT ./tables/tab16.tex
@@ -633,6 +634,8 @@ INPUT ./tables/tab17.tex
 INPUT ./tables/tab17.tex
 INPUT ./tables/tab17.tex
 INPUT tables/tab17.tex
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/adobe/courier/pcrr8t.vf
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm
 INPUT ./sections/proofs_new.tex
 INPUT ./sections/proofs_new.tex
 INPUT ./sections/proofs_new.tex

@@ -5,7 +5,23 @@
 \label{sec:matched_quality}
 \add{Table~\ref{tab:matched_quality} compares the methods at about 97\% TPR. DLM-KGW uses its published strength, which is $\delta=8$ in our units because we add the bias after dividing the logits by $T$. JOLT has the lowest quality cost ($\Delta=0.296$ vs.\ 0.837 for DLM-KGW) and the smallest drop in judge score. JOLT-token repeats the most text, which can lower its perplexity. However, JOLT also has the largest drop in GSM8K accuracy, from 82.3\% to 49.3\%. Low perplexity cost therefore does not imply that task accuracy is preserved.}
 
-\jolttable{15}{matched_quality}{Text quality on LLaDA-8B at $T=0.5$ over 200 development prompts, and accuracy on 400 GSM8K problems. Judge change is the mean change in style, consistency and accuracy ratings (1--10) from Qwen2.5-32B-Instruct relative to unwatermarked text.}
+\jolttable{15}{matched_quality}{Text quality on LLaDA-8B at $T=0.5$ over 200 development prompts. Judge change is the mean change in style, consistency and accuracy ratings (1--10) from Qwen2.5-32B-Instruct relative to unwatermarked text.}
+
+\add{\textbf{Judge prompt.} Qwen2.5-32B-Instruct rates each response separately with greedy decoding, without being told which method produced it. We average the three ratings. \texttt{\{prompt\}} and \texttt{\{a\}} stand for the question and the response.}
+
+\begin{quote}
+\color{\editcolor}\small\ttfamily\raggedright
+You are an impartial judge. Rate the answer to the question on three separate scales from 1 (very poor) to 10 (excellent).\\
+style: fluency, grammar and sentence structure\\
+consistency: coherent, on topic, and free of contradictions and needless repetition\\
+accuracy: factually correct and responsive to the question\\
+If the last sentence is cut off, ignore that. Reply with only this JSON: \{\textquotedbl style\textquotedbl: n, \textquotedbl consistency\textquotedbl: n, \textquotedbl accuracy\textquotedbl: n\}\\[4pt]
+[Question]\\
+\{prompt\}\\[4pt]
+[Answer]\\
+\{a\}\\{}
+[End of answer]
+\end{quote}
 
 \add{\textbf{Random remasking.} At $\delta=6$ and 300 steps, DLM-KGW costs 0.699 in log perplexity on the test prompts of Appendix~\ref{sec:order_test}. Unwatermarked text with random remasking already costs 0.560. Most of DLM-KGW's cost thus comes from the random order, not the token bias.}
 

@@ -11,6 +11,7 @@ Python entry points stay flat so `python -m scripts.experiments.<name>` keeps wo
 | Held-out and high-TPR campaigns | `heldout`, `high_tpr`, `continuous_strength`, `long_table`, `recalibrate_long_qa` |
 | Order channel vs. confidence remasking | `order_benefit` (100 and 300 steps, `launchers/run_order_benefit.sh`) |
 | Operating-point study | `frontier`, `frontier_diagnostics`, `ppl_campaign`, `throughput`, `attacks` (see `FRONTIER.md`) |
+| Paper revision: GSM8K causes, held-out and Dream checks, matched robustness, JOLT vs. JOLT-token at equal TPR | `revision` (everything: `launchers/run_revision.sh`) |
 | Published DLM-KGW strength, filters, judge, GSM8K, keys | `baseline_quality` (`launchers/run_baseline_quality.sh`) |
 | Dream-7B runs | `dream_run` (current AlpacaFarm sweep, `launchers/run_dream_experiment.sh`), `dream_short`, `dream_frontier`, `dream_controlled` |
 | Slurm helpers | `queue_heldout`, `queue_high_tpr`, `submit_frontier` |

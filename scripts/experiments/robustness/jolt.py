@@ -112,6 +112,7 @@ def attack_shard(args, tokenizer, detectors, device, rows, vocabulary):
     done = {tuple(r[k] for k in FIELDS) for r in c.iter_jsonl(path)} if path.exists() else set()
     texts = {(r['pid'], r['method'], n): tokenizer.decode(r['response_ids'][:n], skip_special_tokens=True)
              for r in rows for n in LENGTHS}
+    prompt_len = {r['pid']: r['prompt_len'] for r in rows}
     encoded = {}
 
     def record(handle, key, text, words=None, edited=None):
@@ -121,10 +122,11 @@ def attack_shard(args, tokenizer, detectors, device, rows, vocabulary):
             encoded[source] = tokenizer.encode(texts[source], add_special_tokens=False)
         original, ids = encoded[source], tokenizer.encode(text, add_special_tokens=False)
         pairs = set(zip(original, original[1:]))
-        score = detectors.score(ids, 0)
+        # dgMARK's parity depends on the prompt length. The green score does not.
+        score = detectors.score(ids, prompt_len[pid], robust=True)
         handle.write(json.dumps(dict(
             zip(FIELDS, key), green_score=score['green_score'], green_rate=score['green_rate'],
-            n_scored=score['n_scored_green'], n_tokens=len(ids), length_ratio=len(ids) / len(original),
+            dg_score=score['dg_score'], dg_robust_score=score['dg_robust_score'], n_scored=score['n_scored_green'], n_tokens=len(ids), length_ratio=len(ids) / len(original),
             pairs_kept=len(pairs & set(zip(ids, ids[1:]))) / len(pairs), words=words, edited=edited,
             chinese=bool(re.search('[\u4e00-\u9fff]', text)), text=text if attack in REWRITES else None)) + '\n')
         handle.flush()

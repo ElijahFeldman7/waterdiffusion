@@ -7,6 +7,10 @@
 
 \jolttable{8}{dream_length}{Response lengths and distinct token pair counts on 500 held-out Dream-7B prompts at $T=0.5$. JOLT uses $(\delta,\lambda)=(10,3)$ and JOLT-token uses $\delta=12$. Counts include zeros. PPL pairs denotes the number of prompts with perplexity scores for both watermarked and unwatermarked responses.}
 
+\subsection{Dream-7B with a Minimum Response Length}
+\label{sec:dream_min_length}
+\add{Table~\ref{tab:dream_sweep} uses 100 AlpacaFarm prompts at $T=0.5$, with 300 steps, 300 tokens and 25-token blocks. We suppress stop tokens for the first 150 positions, which avoids the short responses in Table~\ref{tab:dream_length}. Thresholds use 400 separate unwatermarked responses.}
+
 \subsection{Long-Form Question Answering}
 \label{sec:long_qa}
 \add{For both QA tasks, we use 384 generation steps, 384 tokens, 32-token blocks and $T=0.8$, suppressing stop tokens for the first 192 positions. JOLT, JOLT-token and base dgMARK all achieve 100\% TPR on both models (Table~\ref{tab:long_qa}). Since detection rates are identical, the main differences lie in text quality, generation time and FPR. Base dgMARK is fastest on both models, while the green-list detector exceeds the 1\% FPR target on Dream-7B, reaching 5\%.}
@@ -16,7 +20,7 @@
 
 \subsection{Held-Out Results on LLaDA-8B}
 \label{sec:heldout_greedy}
-\add{We evaluate LLaDA-8B on 500 held-out AlpacaFarm prompts using previously selected settings. At $T=0.5$ and 100 steps, JOLT $(3,2)$ exceeds JOLT-token by 10.2 percentage points in TPR at similar $\Delta$ (95\% CI $[5.8,14.6]$). At 300 steps, JOLT $(4,0.5)$ and JOLT-token have comparable detection rates ($-2.8$ points, $[-7.0,1.4]$). JOLT $(3,2)$ also has lower TPR than 5-beam dgMARK ($-5.0$ points, $[-8.8,-1.4]$), but achieves a lower FPR (Table~\ref{tab:heldout_models}).}
+\add{We evaluate LLaDA-8B on 500 held-out AlpacaFarm prompts using previously selected settings. At $T=0.5$ and 100 steps, JOLT $(3,2)$ exceeds JOLT-token by 10.2 percentage points in TPR at similar $\Delta$ (95\% CI $[5.8,14.6]$). This comparison uses only $\delta=5$ for JOLT-token. When we select both settings on development prompts, the difference at 100 steps is not significant (Appendix~\ref{sec:order_test}). At 300 steps, JOLT $(4,0.5)$ and JOLT-token have comparable detection rates ($-2.8$ points, $[-7.0,1.4]$). JOLT $(3,2)$ also has lower TPR than 5-beam dgMARK ($-5.0$ points, $[-8.8,-1.4]$), but achieves a lower FPR (Table~\ref{tab:heldout_models}).}
 
 \jolttable{10}{heldout_models}{Held-out TPR/FPR (\%) at $T=0.5$, grouped by similar $\Delta$. JOLT-token uses $\delta=5$. JOLT settings are given as $(\delta,\lambda)$.}
 

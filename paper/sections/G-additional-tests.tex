@@ -1,0 +1,24 @@
+\section{Additional Quality and Order-Channel Tests}
+\label{sec:additional_tests}
+
+\subsection{Text Quality at Matched Detection}
+\label{sec:matched_quality}
+\add{Table~\ref{tab:matched_quality} compares the methods at about 97\% TPR. DLM-KGW uses its published strength, which is $\delta=8$ in our units because we add the bias after dividing the logits by $T$. JOLT has the lowest quality cost ($\Delta=0.296$ vs.\ 0.837 for DLM-KGW) and the smallest drop in judge score. JOLT-token repeats the most text, which can lower its perplexity. However, JOLT also has the largest drop in GSM8K accuracy, from 82.3\% to 49.3\%. Low perplexity cost therefore does not imply that task accuracy is preserved.}
+
+\jolttable{15}{matched_quality}{Text quality on LLaDA-8B at $T=0.5$ over 200 development prompts, and accuracy on 400 GSM8K problems. Judge change is the mean change in style, consistency and accuracy ratings (1--10) from Qwen2.5-32B-Instruct relative to unwatermarked text.}
+
+\add{\textbf{Random remasking.} At $\delta=6$ and 300 steps, DLM-KGW costs 0.699 in log perplexity on the test prompts of Appendix~\ref{sec:order_test}. Unwatermarked text with random remasking already costs 0.560. Most of DLM-KGW's cost thus comes from the random order, not the token bias.}
+
+\subsection{Sensitivity to the Watermark Key}
+\label{sec:keys}
+\add{Table~\ref{tab:keys} repeats the comparison with three keys. JOLT's TPR ranges from 93.0\% to 97.5\%. Pooled over keys, JOLT and DLM-KGW have similar TPR ($+0.7$ points, 95\% CI $[-1.3,2.5]$), while JOLT's $\Delta$ is lower by 0.504 ($[0.466,0.538]$). We also score unwatermarked WaterBench, GSM8K and AlpacaFarm responses with 1,000 keys. Average FPR is 0.75--0.83\% when we reject at $p<0.01$, but 1.5--1.6\% with a threshold calibrated on a single key. Thresholds should therefore be calibrated for the key in use.}
+
+\jolttable{16}{keys}{Detection and quality cost with three watermark keys, using the settings and prompts of Table~\ref{tab:matched_quality}. Thresholds are calibrated separately for each key.}
+
+\subsection{Order Channel on Test Prompts}
+\label{sec:order_test}
+\add{We test when the order channel improves on JOLT-token at $T=0.5$. On the development prompts, we choose the setting of each method with the highest TPR within a limit on $\Delta$, excluding settings that raise the repeated 4-gram rate by more than 5 points. We then compare them on 405 test prompts from all three tasks with two seeds each. These prompts are disjoint from the development set, but 400 of them appeared in an earlier greedy sweep.}
+
+\add{At 300 steps, JOLT detects 4.3 and 4.6 points less than JOLT-token under the two lowest limits (Table~\ref{tab:order_test}). With a limit of 0.25, the difference is not significant. Without a limit, JOLT detects 2.3 points more, but costs 0.226 more in log perplexity. At 100 steps, the difference is not significant. The order channel therefore helps on LLaDA-8B only when high detection matters more than quality. Observed FPR is 2.1\% at 300 steps and 2.5\% at 100 steps, above the 1\% target.}
+
+\jolttable{17}{order_test}{JOLT and JOLT-token on 405 LLaDA-8B test prompts with two seeds each. Differences are JOLT minus JOLT-token, with 95\% confidence intervals that resample prompts. At 100 steps we omit the limits of 0.05, which no JOLT setting met, and 0.10, where JOLT-token's selected setting ($\delta=1$) reached only 10.6\% TPR because $\delta=4$ narrowly missed the limit.}

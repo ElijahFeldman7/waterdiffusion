@@ -113,4 +113,5 @@ The watermark unmasks the highest-reward masked position $j$
 satisfying $v_j \in \mathcal{G}_j$ if it exists. Detection uses a one-tailed $z$-test for proportion to determine
 whether the observed parity-matching rate is significantly higher than $1/2$.
 
-
+\textbf{Other Token-Based DLM Watermarks}
+DMark \cite{wu2025dmark} uses predicted tokens when the preceding token is masked. TANGO \cite{arabi2026tango} biases each token according to a color classs set by a nearby unmasked token. \citet{kim2026foresight} learn the green-list partition and predict how each candidate shifts its neighbors' predictions. Each of these methods embeds the signal through token choice.

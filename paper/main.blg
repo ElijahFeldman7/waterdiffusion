@@ -4,45 +4,45 @@ The top-level auxiliary file: main.aux
 The style file: icml2026.bst
 Database file #1: references.bib
 Warning--empty booktitle in dhariwal2021diffusion
-You've used 26 entries,
+You've used 29 entries,
             2773 wiz_defined-function locations,
-            723 strings with 10074 characters,
-and the built_in function-call counts, 14234 in all, are:
-= -- 1181
-> -- 1123
+            738 strings with 10762 characters,
+and the built_in function-call counts, 15815 in all, are:
+= -- 1310
+> -- 1267
 < -- 15
-+ -- 378
-- -- 351
-* -- 1188
-:= -- 2228
-add.period$ -- 87
-call.type$ -- 26
-change.case$ -- 191
-chr.to.int$ -- 25
-cite$ -- 53
-duplicate$ -- 591
-empty$ -- 993
-format.name$ -- 388
-if$ -- 2951
++ -- 426
+- -- 396
+* -- 1332
+:= -- 2492
+add.period$ -- 99
+call.type$ -- 29
+change.case$ -- 215
+chr.to.int$ -- 28
+cite$ -- 59
+duplicate$ -- 651
+empty$ -- 1086
+format.name$ -- 436
+if$ -- 3266
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 24
-newline$ -- 146
-num.names$ -- 104
-pop$ -- 411
+missing$ -- 27
+newline$ -- 164
+num.names$ -- 116
+pop$ -- 456
 preamble$ -- 1
-purify$ -- 165
+purify$ -- 186
 quote$ -- 0
-skip$ -- 506
+skip$ -- 557
 stack$ -- 0
-substring$ -- 288
-swap$ -- 86
+substring$ -- 294
+swap$ -- 89
 text.length$ -- 6
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 286
+type$ -- 319
 warning$ -- 1
-while$ -- 94
+while$ -- 103
 width$ -- 0
-write$ -- 344
+write$ -- 386
 (There was 1 warning)

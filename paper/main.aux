@@ -20,11 +20,14 @@
 \citation{kirchenbauer2023watermark}
 \citation{gloaguen2025dlm}
 \citation{hong2026dgmark}
+\citation{wu2025dmark}
+\citation{arabi2026tango}
+\citation{kim2026foresight}
 \citation{kirchenbauer2023watermark}
 \citation{gloaguen2025dlm}
 \newlabel{sec:approach}{{3}{4}{}{section.3}{}}
-\newlabel{prop:power}{{3.1}{4}{Detection power}{theorem.3.1}{}}
 \citation{gloaguen2025dlm}
+\newlabel{prop:power}{{3.1}{5}{Detection power}{theorem.3.1}{}}
 \newlabel{eq:power}{{5}{5}{Detection power}{equation.5}{}}
 \newlabel{thm:trajectory}{{3.2}{5}{Trajectory KL decomposition}{theorem.3.2}{}}
 \newlabel{thm:token}{{3.3}{5}{Optimal token tilt}{theorem.3.3}{}}
@@ -38,75 +41,89 @@
 \newlabel{sec:results}{{4}{7}{}{section.4}{}}
 \newlabel{tab:operating_points}{{1}{7}{Similar-quality results (200 shared prompts per $T$). TPR (\%) at calibrated 1\% FPR. $\Delta $ is the change in log PPL. $B$ is beam width}{table.caption.3}{}}
 \newlabel{tab:scheduler_effect}{{2}{7}{Guided and shuffled scheduling at $T=0.5$ ($n=80$). Replay reports the shared override rate and the guided minus shuffled green-energy gain per commit}{table.caption.4}{}}
+\newlabel{fig:robustness}{{3}{8}{Robustness of JOLT $(10,1)$ on LLaDA-8B at $T=0.5$ ($n=150$). (a) Fraction of words edited in 300-token responses. (b) Rewriting by response length. Bands are 95\% confidence intervals (setup in Appendix~\ref {sec:robustness})}{figure.caption.6}{}}
+\newlabel{tab:inference_comparison}{{3}{8}{Inference cost at $T{=}0.5$ ($n{=}200$). All methods use 300 denoising steps; JOLT uses one forward pass per step}{table.caption.5}{}}
+\newlabel{tab:dream_sweep}{{4}{8}{Dream-7B at $T=0.5$ ($n=100$). $\Delta $ is the change in log PPL and $B$ is beam width (setup in Appendix~\ref {sec:dream_min_length})}{table.caption.7}{}}
 \bibdata{references}
 \bibcite{aaronson2023watermarking}{{1}{2023}{{Aaronson}}{{}}}
-\bibcite{arriola2025block}{{2}{2025}{{Arriola et~al.}}{{Arriola, Gokaslan, Chiu, Yang, Qi, Han, Sahoo, and Kuleshov}}}
-\bibcite{chen2025watermark}{{3}{2025}{{Chen et~al.}}{{Chen, Wu, Chen, Liu, Guo, and Huang}}}
-\bibcite{dai2015semi}{{4}{2015}{{Dai \& Le}}{{Dai and Le}}}
-\bibcite{dathathri2024scalable}{{5}{2024}{{Dathathri et~al.}}{{Dathathri, See, Ghaisas, Huang, McAdam, Welbl, Bachani, Kaskasoli, Stanforth, Matejovicova, et~al.}}}
-\bibcite{devlin2019bertpretrainingdeepbidirectional}{{6}{2019}{{Devlin et~al.}}{{Devlin, Chang, Lee, and Toutanova}}}
-\bibcite{dhariwal2021diffusion}{{7}{2021}{{Dhariwal \& Nichol}}{{Dhariwal and Nichol}}}
-\bibcite{fan2019eli5}{{8}{2019}{{Fan et~al.}}{{Fan, Jernite, Perez, Grangier, Weston, and Auli}}}
-\bibcite{fernandez2023three}{{9}{2023}{{Fernandez et~al.}}{{Fernandez, Chaffin, Tit, Chappelier, and Furon}}}
-\newlabel{tab:inference_comparison}{{3}{8}{Inference cost at $T{=}0.5$ ($n{=}200$). All methods use 300 denoising steps; JOLT uses one forward pass per step}{table.caption.5}{}}
-\bibcite{gloaguen2025blackbox}{{10}{2025{a}}{{Gloaguen et~al.}}{{Gloaguen, Jovanovi{\'c}, Staab, and Vechev}}}
-\bibcite{gloaguen2025dlm}{{11}{2025{b}}{{Gloaguen et~al.}}{{Gloaguen, Staab, Jovanovi{\'c}, and Vechev}}}
-\bibcite{google2025gemini}{{12}{2025}{{Google DeepMind}}{{}}}
-\bibcite{llama3herd2024}{{13}{2024}{{Grattafiori et~al.}}{{}}}
-\bibcite{hong2026dgmark}{{14}{2026}{{Hong \& No}}{{Hong and No}}}
-\bibcite{kim2025train}{{15}{2025}{{Kim et~al.}}{{Kim, Shah, Kontonis, Kakade, and Chen}}}
-\bibcite{kirchenbauer2023watermark}{{16}{2023}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Katz, Miers, and Goldstein}}}
-\bibcite{kirchenbauer2024reliability}{{17}{2024}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Shu, Saifullah, Kong, Fernando, Saha, Goldblum, and Goldstein}}}
-\bibcite{liu2024survey}{{18}{2024}{{Liu et~al.}}{{}}}
-\bibcite{nichol2021improved}{{19}{2021}{{Nichol \& Dhariwal}}{{Nichol and Dhariwal}}}
-\bibcite{nie2025large}{{20}{2025}{{Nie et~al.}}{{}}}
-\bibcite{sahoo2025diffusion}{{21}{2025}{{Sahoo et~al.}}{{Sahoo, Deschenaux, Gokaslan, Wang, Chiu, and Kuleshov}}}
-\bibcite{shi2024simplified}{{22}{2024}{{Shi et~al.}}{{Shi, Han, Wang, Doucet, and Titsias}}}
-\bibcite{song2020denoising}{{23}{2020}{{Song et~al.}}{{Song, Meng, and Ermon}}}
-\bibcite{tu2024waterbench}{{24}{2024}{{Tu et~al.}}{{Tu, Sun, Bai, Yu, Hou, and Li}}}
-\bibcite{wen2023treering}{{25}{2023}{{Wen et~al.}}{{Wen, Kirchenbauer, Geiping, and Goldstein}}}
-\bibcite{ye2025dream7b}{{26}{2025}{{Ye et~al.}}{{Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and Kong}}}
+\bibcite{arabi2026tango}{{2}{2026}{{Arabi et~al.}}{{Arabi, Weinberger, Goldblum, and Cohen}}}
+\bibcite{arriola2025block}{{3}{2025}{{Arriola et~al.}}{{Arriola, Gokaslan, Chiu, Yang, Qi, Han, Sahoo, and Kuleshov}}}
+\bibcite{chen2025watermark}{{4}{2025}{{Chen et~al.}}{{Chen, Wu, Chen, Liu, Guo, and Huang}}}
+\bibcite{dai2015semi}{{5}{2015}{{Dai \& Le}}{{Dai and Le}}}
+\bibcite{dathathri2024scalable}{{6}{2024}{{Dathathri et~al.}}{{Dathathri, See, Ghaisas, Huang, McAdam, Welbl, Bachani, Kaskasoli, Stanforth, Matejovicova, et~al.}}}
+\bibcite{devlin2019bertpretrainingdeepbidirectional}{{7}{2019}{{Devlin et~al.}}{{Devlin, Chang, Lee, and Toutanova}}}
+\bibcite{dhariwal2021diffusion}{{8}{2021}{{Dhariwal \& Nichol}}{{Dhariwal and Nichol}}}
+\bibcite{fan2019eli5}{{9}{2019}{{Fan et~al.}}{{Fan, Jernite, Perez, Grangier, Weston, and Auli}}}
+\bibcite{fernandez2023three}{{10}{2023}{{Fernandez et~al.}}{{Fernandez, Chaffin, Tit, Chappelier, and Furon}}}
+\bibcite{gloaguen2025blackbox}{{11}{2025{a}}{{Gloaguen et~al.}}{{Gloaguen, Jovanovi{\'c}, Staab, and Vechev}}}
+\bibcite{gloaguen2025dlm}{{12}{2025{b}}{{Gloaguen et~al.}}{{Gloaguen, Staab, Jovanovi{\'c}, and Vechev}}}
+\bibcite{google2025gemini}{{13}{2025}{{Google DeepMind}}{{}}}
+\bibcite{llama3herd2024}{{14}{2024}{{Grattafiori et~al.}}{{}}}
+\bibcite{hong2026dgmark}{{15}{2026}{{Hong \& No}}{{Hong and No}}}
+\bibcite{kim2026foresight}{{16}{2026}{{Kim et~al.}}{{Kim, An, and Han}}}
+\bibcite{kim2025train}{{17}{2025}{{Kim et~al.}}{{Kim, Shah, Kontonis, Kakade, and Chen}}}
+\bibcite{kirchenbauer2023watermark}{{18}{2023}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Katz, Miers, and Goldstein}}}
+\bibcite{kirchenbauer2024reliability}{{19}{2024}{{Kirchenbauer et~al.}}{{Kirchenbauer, Geiping, Wen, Shu, Saifullah, Kong, Fernando, Saha, Goldblum, and Goldstein}}}
+\bibcite{liu2024survey}{{20}{2024}{{Liu et~al.}}{{}}}
+\bibcite{nichol2021improved}{{21}{2021}{{Nichol \& Dhariwal}}{{Nichol and Dhariwal}}}
+\bibcite{nie2025large}{{22}{2025}{{Nie et~al.}}{{}}}
+\bibcite{sahoo2025diffusion}{{23}{2025}{{Sahoo et~al.}}{{Sahoo, Deschenaux, Gokaslan, Wang, Chiu, and Kuleshov}}}
+\bibcite{shi2024simplified}{{24}{2024}{{Shi et~al.}}{{Shi, Han, Wang, Doucet, and Titsias}}}
+\bibcite{song2020denoising}{{25}{2020}{{Song et~al.}}{{Song, Meng, and Ermon}}}
+\bibcite{tu2024waterbench}{{26}{2024}{{Tu et~al.}}{{Tu, Sun, Bai, Yu, Hou, and Li}}}
+\bibcite{wen2023treering}{{27}{2023}{{Wen et~al.}}{{Wen, Kirchenbauer, Geiping, and Goldstein}}}
+\bibcite{wu2025dmark}{{28}{2025}{{Wu et~al.}}{{Wu, Zhong, Qu, Li, Liu, Zhai, Shen, and Zhang}}}
+\bibcite{ye2025dream7b}{{29}{2025}{{Ye et~al.}}{{Ye, Xie, Zheng, Gao, Wu, Jiang, Li, and Kong}}}
 \bibstyle{icml2026}
-\newlabel{sec:experimental_details}{{A}{10}{Impact Statement}{appendix.A}{}}
-\newlabel{tab:splits}{{4}{10}{\add {WaterBench prompts by task. The pilot set is part of the development set. All other splits are disjoint.}}{table.caption.8}{}}
-\newlabel{sec:additional_results}{{B}{10}{Impact Statement}{appendix.B}{}}
-\newlabel{sec:full_sweep}{{B.1}{10}{Impact Statement}{subsection.B.1}{}}
-\newlabel{tab:calibration}{{5}{10}{\add {Detection thresholds calibrated on 400 unwatermarked LLaDA-8B responses and FPRs based on 200 separate responses. Response scores above the thresholds are classified as watermarked.}}{table.caption.9}{}}
-\newlabel{fig:strength_sweeps}{{3}{11}{\add {Detection (\text {TPR @ 1\% FPR}) versus $\Delta \log \text {PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b), leaving DLM-KGW out of the picture. Each JOLT curve holds $\lambda $ fixed as $\delta $ increases.}}{figure.caption.10}{}}
-\newlabel{sec:high_tpr}{{B.2}{11}{Impact Statement}{subsection.B.2}{}}
-\newlabel{tab:high_tpr}{{6}{11}{\add {Maximum TPR by watermarking scheme and temperature. JOLT-token uses either random remasking (DLM-KGW) or confidence-based remasking. $B$ denotes beam width for beam search. }}{table.caption.11}{}}
-\newlabel{sec:gpu_runtime}{{B.3}{12}{Impact Statement}{subsection.B.3}{}}
-\newlabel{tab:runtime}{{7}{12}{\add {Average compute cost per response over 300 generation steps. $n$ represents the number of prompts per GPU. JOLT uses $(\delta ,\lambda )=(4,2)$.}}{table.caption.12}{}}
-\newlabel{sec:heldout}{{C}{12}{Impact Statement}{appendix.C}{}}
-\newlabel{sec:dream}{{C.1}{12}{Impact Statement}{subsection.C.1}{}}
-\newlabel{tab:dream_length}{{8}{12}{\add {Response lengths and distinct token pair counts on 500 held-out Dream-7B prompts at $T=0.5$. JOLT uses $(\delta ,\lambda )=(10,3)$ and JOLT-token uses $\delta =12$. Counts include zeros. PPL pairs denotes the number of prompts with perplexity scores for both watermarked and unwatermarked responses.}}{table.caption.13}{}}
-\newlabel{sec:long_qa}{{C.2}{12}{Impact Statement}{subsection.C.2}{}}
-\newlabel{tab:long_qa}{{9}{13}{\add {QA results on 80 test prompts per model using an L40S GPU. We select settings using 24 separate prompts and calibrate thresholds using 200 unwatermarked responses. Rates are percentages and time is per response.}}{table.caption.14}{}}
-\newlabel{sec:heldout_greedy}{{C.3}{13}{Impact Statement}{subsection.C.3}{}}
-\newlabel{tab:heldout_models}{{10}{13}{\add {Held-out TPR/FPR (\%) at $T=0.5$, grouped by similar $\Delta $. JOLT-token uses $\delta =5$. JOLT settings are given as $(\delta ,\lambda )$.}}{table.caption.15}{}}
-\newlabel{tab:heldout_greedy}{{11}{14}{\add {Additional held-out results for greedy decoding and $T=0.5$. Under greedy decoding, JOLT-token uses $\delta =3.5$ and JOLT uses $(3,0.5)$ (lower) or $(4,0.5)$ (higher). Rates are percentages.}}{table.caption.16}{}}
-\newlabel{sec:strength}{{D}{14}{Impact Statement}{appendix.D}{}}
-\newlabel{sec:continuous_strength}{{D.1}{14}{Impact Statement}{subsection.D.1}{}}
-\newlabel{fig:continuous_strength}{{4}{14}{\add {(a) Mean $z$-score across 200 prompts on LLaDA-8B and $T=0.5$ for all evaluated watermark settings. (b) TPR on all prompts with response length greater than or equal to the specified observed token length (for example, 191 prompts at 50 tokens, 67 at 250). The detection thresholds are set up separately for each output length to maintain \text {1\% FPR}.}}{figure.caption.17}{}}
-\newlabel{sec:detection_length}{{D.2}{15}{Impact Statement}{subsection.D.2}{}}
-\newlabel{fig:fixed_cohort}{{5}{15}{\add {Prefix detection on LLaDA-8B with $T=0.5$ for JOLT $(\delta ,\lambda )=(4,2)$ and 5-beam dgMARK across 140 prompts of length 200 tokens or more.}}{figure.caption.18}{}}
-\newlabel{sec:temperature_sensitivity}{{D.3}{15}{Impact Statement}{subsection.D.3}{}}
-\newlabel{fig:temperature_sensitivity}{{6}{15}{\add {Effect of sampling temperature on detectability across 80 LLaDA-8B responses. (a) TPR, (b) paired difference in TPR between JOLT and JOLT-token, and (c) fraction of unmasking choices changed by the order bias. Error bars show 95\% confidence intervals.}}{figure.caption.19}{}}
-\newlabel{tab:temperature_cost}{{12}{16}{\add {Mean $\Delta \log \mathrm {PPL}$ and 95\% confidence intervals relative to unwatermarked responses.}}{table.caption.20}{}}
-\newlabel{sec:ablations}{{E}{16}{Impact Statement}{appendix.E}{}}
-\newlabel{sec:scheduler_ablation}{{E.1}{16}{Impact Statement}{subsection.E.1}{}}
-\newlabel{fig:scheduler_prefix}{{7}{16}{\add {LLaDA-8B on 80 pilot prompts at $T=0.5$ and $\delta =2$. Guided and shuffled schedules use $\lambda =2$. Each prefix length uses its own threshold and the $n$ prompts for which all three responses reach that length.}}{figure.caption.21}{}}
-\newlabel{fig:scheduler_diagnostics}{{8}{16}{\add {Gain over confidence alone in each third of the 300-step sequence (left) and each 25-step block (right). We replay JOLT-token states at $\delta =2$ with $\lambda =2$.}}{figure.caption.22}{}}
-\newlabel{tab:scheduler_replay}{{13}{17}{\add {Replay of 24,000 states per $\delta $ (80 pilot prompts, LLaDA-8B, $T=0.5$). The gap is the probability difference between the top two candidates. Regret and gain measure log confidence lost and expected green pairs gained per step relative to confidence alone.}}{table.caption.23}{}}
-\newlabel{sec:stochastic_decoder}{{E.2}{17}{Impact Statement}{subsection.E.2}{}}
-\newlabel{tab:stochastic_decoder}{{14}{17}{\add {LLaDA-8B on 200 development prompts. Entries give TPR (\%) and mean log perplexity. The unwatermarked row reports FPR in place of TPR. Both decoders use greedy token proposals at $T=0$.}}{table.caption.24}{}}
-\newlabel{sec:small_tilt}{{E.3}{17}{Impact Statement}{subsection.E.3}{}}
-\newlabel{fig:small_tilt_validation}{{9}{18}{\add {Exact and approximate gain (a) and KL (b) over 42,000 LLaDA-8B states ($T=0.5$, 70 prompts at both $\delta =0$ and $2$). We hold proposals and gains fixed and tilt $\pi _{0,\tau }$ by $e^{\beta \Delta }$ at $\tau =0.5$.}}{figure.caption.25}{}}
-\newlabel{sec:variance_theory}{{E.4}{18}{Impact Statement}{subsection.E.4}{}}
-\newlabel{fig:variance_theory}{{10}{18}{\add {Gain and log confidence lost relative to confidence alone ($\lambda =2$, $\tau =0.5$). Each quintile contains 9,600 LLaDA-8B states (80 prompts, $T=0.5$, $\delta \in \{0,2\}$). We omit Q1 because its variance and gain are near zero. Bands show 95\% bootstrap intervals over trajectories.}}{figure.caption.26}{}}
-\newlabel{sec:proofs}{{F}{18}{Impact Statement}{appendix.F}{}}
-\newlabel{sec:proof_power}{{F.1}{18}{Impact Statement}{subsection.F.1}{}}
-\newlabel{sec:proof_trajectory}{{F.2}{19}{Impact Statement}{subsection.F.2}{}}
-\newlabel{sec:proof_tilts}{{F.3}{19}{Impact Statement}{subsection.F.3}{}}
-\newlabel{sec:proof_value}{{F.4}{20}{Impact Statement}{subsection.F.4}{}}
-\gdef \@abspage@last{21}
+\newlabel{sec:experimental_details}{{A}{11}{AI Disclosure Statement}{appendix.A}{}}
+\newlabel{tab:splits}{{5}{11}{\add {WaterBench prompts by task. The pilot set is part of the development set. All other splits are disjoint.}}{table.caption.11}{}}
+\newlabel{sec:additional_results}{{B}{11}{AI Disclosure Statement}{appendix.B}{}}
+\newlabel{sec:full_sweep}{{B.1}{11}{AI Disclosure Statement}{subsection.B.1}{}}
+\newlabel{tab:calibration}{{6}{11}{\add {Detection thresholds calibrated on 400 unwatermarked LLaDA-8B responses and FPRs based on 200 separate responses. Response scores above the thresholds are classified as watermarked.}}{table.caption.12}{}}
+\newlabel{fig:strength_sweeps}{{4}{12}{\add {Detection (\text {TPR @ 1\% FPR}) versus $\Delta \log \text {PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b), leaving DLM-KGW out of the picture. Each JOLT curve holds $\lambda $ fixed as $\delta $ increases.}}{figure.caption.13}{}}
+\newlabel{sec:high_tpr}{{B.2}{12}{AI Disclosure Statement}{subsection.B.2}{}}
+\newlabel{tab:high_tpr}{{7}{12}{\add {Maximum TPR by watermarking scheme and temperature. JOLT-token uses either random remasking (DLM-KGW) or confidence-based remasking. $B$ denotes beam width for beam search. At $T=0.5$, JOLT and JOLT-token (conf.) use the extended sweep, with thresholds from 800 unwatermarked responses. All other rows use the thresholds in Table~\ref {tab:calibration}.}}{table.caption.14}{}}
+\newlabel{sec:gpu_runtime}{{B.3}{13}{AI Disclosure Statement}{subsection.B.3}{}}
+\newlabel{tab:runtime}{{8}{13}{\add {Average compute cost per response over 300 generation steps. $n$ represents the number of prompts per GPU. JOLT uses $(\delta ,\lambda )=(4,2)$.}}{table.caption.15}{}}
+\newlabel{sec:heldout}{{C}{13}{AI Disclosure Statement}{appendix.C}{}}
+\newlabel{sec:dream}{{C.1}{13}{AI Disclosure Statement}{subsection.C.1}{}}
+\newlabel{tab:dream_length}{{9}{13}{\add {Response lengths and distinct token pair counts on 500 held-out Dream-7B prompts at $T=0.5$. JOLT uses $(\delta ,\lambda )=(10,3)$ and JOLT-token uses $\delta =12$. Counts include zeros. PPL pairs denotes the number of prompts with perplexity scores for both watermarked and unwatermarked responses.}}{table.caption.16}{}}
+\newlabel{sec:dream_min_length}{{C.2}{13}{AI Disclosure Statement}{subsection.C.2}{}}
+\newlabel{sec:long_qa}{{C.3}{13}{AI Disclosure Statement}{subsection.C.3}{}}
+\newlabel{tab:long_qa}{{10}{14}{\add {QA results on 80 test prompts per model using an L40S GPU. We select settings using 24 separate prompts and calibrate thresholds using 200 unwatermarked responses. Rates are percentages and time is per response.}}{table.caption.17}{}}
+\newlabel{sec:heldout_greedy}{{C.4}{14}{AI Disclosure Statement}{subsection.C.4}{}}
+\newlabel{tab:heldout_models}{{11}{14}{\add {Held-out TPR/FPR (\%) at $T=0.5$, grouped by similar $\Delta $. JOLT-token uses $\delta =5$. JOLT settings are given as $(\delta ,\lambda )$.}}{table.caption.18}{}}
+\newlabel{tab:heldout_greedy}{{12}{15}{\add {Additional held-out results for greedy decoding and $T=0.5$. Under greedy decoding, JOLT-token uses $\delta =3.5$ and JOLT uses $(3,0.5)$ (lower) or $(4,0.5)$ (higher). Rates are percentages.}}{table.caption.19}{}}
+\newlabel{sec:strength}{{D}{15}{AI Disclosure Statement}{appendix.D}{}}
+\newlabel{sec:continuous_strength}{{D.1}{15}{AI Disclosure Statement}{subsection.D.1}{}}
+\newlabel{fig:continuous_strength}{{5}{15}{\add {(a) Mean $z$-score across 200 prompts on LLaDA-8B and $T=0.5$ for all evaluated watermark settings. (b) TPR on all prompts with response length greater than or equal to the specified observed token length (for example, 191 prompts at 50 tokens, 67 at 250). The detection thresholds are set up separately for each output length to maintain \text {1\% FPR}.}}{figure.caption.20}{}}
+\newlabel{sec:detection_length}{{D.2}{16}{AI Disclosure Statement}{subsection.D.2}{}}
+\newlabel{fig:fixed_cohort}{{6}{16}{\add {Prefix detection on LLaDA-8B with $T=0.5$ for JOLT $(\delta ,\lambda )=(4,2)$ and 5-beam dgMARK across 140 prompts of length 200 tokens or more.}}{figure.caption.21}{}}
+\newlabel{sec:temperature_sensitivity}{{D.3}{16}{AI Disclosure Statement}{subsection.D.3}{}}
+\newlabel{fig:temperature_sensitivity}{{7}{16}{\add {Effect of sampling temperature on detectability across 80 LLaDA-8B responses. (a) TPR, (b) paired difference in TPR between JOLT and JOLT-token, and (c) fraction of unmasking choices changed by the order bias. Error bars show 95\% confidence intervals.}}{figure.caption.22}{}}
+\newlabel{tab:temperature_cost}{{13}{17}{\add {Mean $\Delta \log \mathrm {PPL}$ and 95\% confidence intervals relative to unwatermarked responses.}}{table.caption.23}{}}
+\newlabel{sec:ablations}{{E}{17}{AI Disclosure Statement}{appendix.E}{}}
+\newlabel{sec:scheduler_ablation}{{E.1}{17}{AI Disclosure Statement}{subsection.E.1}{}}
+\newlabel{fig:scheduler_prefix}{{8}{17}{\add {LLaDA-8B on 80 pilot prompts at $T=0.5$ and $\delta =2$. Guided and shuffled schedules use $\lambda =2$. Each prefix length uses its own threshold and the $n$ prompts for which all three responses reach that length.}}{figure.caption.24}{}}
+\newlabel{fig:scheduler_diagnostics}{{9}{17}{\add {Gain over confidence alone in each third of the 300-step sequence (left) and each 25-step block (right). We replay JOLT-token states at $\delta =2$ with $\lambda =2$.}}{figure.caption.25}{}}
+\newlabel{tab:scheduler_replay}{{14}{18}{\add {Replay of 24,000 states per $\delta $ (80 pilot prompts, LLaDA-8B, $T=0.5$). The gap is the probability difference between the top two candidates. Regret and gain measure log confidence lost and expected green pairs gained per step relative to confidence alone.}}{table.caption.26}{}}
+\newlabel{sec:stochastic_decoder}{{E.2}{18}{AI Disclosure Statement}{subsection.E.2}{}}
+\newlabel{tab:stochastic_decoder}{{15}{18}{\add {LLaDA-8B on 200 development prompts. Entries give TPR (\%) and mean log perplexity. The unwatermarked row reports FPR in place of TPR. Both decoders use greedy token proposals at $T=0$.}}{table.caption.27}{}}
+\newlabel{sec:small_tilt}{{E.3}{18}{AI Disclosure Statement}{subsection.E.3}{}}
+\newlabel{fig:small_tilt_validation}{{10}{19}{\add {Exact and approximate gain (a) and KL (b) over 42,000 LLaDA-8B states ($T=0.5$, 70 prompts at both $\delta =0$ and $2$). We hold proposals and gains fixed and tilt $\pi _{0,\tau }$ by $e^{\beta \Delta }$ at $\tau =0.5$.}}{figure.caption.28}{}}
+\newlabel{sec:variance_theory}{{E.4}{19}{AI Disclosure Statement}{subsection.E.4}{}}
+\newlabel{fig:variance_theory}{{11}{19}{\add {Gain and log confidence lost relative to confidence alone ($\lambda =2$, $\tau =0.5$). Each quintile contains 9,600 LLaDA-8B states (80 prompts, $T=0.5$, $\delta \in \{0,2\}$). We omit Q1 because its variance and gain are near zero. Bands show 95\% bootstrap intervals over trajectories.}}{figure.caption.29}{}}
+\newlabel{sec:robustness}{{F}{19}{AI Disclosure Statement}{appendix.F}{}}
+\newlabel{sec:additional_tests}{{G}{19}{AI Disclosure Statement}{appendix.G}{}}
+\newlabel{sec:matched_quality}{{G.1}{19}{AI Disclosure Statement}{subsection.G.1}{}}
+\newlabel{tab:matched_quality}{{16}{20}{\add {Text quality on LLaDA-8B at $T=0.5$ over 200 development prompts, and accuracy on 400 GSM8K problems. Judge change is the mean change in style, consistency and accuracy ratings (1--10) from Qwen2.5-32B-Instruct relative to unwatermarked text.}}{table.caption.30}{}}
+\newlabel{sec:keys}{{G.2}{20}{AI Disclosure Statement}{subsection.G.2}{}}
+\newlabel{tab:keys}{{17}{20}{\add {Detection and quality cost with three watermark keys, using the settings and prompts of Table~\ref {tab:matched_quality}. Thresholds are calibrated separately for each key.}}{table.caption.31}{}}
+\newlabel{sec:order_test}{{G.3}{20}{AI Disclosure Statement}{subsection.G.3}{}}
+\newlabel{tab:order_test}{{18}{20}{\add {JOLT and JOLT-token on 405 LLaDA-8B test prompts with two seeds each. Differences are JOLT minus JOLT-token, with 95\% confidence intervals that resample prompts. At 100 steps we omit the limits of 0.05, which no JOLT setting met, and 0.10, where JOLT-token's selected setting ($\delta =1$) reached only 10.6\% TPR because $\delta =4$ narrowly missed the limit.}}{table.caption.32}{}}
+\newlabel{sec:proofs}{{H}{21}{AI Disclosure Statement}{appendix.H}{}}
+\newlabel{sec:proof_power}{{H.1}{21}{AI Disclosure Statement}{subsection.H.1}{}}
+\newlabel{sec:proof_trajectory}{{H.2}{21}{AI Disclosure Statement}{subsection.H.2}{}}
+\newlabel{sec:proof_tilts}{{H.3}{22}{AI Disclosure Statement}{subsection.H.3}{}}
+\newlabel{sec:proof_value}{{H.4}{22}{AI Disclosure Statement}{subsection.H.4}{}}
+\gdef \@abspage@last{23}

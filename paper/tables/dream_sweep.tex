@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Dream-7B at $T=0.5$ ($n=100$). $\Delta$ is the change in log PPL and $B$ is beam width (setup in Appendix~\ref{sec:dream_min_length}).}
+\label{tab:dream_sweep}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Method & $(\delta,\lambda)$ & TPR (\%) & $\Delta$ & Sec. \\
+\midrule
+DLM-KGW & $(6,0)$ & 80.0 & 0.781 & 18.1 \\
+JOLT-token & $(6,0)$ & 73.0 & \textbf{0.097} & \textbf{17.1} \\
+JOLT-token & $(8,0)$ & 85.0 & 0.238 & 17.6 \\
+JOLT & $(6,1)$ & 90.0 & 0.274 & 19.0 \\
+dgMARK ($B=1$) & -- & 71.0 & 0.184 & 19.5 \\
+dgMARK ($B=5$) & -- & \textbf{98.0} & 0.253 & 75.9 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,132 @@
+Rescored 1332 settings: /scratch/ef594/waterdiffusion/runs/revision/rescored_p01.csv
+236 JOLT comparisons change direction: /scratch/ef594/waterdiffusion/runs/revision/rescored_flips.csv
+                                                                                 fpr_p01       
+                                                                                     min    max
+run                                                                                            
+/scratch/ef594/waterdiffusion/runs/2026-12-19/dream_frontier/test/T0.5             0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/dream_short/test/T0.5                0.004  0.004
+/scratch/ef594/waterdiffusion/runs/2026-12-19/followup/quality/dev/T0              0.000  0.020
+/scratch/ef594/waterdiffusion/runs/2026-12-19/followup/quality/dev/T0.5            0.000  0.005
+/scratch/ef594/waterdiffusion/runs/2026-12-19/followup/scheduler/pilot/T0.5        0.000  0.012
+/scratch/ef594/waterdiffusion/runs/2026-12-19/followup/temperature/pilot/T0        0.000  0.012
+/scratch/ef594/waterdiffusion/runs/2026-12-19/followup/temperature/pilot/T0.3      0.000  0.025
+/scratch/ef594/waterdiffusion/runs/2026-12-19/followup/temperature/pilot/T0.5      0.000  0.012
+/scratch/ef594/waterdiffusion/runs/2026-12-19/followup/temperature/pilot/T0.7      0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/dream-100-topk/dev/T0        0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/dream-100-topk/dev/T0.5      0.010  0.010
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/dream-100-topk/test/T0       0.002  0.002
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/dream-100-topk/test/T0.5     0.004  0.004
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/dream-300-topk/dev/T0        0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/dream-300-topk/dev/T0.5      0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/dream-300-topk/test/T0       0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/dream-300-topk/test/T0.5     0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/llada-100-topk/test/T0       0.006  0.006
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/llada-100-topk/test/T0.5     0.002  0.002
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/llada-300-topk/test/T0       0.010  0.020
+/scratch/ef594/waterdiffusion/runs/2026-12-19/heldout/llada-300-topk/test/T0.5     0.002  0.010
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/dream-100-topk/dev/T0       0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/dream-100-topk/dev/T0.5     0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/dream-100-topk/test/T0      0.002  0.002
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/dream-100-topk/test/T0.5    0.004  0.004
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/dream-300-topk/dev/T0       0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/dream-300-topk/dev/T0.5     0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/dream-300-topk/test/T0      0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/dream-300-topk/test/T0.5    0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/llada-100-topk/dev/T0       0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/llada-100-topk/dev/T0.5     0.010  0.010
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/llada-100-topk/test/T0      0.006  0.006
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/llada-100-topk/test/T0.5    0.002  0.002
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/llada-300-topk/dev/T0       0.020  0.020
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/llada-300-topk/dev/T0.5     0.020  0.020
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/llada-300-topk/test/T0      0.010  0.010
+/scratch/ef594/waterdiffusion/runs/2026-12-19/high_tpr/llada-300-topk/test/T0.5    0.002  0.002
+/scratch/ef594/waterdiffusion/runs/2026-12-19/theoretical/quality/dev/T0           0.010  0.010
+/scratch/ef594/waterdiffusion/runs/2026-12-19/theoretical/quality/dev/T0.5         0.000  0.005
+/scratch/ef594/waterdiffusion/runs/2026-12-19/theoretical/scheduler/pilot/T0.5     0.000  0.012
+/scratch/ef594/waterdiffusion/runs/2026-12-19/theoretical/temperature/pilot/T0     0.012  0.012
+/scratch/ef594/waterdiffusion/runs/2026-12-19/theoretical/temperature/pilot/T0.3   0.000  0.000
+/scratch/ef594/waterdiffusion/runs/2026-12-19/theoretical/temperature/pilot/T0.5   0.000  0.012
+/scratch/ef594/waterdiffusion/runs/2026-12-19/theoretical/temperature/pilot/T0.7   0.000  0.012
+/scratch/ef594/waterdiffusion/runs/baseline_quality/filtered                       0.005  0.005
+/scratch/ef594/waterdiffusion/runs/baseline_quality/gsm8k                          0.005  0.005
+/scratch/ef594/waterdiffusion/runs/baseline_quality/key0                           0.005  0.005
+/scratch/ef594/waterdiffusion/runs/dream_alpaca_sweep/eval                         0.000  0.010
+/scratch/ef594/waterdiffusion/runs/dream_controlled_alpaca200/test/T0.5            0.007  0.052
+/scratch/ef594/waterdiffusion/runs/followup/quality/dev/T0                         0.000  0.020
+/scratch/ef594/waterdiffusion/runs/followup/quality/dev/T0.5                       0.000  0.005
+/scratch/ef594/waterdiffusion/runs/followup/scheduler/pilot/T0.5                   0.000  0.012
+/scratch/ef594/waterdiffusion/runs/followup/temperature/pilot/T0                   0.000  0.012
+/scratch/ef594/waterdiffusion/runs/followup/temperature/pilot/T0.3                 0.000  0.025
+/scratch/ef594/waterdiffusion/runs/followup/temperature/pilot/T0.5                 0.000  0.012
+/scratch/ef594/waterdiffusion/runs/followup/temperature/pilot/T0.7                 0.000  0.000
+/scratch/ef594/waterdiffusion/runs/heldout/dream-100-topk/dev/T0                   0.000  0.000
+/scratch/ef594/waterdiffusion/runs/heldout/dream-100-topk/dev/T0.5                 0.010  0.010
+/scratch/ef594/waterdiffusion/runs/heldout/dream-100-topk/test/T0                  0.002  0.002
+/scratch/ef594/waterdiffusion/runs/heldout/dream-100-topk/test/T0.5                0.004  0.004
+/scratch/ef594/waterdiffusion/runs/heldout/dream-300-topk/dev/T0                   0.000  0.000
+/scratch/ef594/waterdiffusion/runs/heldout/dream-300-topk/dev/T0.5                 0.000  0.000
+/scratch/ef594/waterdiffusion/runs/heldout/dream-300-topk/test/T0                  0.000  0.000
+/scratch/ef594/waterdiffusion/runs/heldout/dream-300-topk/test/T0.5                0.000  0.000
+/scratch/ef594/waterdiffusion/runs/heldout/llada-100-topk/test/T0                  0.006  0.006
+/scratch/ef594/waterdiffusion/runs/heldout/llada-100-topk/test/T0.5                0.002  0.002
+/scratch/ef594/waterdiffusion/runs/heldout/llada-300-topk/test/T0                  0.010  0.020
+/scratch/ef594/waterdiffusion/runs/heldout/llada-300-topk/test/T0.5                0.002  0.010
+/scratch/ef594/waterdiffusion/runs/high_tpr/dream-100-topk/dev/T0                  0.000  0.000
+/scratch/ef594/waterdiffusion/runs/high_tpr/dream-100-topk/dev/T0.5                0.000  0.000
+/scratch/ef594/waterdiffusion/runs/high_tpr/dream-100-topk/test/T0                 0.002  0.002
+/scratch/ef594/waterdiffusion/runs/high_tpr/dream-100-topk/test/T0.5               0.004  0.004
+/scratch/ef594/waterdiffusion/runs/high_tpr/dream-300-topk/dev/T0                  0.000  0.000
+/scratch/ef594/waterdiffusion/runs/high_tpr/dream-300-topk/dev/T0.5                0.000  0.000
+/scratch/ef594/waterdiffusion/runs/high_tpr/dream-300-topk/test/T0                 0.000  0.000
+/scratch/ef594/waterdiffusion/runs/high_tpr/dream-300-topk/test/T0.5               0.000  0.000
+/scratch/ef594/waterdiffusion/runs/high_tpr/llada-100-topk/dev/T0                  0.000  0.000
+/scratch/ef594/waterdiffusion/runs/high_tpr/llada-100-topk/dev/T0.5                0.010  0.010
+/scratch/ef594/waterdiffusion/runs/high_tpr/llada-100-topk/test/T0                 0.006  0.006
+/scratch/ef594/waterdiffusion/runs/high_tpr/llada-100-topk/test/T0.5               0.002  0.002
+/scratch/ef594/waterdiffusion/runs/high_tpr/llada-300-topk/dev/T0                  0.020  0.020
+/scratch/ef594/waterdiffusion/runs/high_tpr/llada-300-topk/dev/T0.5                0.020  0.020
+/scratch/ef594/waterdiffusion/runs/high_tpr/llada-300-topk/test/T0                 0.010  0.010
+/scratch/ef594/waterdiffusion/runs/high_tpr/llada-300-topk/test/T0.5               0.002  0.002
+/scratch/ef594/waterdiffusion/runs/long_table_384/long_table_384/dream/dev         0.000  0.083
+/scratch/ef594/waterdiffusion/runs/long_table_384/long_table_384/dream/pilot       0.000  0.000
+/scratch/ef594/waterdiffusion/runs/long_table_384/long_table_384/dream/test        0.000  0.012
+/scratch/ef594/waterdiffusion/runs/long_table_384/long_table_384/llada/dev         0.000  0.042
+/scratch/ef594/waterdiffusion/runs/long_table_384/long_table_384/llada/pilot       0.000  0.000
+/scratch/ef594/waterdiffusion/runs/long_table_384/long_table_384/llada/test        0.000  0.000
+/scratch/ef594/waterdiffusion/runs/order_benefit/steps100/dev                      0.005  0.005
+/scratch/ef594/waterdiffusion/runs/order_benefit/steps100/test                     0.006  0.006
+/scratch/ef594/waterdiffusion/runs/order_benefit/steps300/dev                      0.005  0.005
+/scratch/ef594/waterdiffusion/runs/order_benefit/steps300/test                     0.006  0.006
+/scratch/ef594/waterdiffusion/runs/robustness_jolt/eval                            0.000  0.000
+/scratch/ef594/waterdiffusion/runs/theoretical/quality/dev/T0                      0.011  0.011
+/scratch/ef594/waterdiffusion/runs/theoretical/quality/dev/T0.5                    0.000  0.006
+/scratch/ef594/waterdiffusion/runs/theoretical/scheduler/pilot/T0.5                0.000  0.014
+/scratch/ef594/waterdiffusion/runs/theoretical/temperature/pilot/T0                0.014  0.014
+/scratch/ef594/waterdiffusion/runs/theoretical/temperature/pilot/T0.3              0.000  0.000
+/scratch/ef594/waterdiffusion/runs/theoretical/temperature/pilot/T0.5              0.000  0.014
+/scratch/ef594/waterdiffusion/runs/theoretical/temperature/pilot/T0.7              0.000  0.014
+
+Screen at equal TPR (many comparisons, so only a guide). Negative cost favours JOLT.
+                                    settings  median_cost  median_repeat  clearly_cheaper  clearly_costlier
+regime            view                                                                                     
+T=0.5, 300 steps  first 50 tokens          1        0.024         -0.014                0                 0
+                  first 100 tokens         5        0.037         -0.016                0                 3
+                  first 200 tokens         7        0.025         -0.014                0                 4
+                  full response            7        0.023         -0.014                0                 3
+                  Long-form QA             7        0.010         -0.010                0                 2
+                  Finance QA               7        0.047         -0.018                0                 2
+                  AlpacaFarm               6        0.049         -0.014                0                 1
+Greedy, 300 steps first 50 tokens          8        0.009         -0.002                0                 1
+                  first 100 tokens         9        0.012          0.005                0                 1
+                  first 200 tokens        10        0.012          0.006                0                 1
+                  full response           10        0.007          0.006                0                 1
+                  Long-form QA             7        0.011          0.013                0                 1
+                  Finance QA               7        0.005          0.005                0                 0
+                  AlpacaFarm              10        0.015          0.009                0                 0
+T=0.5, 100 steps  first 50 tokens          8        0.035         -0.030                0                 1
+                  first 100 tokens        10        0.005         -0.027                0                 0
+                  first 200 tokens        12        0.013         -0.019                0                 0
+                  full response           12        0.017         -0.022                0                 0
+                  Long-form QA            12       -0.042         -0.004                0                 0
+                  Finance QA              12        0.013         -0.032                0                 2
+                  AlpacaFarm              13       -0.027          0.001                0                 0

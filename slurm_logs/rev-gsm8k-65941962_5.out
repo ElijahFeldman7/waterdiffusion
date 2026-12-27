@@ -1,0 +1,81 @@
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 1/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 2/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 3/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 4/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 5/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 6/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 7/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 8/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 9/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 10/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 11/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 12/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 13/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 14/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 15/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 16/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 17/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 18/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 19/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 20/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 21/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 22/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 23/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 24/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 25/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 26/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 27/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 28/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 29/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 30/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 31/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 32/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 33/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 34/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 35/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 36/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 37/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 38/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 39/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 40/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 41/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 42/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 43/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 44/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 45/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 46/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 47/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 48/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 49/50
+/scratch/ef594/waterdiffusion/runs/revision/gsm8k: shard 5, 50/50
+
+== gsm8k
+                 method   n  accuracy  accuracy_lo  accuracy_hi  change  change_lo  change_hi  tpr_p01  tpr_calibrated  mean_tokens  has_final_answer
+                   none 400     0.822        0.785        0.858   0.000      0.000      0.000    0.005           0.008      274.798             0.465
+         zurich:delta=4 400     0.798        0.758        0.838  -0.025     -0.060      0.012    0.018           0.045      277.415             0.445
+joint:delta=4,order=0.5 400     0.790        0.750        0.828  -0.032     -0.065      0.002    0.040           0.060      277.540             0.440
+  joint:delta=4,order=1 400     0.720        0.675        0.762  -0.102     -0.148     -0.058    0.085           0.150      280.880             0.452
+  joint:delta=4,order=2 400     0.492        0.445        0.542  -0.330     -0.385     -0.277    0.530           0.615      277.090             0.472
+          order:order=2 400     0.658        0.612        0.703  -0.165     -0.210     -0.118    0.075           0.112      276.538             0.462
+  joint:delta=2,order=1 400     0.778        0.738        0.818  -0.045     -0.085     -0.005    0.025           0.065      278.262             0.460
+         zurich:delta=8 400     0.742        0.700        0.785  -0.080     -0.122     -0.040    0.100           0.155      279.755             0.365
+        zurich:delta=12 400     0.692        0.648        0.738  -0.130     -0.175     -0.082    0.358           0.438      281.915             0.330
+          dgmark:beam=1 400     0.808        0.770        0.848  -0.015     -0.055      0.025    0.045           0.000      275.345             0.448
+          dgmark:beam=5 400     0.750        0.708        0.792  -0.072     -0.115     -0.030    0.542           0.098      277.128             0.385
+zurich:delta=8,random=1 400     0.645        0.600        0.692  -0.178     -0.225     -0.130    0.238           0.352      275.345             0.428
+
+== gsm8k_order_effect
+                                    contrast  accuracy  accuracy_lo  accuracy_hi
+joint:delta=4,order=0.5 minus zurich:delta=4    -0.008       -0.035        0.020
+  joint:delta=4,order=1 minus zurich:delta=4    -0.078       -0.118       -0.038
+  joint:delta=4,order=2 minus zurich:delta=4    -0.305       -0.360       -0.250
+                    order:order=2 minus none    -0.165       -0.210       -0.118
+
+== gsm8k_matched
+                   jolt   tpr  in_range  boot_in_range     ok  ok_lo  ok_hi
+  joint:delta=2,order=1 0.025      True          0.833 -0.015 -0.050  0.021
+joint:delta=4,order=0.5 0.040      True          0.998  0.007 -0.020  0.037
+  joint:delta=4,order=1 0.085      True          1.000 -0.033 -0.073  0.008
+  joint:delta=4,order=2 0.530     False          0.000 -0.200 -0.260 -0.142
+          dgmark:beam=1 0.045      True          0.992  0.028 -0.011  0.069
+          dgmark:beam=5 0.542     False          0.000  0.057  0.005  0.107

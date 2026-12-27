@@ -1,0 +1,42 @@
+{
+  "thresholds": {
+    "green_score": 1.541616611262666,
+    "dg_score": 0.8926174496644296
+  },
+  "selections": [
+    {
+      "target": 0.9,
+      "jolt": "joint:delta=6,order=2",
+      "tokens": [
+        "zurich:delta=5",
+        "zurich:delta=6",
+        "zurich:delta=8",
+        "zurich:delta=10"
+      ],
+      "dev_tpr": 0.875,
+      "dev_log_ppl_difference": 0.35719812338244816
+    },
+    {
+      "target": 0.8,
+      "jolt": "joint:delta=4,order=2",
+      "tokens": [
+        "zurich:delta=4",
+        "zurich:delta=5",
+        "zurich:delta=6",
+        "zurich:delta=8"
+      ],
+      "dev_tpr": 0.82,
+      "dev_log_ppl_difference": -0.02393455852785098
+    }
+  ],
+  "methods": [
+    "none",
+    "joint:delta=6,order=2",
+    "zurich:delta=5",
+    "zurich:delta=6",
+    "zurich:delta=8",
+    "zurich:delta=10",
+    "joint:delta=4,order=2",
+    "zurich:delta=4"
+  ]
+}

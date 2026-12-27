@@ -1,0 +1,31 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/17 [00:00<?, ?it/s]Loading checkpoint shards:   6%|▌         | 1/17 [00:04<01:11,  4.46s/it]Loading checkpoint shards:  12%|█▏        | 2/17 [00:08<01:01,  4.11s/it]Loading checkpoint shards:  18%|█▊        | 3/17 [00:12<00:55,  3.99s/it]Loading checkpoint shards:  24%|██▎       | 4/17 [00:15<00:50,  3.91s/it]Loading checkpoint shards:  29%|██▉       | 5/17 [00:20<00:47,  3.97s/it]Loading checkpoint shards:  35%|███▌      | 6/17 [00:23<00:43,  3.92s/it]Loading checkpoint shards:  41%|████      | 7/17 [00:27<00:38,  3.87s/it]Loading checkpoint shards:  47%|████▋     | 8/17 [00:31<00:34,  3.85s/it]Loading checkpoint shards:  53%|█████▎    | 9/17 [00:35<00:30,  3.85s/it]Loading checkpoint shards:  59%|█████▉    | 10/17 [00:39<00:26,  3.84s/it]Loading checkpoint shards:  65%|██████▍   | 11/17 [00:42<00:22,  3.83s/it]Loading checkpoint shards:  71%|███████   | 12/17 [00:46<00:19,  3.81s/it]Loading checkpoint shards:  76%|███████▋  | 13/17 [00:50<00:15,  3.81s/it]Loading checkpoint shards:  82%|████████▏ | 14/17 [00:54<00:11,  3.98s/it]Loading checkpoint shards:  88%|████████▊ | 15/17 [00:58<00:07,  3.95s/it]Loading checkpoint shards:  94%|█████████▍| 16/17 [01:02<00:03,  3.91s/it]Loading checkpoint shards: 100%|██████████| 17/17 [01:05<00:00,  3.67s/it]Loading checkpoint shards: 100%|██████████| 17/17 [01:05<00:00,  3.86s/it]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/scratch/ef594/waterdiffusion/scripts/experiments/revision.py", line 713, in <module>
+    main()
+  File "/scratch/ef594/waterdiffusion/scripts/experiments/revision.py", line 699, in main
+    stages[args.stage](args, parts)
+  File "/scratch/ef594/waterdiffusion/scripts/experiments/revision.py", line 408, in final
+    score_ppl(args, [path for path, _, _ in runs])
+  File "/scratch/ef594/waterdiffusion/scripts/experiments/revision.py", line 182, in score_ppl
+    c.ppl(args, paths)
+  File "/scratch/ef594/waterdiffusion/scripts/experiments/common.py", line 437, in ppl
+    cmd_ppl(argparse.Namespace(run_dir=str(path), ppl_model=args.ppl_model, batch_size=args.batch_size),
+  File "/scratch/ef594/waterdiffusion/scripts/benchmark.py", line 231, in cmd_ppl
+    nll = (loss_fct(sl.transpose(1, 2), lab) * sm).sum(1) / sm.sum(1).clamp_min(1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ef594/scifact-cascade/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ef594/scifact-cascade/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/ef594/scifact-cascade/env/lib/python3.11/site-packages/torch/nn/modules/loss.py", line 1385, in forward
+    return F.cross_entropy(
+           ^^^^^^^^^^^^^^^^
+  File "/scratch/ef594/scifact-cascade/env/lib/python3.11/site-packages/torch/nn/functional.py", line 3458, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.58 GiB. GPU 0 has a total capacity of 39.49 GiB of which 2.35 GiB is free. Including non-PyTorch memory, this process has 37.13 GiB memory in use. Of the allocated memory 36.06 GiB is allocated by PyTorch, and 587.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

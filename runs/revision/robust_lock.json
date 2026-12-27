@@ -1,0 +1,11 @@
+{
+  "token": "zurich:delta=10",
+  "dlog_ppl": {
+    "dgmark:beam=5": 0.22672624677419662,
+    "joint:delta=10,order=1": 0.31373653749624886,
+    "none": 0.0,
+    "zurich:delta=10": 0.30478241582711535,
+    "zurich:delta=12": 0.3476108527183533,
+    "zurich:delta=8": 0.16870978832244873
+  }
+}

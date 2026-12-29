@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{\add{Held-out LLaDA-8B results at $T=0.5$ (500 AlpacaFarm prompts, 300 steps). TPR (\%) uses calibrated thresholds (FPR 1.0\% for the green-list detector, 2.6\% for dgMARK) and, separately, $p<0.01$. $\Delta$ is the change in log PPL with a 95\% interval. $B$ is beam width.}}
+\label{tab:heldout_revision}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & TPR & TPR ($p<0.01$) & $\Delta$ \\
+\midrule
+JOLT-token $\delta=5$ & 61.6 & 53.6 & 0.002 $[-0.053, 0.053]$ \\
+JOLT-token $\delta=8$ & 86.2 & 82.2 & 0.101 $[0.043, 0.152]$ \\
+JOLT $(4,1)$ & 71.2 & 66.4 & 0.079 $[0.034, 0.126]$ \\
+JOLT $(3,2)$ & 84.2 & 79.8 & 0.244 $[0.202, 0.288]$ \\
+JOLT $(4,2)$ & 90.4 & 88.6 & 0.289 $[0.237, 0.340]$ \\
+\addlinespace[2pt]
+dgMARK ($B=1$) & 56.0 & 68.6 & 0.149 $[0.105, 0.192]$ \\
+dgMARK ($B=3$) & 81.2 & 85.0 & 0.169 $[0.117, 0.218]$ \\
+dgMARK ($B=5$) & 89.2 & 89.0 & 0.221 $[0.162, 0.272]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

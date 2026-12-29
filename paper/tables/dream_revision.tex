@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\caption{\add{Dream-7B at $T=0.5$ on 500 prompts not used to choose settings. TPR (\%) uses calibrated thresholds and, separately, $p<0.01$. $\Delta$ is the change in log PPL. Time is seconds per response.}}
+\label{tab:dream_revision}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & TPR & TPR ($p<0.01$) & FPR & $\Delta$ & Sec. \\
+\midrule
+JOLT-token $\delta=8$ & 87.4 & 84.8 & 2.0 & 0.241 & 15.8 \\
+JOLT $(6,1)$ & 88.8 & 86.0 & 2.0 & 0.313 & 16.2 \\
+dgMARK ($B=5$) & 95.6 & 98.6 & 0.8 & 0.314 & 67.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

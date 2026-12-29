@@ -114,16 +114,17 @@
 \newlabel{sec:variance_theory}{{E.4}{19}{AI Disclosure Statement}{subsection.E.4}{}}
 \newlabel{fig:variance_theory}{{11}{19}{\add {Gain and log confidence lost relative to confidence alone ($\lambda =2$, $\tau =0.5$). Each quintile contains 9,600 LLaDA-8B states (80 prompts, $T=0.5$, $\delta \in \{0,2\}$). We omit Q1 because its variance and gain are near zero. Bands show 95\% bootstrap intervals over trajectories.}}{figure.caption.29}{}}
 \newlabel{sec:robustness}{{F}{19}{AI Disclosure Statement}{appendix.F}{}}
-\newlabel{sec:additional_tests}{{G}{19}{AI Disclosure Statement}{appendix.G}{}}
-\newlabel{sec:matched_quality}{{G.1}{19}{AI Disclosure Statement}{subsection.G.1}{}}
-\newlabel{tab:matched_quality}{{16}{20}{\add {Text quality on LLaDA-8B at $T=0.5$ over 200 development prompts. Judge change is the mean change in style, consistency and accuracy ratings (1--10) from Qwen2.5-32B-Instruct relative to unwatermarked text.}}{table.caption.30}{}}
-\newlabel{sec:keys}{{G.2}{20}{AI Disclosure Statement}{subsection.G.2}{}}
-\newlabel{tab:keys}{{17}{20}{\add {Detection and quality cost with three watermark keys, using the settings and prompts of Table~\ref {tab:matched_quality}. Thresholds are calibrated separately for each key.}}{table.caption.31}{}}
-\newlabel{sec:order_test}{{G.3}{20}{AI Disclosure Statement}{subsection.G.3}{}}
-\newlabel{tab:order_test}{{18}{21}{\add {JOLT and JOLT-token on 405 LLaDA-8B test prompts with two seeds each. Differences are JOLT minus JOLT-token, with 95\% confidence intervals that resample prompts. At 100 steps we omit the limits of 0.05, which no JOLT setting met, and 0.10, where JOLT-token's selected setting ($\delta =1$) reached only 10.6\% TPR because $\delta =4$ narrowly missed the limit.}}{table.caption.32}{}}
-\newlabel{sec:proofs}{{H}{21}{AI Disclosure Statement}{appendix.H}{}}
-\newlabel{sec:proof_power}{{H.1}{21}{AI Disclosure Statement}{subsection.H.1}{}}
-\newlabel{sec:proof_trajectory}{{H.2}{21}{AI Disclosure Statement}{subsection.H.2}{}}
-\newlabel{sec:proof_tilts}{{H.3}{22}{AI Disclosure Statement}{subsection.H.3}{}}
-\newlabel{sec:proof_value}{{H.4}{23}{AI Disclosure Statement}{subsection.H.4}{}}
-\gdef \@abspage@last{23}
+\newlabel{tab:robustness_baselines}{{16}{20}{\add {TPR (\%) after attacks on LLaDA-8B at $T=0.5$ ($n=150$) for JOLT $(10,1)$, JOLT-token ($\delta =10$), and 5-beam dgMARK with its standard and edit-robust detectors. $\Delta \log \mathrm {PPL}$ is 0.314, 0.305, and 0.227 for JOLT, JOLT-token, and dgMARK, respectively. Word edits use 300-token responses. The last column is JOLT minus JOLT-token in percentage points with a 95\% paired bootstrap interval; bold intervals exclude zero.}}{table.caption.30}{}}
+\newlabel{sec:additional_tests}{{G}{20}{AI Disclosure Statement}{appendix.G}{}}
+\newlabel{sec:matched_quality}{{G.1}{20}{AI Disclosure Statement}{subsection.G.1}{}}
+\newlabel{tab:matched_quality}{{17}{20}{\add {Text quality on LLaDA-8B at $T=0.5$ over 200 development prompts. Judge change is the mean change in style, consistency and accuracy ratings (1--10) from Qwen2.5-32B-Instruct relative to unwatermarked text.}}{table.caption.31}{}}
+\newlabel{sec:keys}{{G.2}{21}{AI Disclosure Statement}{subsection.G.2}{}}
+\newlabel{tab:keys}{{18}{21}{\add {Detection and quality cost with three watermark keys, using the settings and prompts of Table~\ref {tab:matched_quality}. Thresholds are calibrated separately for each key.}}{table.caption.32}{}}
+\newlabel{sec:order_test}{{G.3}{21}{AI Disclosure Statement}{subsection.G.3}{}}
+\newlabel{tab:order_test}{{19}{22}{\add {JOLT and JOLT-token on 405 LLaDA-8B test prompts with two seeds each. Differences are JOLT minus JOLT-token, with 95\% confidence intervals that resample prompts. At 100 steps we omit the limits of 0.05, which no JOLT setting met, and 0.10, where JOLT-token's selected setting ($\delta =1$) reached only 10.6\% TPR because $\delta =4$ narrowly missed the limit.}}{table.caption.33}{}}
+\newlabel{sec:proofs}{{H}{22}{AI Disclosure Statement}{appendix.H}{}}
+\newlabel{sec:proof_power}{{H.1}{22}{AI Disclosure Statement}{subsection.H.1}{}}
+\newlabel{sec:proof_trajectory}{{H.2}{22}{AI Disclosure Statement}{subsection.H.2}{}}
+\newlabel{sec:proof_tilts}{{H.3}{23}{AI Disclosure Statement}{subsection.H.3}{}}
+\newlabel{sec:proof_value}{{H.4}{24}{AI Disclosure Statement}{subsection.H.4}{}}
+\gdef \@abspage@last{24}

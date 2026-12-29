@@ -19,6 +19,8 @@ def tilted_logits(wm, x, logits, temperature):
     (its floating-point ties can differ from a direct slice). Its derivative
     for a single context offset is the identity.
     """
+    if hasattr(wm, 'tilt'):  # rules without a context hash (green_rules.py)
+        return wm.tilt(logits, temperature)
     core = wm.core
     if (wm.kernel != [-1] or core.n_iter != 1 or core.enforce_kl or
             core.booster_only or core.greenify_only):

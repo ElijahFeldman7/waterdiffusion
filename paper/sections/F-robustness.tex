@@ -1,6 +1,6 @@
 \section{Robustness Setup}
 \label{sec:robustness}
-\add{Figure~\ref{fig:robustness} uses 150 WaterBench QA prompts that ask for at least 400 words. We suppress stop tokens so that all responses have 400 tokens, and score prefixes of them. Word edits are averaged over three random draws per response. Qwen2.5-7B-Instruct performs both back-translation (English--Chinese--English) and paraphrasing. Thresholds are set for 1\% FPR on unedited, unwatermarked text of the same length.}
+Figure~\ref{fig:robustness} uses 150 WaterBench QA prompts that ask for at least 400 words. We suppress stop tokens. The edits to words are averaged over three random draws per response. Qwen2.5-7B-Instruct performs both back-translation which goes from English to Chinese to English and paraphrasing. Thresholds are set for 1\% FPR on unedited, unwatermarked text of the same length.
 
-\add{Table~\ref{tab:robustness_baselines} applies the same attacks to JOLT-token and 5-beam dgMARK. The JOLT-token strength, $\delta \in \{8,10,12\}$, was chosen as the closest to JOLT in perplexity before any attack was run. dgMARK is scored with both its standard detector and its edit-robust detector.}
-\input{tables/robustness_baselines}
+Table~\ref{tab:robustness_baselines} applies the same attacks to JOLT-token and 5-beam dgMARK. The JOLT-token strength, $\delta \in \{8,10,12\}$, was chosen as the closest to JOLT in perplexity before any attack was run. dgMARK is scored with both its standard detector and its edit-robust detector.
+{\def\editcolor{black}\input{tables/robustness_baselines}}

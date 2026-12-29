@@ -1,11 +1,10 @@
-\section{\texorpdfstring{\add{Experimental Details}}{Experimental Details}}
+\section{Experimental Details}
 \label{sec:experimental_details}
-\add{\textbf{Evaluation.} For each model, step count and temperature, we set thresholds for 1\% FPR on unwatermarked WaterBench responses (Table~\ref{tab:splits}). JOLT, JOLT-token and DLM-KGW share a green-list detector. dgMARK uses its parity detector. Observed FPRs can differ from 1\%.}
+We calibrate each detector to $1\%$ FPR on unwatermarked responses, separately for each model, step count, and temperature. JOLT, JOLT-token, and DLM-KGW have the same green-list binomial detector. dgMARK uses a parity detector, thresholded on the fraction of tokens whose parity matches that of their position. We report the observed FPR on separate prompts since after calibration it can still vary slightly from $1\%$.
 
-\add{\textbf{Text quality.} We report the mean paired change in log perplexity ($\Delta$, watermarked minus unwatermarked) scored by Qwen2.5-32B-Instruct. We exclude pairs with an empty response. Unless noted, 95\% confidence intervals use 2,000 bootstrap resamples of prompts.}
+We report the mean paired change in log perplexity $\Delta$ scored by Qwen2.5-32B-Instruct. This is the same model used in \citet{gloaguen2025dlm} to evaluate perplexity. We exclude pairs with an empty response. Unless noted, 95\% confidence intervals use 2,000 bootstrap resamples of prompts.
 
-\add{\textbf{Watermark.} We sample $G$ with independent Bernoulli entries ($\gamma=0.25$), use the preceding token as context and estimate each belief from the 50 most likely tokens. We add $\delta a_t/(|\mathcal C|+1)=\delta a_t/2$ to the temperature-scaled logits. The DLM-KGW implementation adds this term before dividing by $T$, so its $\delta$ corresponds to $\delta/T$ in our units for $T>0$. At $T=0.5$, its $\delta=4$ is our $\delta=8$.}
+We sample the green matrix $G$ where each entry is set to $1$ independently with probability $\gamma=0.25$. The matrix uses the context of the previous token, so it is a vocabulary-by-vocabulary table. Since the model does not know the neighboring tokens yet, it uses the probability distribution over them based on the 50 most likely tokens. We add $\delta a_t/(|\mathcal C|+1)=\delta a_t/2$ to the temperature-scaled logits. The DLM-KGW implementation adds this term before dividing by $T$, so its $\delta$ is the effective strength of $\delta/T$. So, at $T=0.5$, its $\delta=4$ is equivalent to our $\delta=8$.
 
-\add{\textbf{Decoding.} By default, we use 300 steps and a 300-token limit. LLaDA-8B-Instruct fills 25-token blocks from left to right, unmasking one token per step at 300 steps and two to four at 100 steps. Dream-v0-Instruct-7B uses its full-sequence schedule. We truncate at the first stop token and apply no length or repetition filters.}
-
-\jolttable{4}{splits}{WaterBench prompts by task. The pilot set is part of the development set. All other splits are disjoint.}
+By default we use 300 steps during denoising and a 300-token limit. LLaDA-8B-Instruct fills 25-token blocks from left to right, unmasking one token per step at 300 steps and two to four at 100 steps. Dream-v0-Instruct-7B is different as there are no blocks so it can unmask positions anywhere in the response. We truncate the sequence at the first stop token.
+{\def\editcolor{black}\jolttable{4}{splits}{WaterBench prompts by task. The pilot set is part of the development set.}}

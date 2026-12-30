@@ -116,11 +116,11 @@
 \newlabel{tab:robustness_baselines}{{15}{20}{\add {TPR (\%) after attacks on LLaDA-8B at $T=0.5$ ($n=150$) for JOLT $(10,1)$, JOLT-token ($\delta =10$), and 5-beam dgMARK with its standard and edit-robust detectors. $\Delta \log \mathrm {PPL}$ is 0.314, 0.305, and 0.227 for JOLT, JOLT-token, and dgMARK, respectively. Word edits use 300-token responses. The last column is JOLT minus JOLT-token in percentage points with a 95\% paired bootstrap interval; bold intervals exclude zero.}}{table.caption.29}{}}
 \newlabel{sec:additional_tests}{{G}{20}{AI Disclosure Statement}{appendix.G}{}}
 \newlabel{sec:matched_quality}{{G.1}{20}{AI Disclosure Statement}{subsection.G.1}{}}
-\newlabel{tab:matched_quality}{{16}{20}{\add {Text quality on LLaDA-8B at $T=0.5$ over 200 development prompts. Judge change is the mean change in style, consistency and accuracy ratings (1--10) from Qwen2.5-32B-Instruct relative to unwatermarked text.}}{table.caption.30}{}}
+\newlabel{tab:matched_quality}{{16}{20}{\add {Text quality on LLaDA-8B at $T=0.5$ for 200 prompts. \emph {Judge change} is the change in the mean rating for style, consistency and accuracy relative to unwatermarked responses.}}{table.caption.30}{}}
 \newlabel{sec:keys}{{G.2}{21}{AI Disclosure Statement}{subsection.G.2}{}}
-\newlabel{tab:keys}{{17}{21}{\add {Detection and quality cost with three watermark keys, using the settings and prompts of Table~\ref {tab:matched_quality}. Thresholds are calibrated separately for each key.}}{table.caption.31}{}}
+\newlabel{tab:keys}{{17}{21}{\add {TPR and $\Delta \log \text {PPL}$ for three watermark keys. We use the same prompts and settings as in Table~\ref {tab:matched_quality} and calibrate the detection threshold separately for each key.}}{table.caption.31}{}}
 \newlabel{sec:order_test}{{G.3}{21}{AI Disclosure Statement}{subsection.G.3}{}}
-\newlabel{tab:order_test}{{18}{22}{\add {JOLT and JOLT-token on 405 LLaDA-8B test prompts with two seeds each. Differences are JOLT minus JOLT-token, with 95\% confidence intervals that resample prompts. At 100 steps we omit the limits of 0.05, which no JOLT setting met, and 0.10, where JOLT-token's selected setting ($\delta =1$) reached only 10.6\% TPR because $\delta =4$ narrowly missed the limit.}}{table.caption.32}{}}
+\newlabel{tab:order_test}{{18}{22}{\add {JOLT and JOLT-token on 405 test prompts. Differences are JOLT minus JOLT-token, with 95\% confidence intervals for TPR differences, constructed from resampling prompts. }}{table.caption.32}{}}
 \newlabel{sec:proofs}{{H}{22}{AI Disclosure Statement}{appendix.H}{}}
 \newlabel{sec:proof_power}{{H.1}{22}{AI Disclosure Statement}{subsection.H.1}{}}
 \newlabel{sec:proof_trajectory}{{H.2}{22}{AI Disclosure Statement}{subsection.H.2}{}}

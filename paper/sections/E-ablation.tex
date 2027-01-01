@@ -2,12 +2,12 @@
 \label{sec:ablations}
 \subsection{Order-Channel Ablation}
 \label{sec:scheduler_ablation}
-We investigate whether detection comes from the estimate of how many extra green pairs we gain by commiting position $t$, which is $\Delta_t$. At 200 tokens, shuffling $\Delta_t$ among candidates lowers JOLT's TPR from 81.4\% to 34.9\%, a drop of 46.5 percentage points (95\% CI $[30.2,62.8]$, $n=43$). The models normal scheduler with no watermark has a true positive rate of only $14\%$, which is what JOLT-token uses (Figure~\ref{fig:scheduler_prefix}). ALl three use the same tokne bias, so the gaps come solely from scheduling. Our algorithm for biasing confidence scores demonstrates an increase in detection rate at higher lengths for the guided scores.
+We investigate whether detection comes from the estimate of how many extra green pairs we gain by committing position $t$, which is $\Delta_t$. At 200 tokens, shuffling $\Delta_t$ among candidates lowers JOLT's TPR from 81.4\% to 34.9\%, a drop of 46.5 percentage points (95\% CI $[30.2,62.8]$, $n=43$). The model's normal scheduler, which JOLT-token uses and which carries no order watermark, has a true positive rate of only $14\%$ (Figure~\ref{fig:scheduler_prefix}). All three use the same token bias, so the gaps come solely from scheduling. With guided scores, our confidence bias raises the detection rate at longer lengths.
 
 {\def\editcolor{black}\joltfigure{7}{.48}{scheduler_prefix}{LLaDA-8B on 80 pilot prompts at $T=0.5$ and $\delta=2$. Guided and shuffled schedules use $\lambda=2$.}}
 \joltbreak
 
-After the perturbations to the distribution of confidence scores, we compare the scheduler that is guided by the score of tokens compared to a shuffled version. At $(\delta,\lambda)=(2,2)$, guided scheduling gains 0.114 expected green pairs per step over confidence alone without perturbations, compared with 0.025 after shuffling (Figure~\ref{fig:scheduler_diagnostics}, Table~\ref{tab:scheduler_replay}). Guided gets about $4.5\times$ the gain for about  $1.2\times$ the confidence cost. The results at $\delta=0$ are nearly the same, so this effect doesn't necessarily depend on the token bias.
+We then compare the scheduler guided by these scores with a shuffled version. At $(\delta,\lambda)=(2,2)$, guided scheduling gains 0.114 expected green pairs per step over confidence alone without perturbations, compared with 0.025 after shuffling (Figure~\ref{fig:scheduler_diagnostics}, Table~\ref{tab:scheduler_replay}). Guided gets about $4.5\times$ the gain for about  $1.2\times$ the confidence cost. The results at $\delta=0$ are nearly the same, so this effect does not necessarily depend on the token bias.
 
 {\def\editcolor{black}\joltfigure{8}{.74}{scheduler_diagnostics}{Gain over confidence alone in each third of the 300-step sequence (left) and each 25-step block (right). We replay JOLT-token states at $\delta=2$ with $\lambda=2$.}}
 
@@ -15,23 +15,23 @@ After the perturbations to the distribution of confidence scores, we compare the
 
 \subsection{Stochastic and Deterministic Decoding}
 \label{sec:stochastic_decoder}
-There is a difference in the theoretical algorithm and the applied algorithm tha twe implemented for how the position to unmask is chosen. Each masked position has a score $s_t = u_t + \lambda \Delta_t$. We take the top score in our algorithm. In the theory, the stochastic method draws a position at random favoring higher scores. The confidence score is
+There is a difference in the theoretical algorithm and the applied algorithm that we implemented for how the position to unmask is chosen. Each masked position has a score $s_t = u_t + \lambda \Delta_t$. We take the top score in our algorithm. In the theory, the stochastic method draws a position at random favoring higher scores. The selection probability is
 \begin{equation}
     \pi(t)= \frac{e^{s_t/\tau}}{\sum_j e^{s_j/\tau}}
 \end{equation}
-, where $\tau=\lambda/\delta$. The
+where $\tau=\lambda/\delta$. The
 stochastic decoder samples tokens and positions as in Theorems~\joltmainref{thm:token} and~\joltmainref{thm:order}. The practical decoder matches or exceeds its TPR (Table~\ref{tab:stochastic_decoder}), but also halves the token bias from $\delta a_t$ to $\delta a_t/2$. We cannot isolate the effect of position sampling.
 
-Table~\ref{tab:stochastic_decoder} shows that guided scheduling gets much more watermark signal than shuffled scheduling for each given override. At the same replacement rate, guided gets $2.3\times$ the gain of shuffled at $\lambda=1$ and $4.5\times$ at $\lambda=2$.
+Table~\ref{tab:scheduler_replay} shows that guided scheduling gets much more watermark signal than shuffled scheduling at each override rate. At the same replacement rate, guided gets $2.3\times$ the gain of shuffled at $\lambda=1$ and $4.5\times$ at $\lambda=2$.
 
 {\def\editcolor{black}\jolttable{14}{stochastic_decoder}{LLaDA-8B on 200 development prompts. Entries give TPR (\%) and mean log perplexity. The unwatermarked row reports FPR in place of TPR. Both decoders use greedy token proposals at $T=0$.}}
 \joltbreak
 
 \subsection{Validation of the Small-Tilt Approximation}
 \label{sec:small_tilt}
-Figure ~\ref{fig:small_tilt_validation} checks whether the shortcut formulas for small-tilt approximation in Proposition 3.5 match the exact values during decoding states. We compare the approimations of gain which is exactly $\mathbb{E}_{\pi_\beta}[\Delta] - \mathbb{E}_{\pi_{0,\tau}}[\Delta]$ to the approximation of $\beta\, V_{\text{ord}}$ and the cost of $\mathrm{KL}(\pi_\beta \,\Vert\, \pi_{0,\tau})$ as $\tfrac{\beta^2}{2} V_{\text{ord}}$. We average them over 42,000 saved states at $\tau=0.5$.
+Figure~\ref{fig:small_tilt_validation} checks whether the shortcut formulas for small-tilt approximation in Proposition 3.5 match the exact values during decoding states. We compare the exact gain, $\mathbb{E}_{\pi_\beta}[\Delta] - \mathbb{E}_{\pi_{0,\tau}}[\Delta]$, with its approximation $\beta\, V_{\text{ord}}$, and the exact cost, $\mathrm{KL}(\pi_\beta \,\Vert\, \pi_{0,\tau})$, with $\tfrac{\beta^2}{2} V_{\text{ord}}$. We average them over 42,000 saved states at $\tau=0.5$.
 
-We observe that the order-channel gain increases almost linearly. The exact value at $\beta=2$ is about $0.0215$ and the approximation of $0.0236$. Additionally, the KL curves upward, and at $\beta=2$, the values are about 0.0213 for the exact tilt and 0.0236 for the approximation. The approximation is usable with an error of about $5\%$ at $\beta=0.5$. The given tradeoff is predicted better than each quantity by itself since both are overestimated by similar amounts, so the errors largely cancel in the ratio. At $\beta=2$, the predicted ratio is $1$ and the plotted one is $1.01$. 
+We observe that the order-channel gain increases almost linearly. The exact value at $\beta=2$ is about $0.0215$ and the approximation is $0.0236$. Additionally, the KL curves upward, and at $\beta=2$, the values are about 0.0213 for the exact tilt and 0.0236 for the approximation. The approximation is usable with an error of about $5\%$ at $\beta=0.5$. The tradeoff is predicted better than either quantity alone, since both are overestimated by similar amounts, so the errors largely cancel in the ratio. At $\beta=2$, the predicted ratio is $1$ and the plotted one is $1.01$. 
 
 {\def\editcolor{black}\joltfigure{9}{.76}{small_tilt_validation}{Exact and approximate gain (a) and KL (b) over 42,000 LLaDA-8B states ($T=0.5$, 70 prompts at both $\delta=0$ and $2$). We hold proposals and gains fixed and tilt $\pi_{0,\tau}$ by $e^{\beta\Delta}$ at $\tau=0.5$.}}
 
@@ -43,8 +43,8 @@ $$V_{\text{ord}} = \mathrm{Var}_{\pi_{0,\tau}}(\Delta) = \sum_t \pi_{0,\tau}(t)\
 
 It measures how much the green gains differ among the positions that you could plausibly commit.
 
-We took 80 prompts with 300 steps and 2 values of $\delta$, which gave 48000 states. We sorted them by $V_{ord}$ into five groups. In each group, we averaged the gain and confidence lost relative to confidence alone without perturbations. Since variance and gain are near zero, we removed Q1. The gain is concentrated as Q5, which is just a fifth of the states, supplies nearly $70\%$ of the total. At high variance, taking it means picking less confident tokens, so the cost rises as well.
+We took 80 prompts with 300 steps and 2 values of $\delta$, which gave 48000 states. We sorted them by $V_{ord}$ into five groups. In each group, we averaged the gain and confidence lost relative to confidence alone without perturbations. We omit Q1, where variance and gain are near zero. The gain is concentrated at Q5, which is just a fifth of the states, supplies nearly $70\%$ of the total. At high variance, taking it means picking less confident tokens, so the cost rises as well.
 
-However, thhe exchange rate of confidence sacrifice for green gain is highest at Q5, so in these scenarios confidence perturbation is most efficient.
+However, the exchange rate of confidence sacrifice for green gain is highest at Q5, so in these scenarios confidence perturbation is most efficient.
 
 {\def\editcolor{black}\joltfigure{10}{.76}{variance_theory}{Gain and log confidence lost relative to confidence alone ($\lambda=2$, $\tau=0.5$). Each quintile contains 9,600 LLaDA-8B states (80 prompts, $T=0.5$, $\delta\in\{0,2\}$). Bands show 95\% bootstrap intervals over trajectories.}}

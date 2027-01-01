@@ -223,3 +223,22 @@ Substituting these values into the Taylor approximation of the objective functio
 \end{equation}
 Setting $V_{\mathrm{ord}}=0$ gives the token-only gain $\sqrt{2\varepsilon V_{\mathrm{tok}}}$. If $V_{\mathrm{tok}}=V_{\mathrm{ord}}=0$, the gain is zero.
 \end{proof}
+
+\add{\begin{proof}[Proof of Corollary~\ref{cor:unequal}]
+We use the leading-order gain and KL cost of Proposition~\ref{prop:smalltilt}. With the token channel only, spending the budget $\varepsilon$ requires $\frac{1}{2}\delta_t^2V_{\mathrm{tok}}=\varepsilon$, so
+\[
+    \mathrm{Gain}_{\mathrm{token}}=\delta_tV_{\mathrm{tok}}=\sqrt{2\varepsilon V_{\mathrm{tok}}}.
+\]
+With both channels and $\delta_o=r\delta_t$, the budget is
+\[
+    \frac{1}{2}\delta_t^2\left(V_{\mathrm{tok}}+r^2V_{\mathrm{ord}}\right)=\varepsilon,
+    \quad\text{so}\quad
+    \delta_t=\sqrt{\frac{2\varepsilon}{V_{\mathrm{tok}}(1+r^2\rho)}}.
+\]
+The gain is then
+\[
+    \mathrm{Gain}_{\mathrm{joint}}=\delta_t\left(V_{\mathrm{tok}}+rV_{\mathrm{ord}}\right)
+    =\sqrt{2\varepsilon V_{\mathrm{tok}}}\,\frac{1+r\rho}{\sqrt{1+r^2\rho}}.
+\]
+Dividing by $\mathrm{Gain}_{\mathrm{token}}$ gives the stated ratio. Both sides are positive, so the ratio exceeds $1$ if and only if $(1+r\rho)^2>1+r^2\rho$. This simplifies to $r\rho(2+r\rho-r)>0$, which, since $r,\rho>0$, is equivalent to $r(1-\rho)<2$.
+\end{proof}}

@@ -3,46 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: icml2026.bst
 Database file #1: references.bib
-Warning--empty booktitle in dhariwal2021diffusion
-You've used 29 entries,
+You've used 14 entries,
             2773 wiz_defined-function locations,
-            738 strings with 10762 characters,
-and the built_in function-call counts, 15815 in all, are:
-= -- 1310
-> -- 1267
-< -- 15
-+ -- 426
-- -- 396
-* -- 1332
-:= -- 2492
-add.period$ -- 99
-call.type$ -- 29
-change.case$ -- 215
-chr.to.int$ -- 28
-cite$ -- 59
-duplicate$ -- 651
-empty$ -- 1086
-format.name$ -- 436
-if$ -- 3266
-int.to.chr$ -- 2
+            669 strings with 7851 characters,
+and the built_in function-call counts, 7559 in all, are:
+= -- 631
+> -- 593
+< -- 8
++ -- 200
+- -- 186
+* -- 629
+:= -- 1195
+add.period$ -- 50
+call.type$ -- 14
+change.case$ -- 101
+chr.to.int$ -- 14
+cite$ -- 28
+duplicate$ -- 309
+empty$ -- 520
+format.name$ -- 204
+if$ -- 1560
+int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 27
-newline$ -- 164
-num.names$ -- 116
-pop$ -- 456
+missing$ -- 12
+newline$ -- 86
+num.names$ -- 56
+pop$ -- 215
 preamble$ -- 1
-purify$ -- 186
+purify$ -- 87
 quote$ -- 0
-skip$ -- 557
+skip$ -- 271
 stack$ -- 0
-substring$ -- 294
-swap$ -- 89
-text.length$ -- 6
+substring$ -- 141
+swap$ -- 44
+text.length$ -- 3
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 319
-warning$ -- 1
-while$ -- 103
+type$ -- 154
+warning$ -- 0
+while$ -- 50
 width$ -- 0
-write$ -- 386
-(There was 1 warning)
+write$ -- 195

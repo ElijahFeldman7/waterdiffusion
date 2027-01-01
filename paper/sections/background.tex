@@ -1,5 +1,5 @@
-\textbf{Auto-Regressive Language Models (ARLMs)} Large language models \cite{devlin2019bertpretrainingdeepbidirectional} are
-    given a vocabulary $\Sigma$ and text sequences \(\omega = (w_1,\dots,w_T) \in \Sigma^T\). In an auto-regressive model, $\theta$
+\textbf{Autoregressive Language Models (ARLMs)} Large language models \cite{devlin2019bertpretrainingdeepbidirectional} are
+    given a vocabulary $\Sigma$ and text sequences \(\omega = (w_1,\dots,w_T) \in \Sigma^T\). In an autoregressive model, $\theta$
     denotes the parameters that define a conditional probability distribution over the next token given its predecessors,
   $p_\theta(w_t
     | w_{1:t-1})$. The training objective is to choose \(\theta\) so that \(p_\theta\) approximates the data distribution
@@ -58,7 +58,7 @@
   \textbf{Properties of an Effective Watermark}
   An effective watermarking scheme is expected to have several key properties:
   \begin{itemize}
-      \item \textbf{Text Quality Preservation} The watermark should not clearly degrade the quality, fluency, or correctness of
+      \item \textbf{Text Quality Preservation:} The watermark should not clearly degrade the quality, fluency, or correctness of
   generated text. The KL-divergence constraint on \(p'_\theta\) is a formal measure of this.
       \item \textbf{Robustness:} The statistical signal must be robust to common text alterations. A user attempting to remove the
   watermark might paraphrase sentences, insert or delete words, or use another model to revise the text. The detection function \(D\)
@@ -69,7 +69,7 @@
   \end{itemize}
 
   \textbf{Prior Work in LLM Watermarking}
-  The most prominent watermarking scheme for ARLMs \cite{kirchenbauer2023watermark} partitions the vocabulary into a ``green list'' and a ``red list'' at each time step. The partition is determined pseudorandomly using a secret key and the hash of the preceding token sequence. The embedding process \(E\) slightly increases the probabilities of tokens on the green list before sampling. The detection function \(D\) involves counting the number of green tokens in a given text to determine whether it is statistically significant. 
+  The most prominent watermarking scheme for ARLMs \cite{kirchenbauer2023watermark} partitions the vocabulary into a ``green list'' and a ``red list'' at each time step. The partition is determined pseudorandomly using a secret key and the hash of the preceding token sequence. The embedding process \(E\) slightly increases the probabilities of tokens on the green list before sampling. The detection function \(D\) involves counting the number of green tokens in a given text to determine whether the count is statistically significant. 
   
   Formally, at step $t$, a hash combining $w_{t-1}$ and key $k$ seeds a green list $\mathcal{G}_t \subset \Sigma$ with $|\mathcal{G}_t| = \gamma|\Sigma|$, and every green logit $\ell_{t,v}$ is raised by a constant $\delta$:
 \begin{equation*}
@@ -114,4 +114,4 @@ satisfying $v_j \in \mathcal{G}_j$ if it exists. Detection uses a one-tailed $z$
 whether the observed parity-matching rate is significantly higher than $1/2$.
 
 \textbf{Other Token-Based DLM Watermarks}
-DMark \cite{wu2025dmark} uses predicted tokens when the preceding token is masked. TANGO \cite{arabi2026tango} biases each token according to a color classs set by a nearby unmasked token. \citet{kim2026foresight} learn the green-list partition and predict how each candidate shifts its neighbors' predictions. Each of these methods embeds the signal through token choice.
+DMark \cite{wu2025dmark} uses predicted tokens when the preceding token is masked. TANGO \cite{arabi2026tango} biases each token according to a color class set by a nearby unmasked token. \citet{kim2026foresight} learn the green-list partition and predict how each candidate shifts its neighbors' predictions. Each of these methods embeds the signal through token choice.

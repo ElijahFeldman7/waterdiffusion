@@ -7,10 +7,10 @@ Table~\ref{tab:calibration} shows the detection thresholds for all 200 prompts o
 
 \jolttable{5}{calibration}{Detection thresholds calibrated on
 400 unwatermarked LLaDA-8B responses and FPRs based on
-200 separate responses. Response scores above the thresholds are classified as watermarked.}
+200 separate responses. \add{The green-list score is $-\log_{10}$ of the binomial-test $p$-value, and the dgMARK score is the fraction of tokens that match their position parity.} Response scores above the thresholds are classified as watermarked.}
 \joltbreak
 
-\joltfigure{3}{1}{strength_sweeps}{Detection (\text{TPR @ 1\% FPR}) versus $\Delta \log \text{PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b), leaving DLM-KGW out of the picture. Each JOLT curve holds $\lambda$ fixed as $\delta$ increases.}
+\joltfigure{3}{1}{strength_sweeps}{Detection (\text{TPR @ 1\% FPR}) versus $\Delta \log \text{PPL}$. Panels (c,d) zoom in on the shaded regions in (a,b), omitting DLM-KGW. Each JOLT curve holds $\lambda$ fixed as $\delta$ increases.}
 
 \subsection{Maximum Detection Rates}
 \label{sec:high_tpr}
@@ -21,7 +21,7 @@ Both JOLT and JOLT-token reach 99\% TPR with greedy decoding, but JOLT-token has
 
 \subsection{Text Generation Time by GPU}
 \label{sec:gpu_runtime}
-JOLT is around $2.6$--$3.1$ times faster than 5-beam dgMARK, but slower than base dgMARK. It should be noted that JOLT needs only one forward pass per generation step,
+JOLT is around $2.6$--$3.1$ times faster than 5-beam dgMARK, but slower than base dgMARK. JOLT needs only one forward pass per generation step,
 while 5-beam dgMARK needs approximately four (Table~\ref{tab:runtime}), reducing the computational cost
 of watermarking for JOLT.
 

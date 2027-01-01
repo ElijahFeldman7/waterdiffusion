@@ -3,7 +3,7 @@
 
 \subsection{Detection and Response Length on Dream-7B}
 \label{sec:dream}
-Dream-7B often stops early. At 300 steps, 374 of 500 JOLT-token responses contain no scorable pairs, compared with 104 for JOLT. JOLT's higher TPR (67.2\% vs. 6.4\%) therefore largely reflects longer responses and can't be attributed to the order bias. Section C.2 control for the length.
+Dream-7B often stops early. At 300 steps, 374 of 500 JOLT-token responses contain no scorable pairs, compared with 104 for JOLT. JOLT's higher TPR (67.2\% vs. 6.4\%) therefore largely reflects longer responses and cannot be attributed to the order bias. Section~\ref{sec:dream_min_length} controls for length.
 
 {\def\editcolor{black}\jolttable{8}{dream_length}{Response length and distinct scorable pairs on 500 held-out Dream-7B prompts with $T=0.5$. JOLT-token most often produces no scorable text. JOLT uses $\delta=10$, $\lambda=3$. JOLT-token uses $\delta=12$.}}
 
@@ -16,7 +16,7 @@ We evaluate LLaDA-8B on 500 held-out AlpacaFarm prompts using previously selecte
 
 {\def\editcolor{black}\jolttable{10}{heldout_models}{Held-out TPR/FPR (\%) at calibrated $1\%$ FPR and $T=0.5$. We group them by similar $\Delta$ perplexity, which we abbreviate as $\Delta$. JOLT-token uses $\delta=5$. We represent the strength hyperparameters of JOLT as $(\delta,\lambda)$.}}
 
-Under greedy decoding, the FPR exceeds our calibrated 1\% target, reaching 4.2\% at 100 steps and 3.2\% at 300 steps (Table~\ref{tab:heldout_greedy}). This may be partly due to differences between the calibration set, which includes all three tasks in WaterBench. In contrast, the held-out set contains only AlpacaFarm prompts.
+Under greedy decoding, the FPR exceeds our calibrated 1\% target, reaching 4.2\% at 100 steps and 3.2\% at 300 steps (Table~\ref{tab:heldout_greedy}). This may be partly due to differences between the calibration set, which includes all three WaterBench tasks, and the held-out set, which contains only AlpacaFarm prompts.
 
 {\def\editcolor{black}\jolttable{11}{heldout_greedy}{Additional held-out results for greedy decoding and $T=0.5$. Under greedy decoding, JOLT-token uses $\delta=3.5$. Rates are percentages.}}
 \joltbreak

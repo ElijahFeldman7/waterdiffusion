@@ -3,7 +3,7 @@
 
 \subsection{Text Quality at Similar Detection Rates}
 \label{sec:matched_quality}
-Table~\ref{tab:matched_quality} compares three watermarks with similar TPRs ranging from 97.0\% and 98.5\%. Applying JOLT with $(\delta, \lambda) = (4, 2)$ during LLM response generation increases their log perplexity by $0.296$, the smallest perplexity increase from any evaluated watermark. JOLT also had the lowest reduction in in judge score. Repetition in text outputs may be indicative of lower perplexity, which is particularly noticeable when looking at JOLT-token, where \(23.3\%\) of 4-grams repeat. However, despite a minimal increase in perplexity, JOLT experiences a large drop in GSM8K accuracy, from 82.3\% to 49.3\%. This suggests a possible tradeoff between text quality preservation and task accuracy/accomplishment. 
+Table~\ref{tab:matched_quality} compares three watermarks with similar TPRs ranging between 97.0\% and 98.5\%. Applying JOLT with $(\delta, \lambda) = (4, 2)$ during LLM response generation increases log perplexity by $0.296$, the smallest perplexity increase from any evaluated watermark. JOLT also had the lowest reduction in judge score. Repetition in text outputs may be indicative of lower perplexity, which is particularly noticeable when looking at JOLT-token, where \(23.3\%\) of 4-grams repeat. However, despite a minimal increase in perplexity, JOLT experiences a large drop in GSM8K accuracy, from 82.3\% to 49.3\%. This suggests a possible tradeoff between text quality preservation and task accuracy/accomplishment. 
 
 
 {\def\editcolor{black}\jolttable{15}{matched_quality}{Text quality on LLaDA-8B at $T=0.5$ for 200 prompts. \emph{Judge change} is the change in the mean rating for style, consistency and accuracy relative to unwatermarked responses.}}
@@ -30,8 +30,6 @@ If the last sentence is cut off, ignore that. Reply with only this JSON: \{\text
 \label{sec:keys}
 Across three unique watermark keys, JOLT's TPR with $(\delta,\lambda)=(4,2)$ ranges from 93.0\% to 97.5\%, as seen in Table~\ref{tab:keys}. JOLT's TPR on average is 0.7 percentage points higher than DLM-KGW's, but this advantage is not statistically significant (95\% CI $[-1.3,2.5]$). However, JOLT's $\Delta \log \text{PPL}$ is 0.504 lower than DLM-KGW's on average (95\% CI $[0.466,0.538]$).
 
-We also test 1,000 keys on unwatermarked responses from WaterBench, GSM8K and AlpacaFarm to investigate the detector's false positives. With a significance threshold of $\alpha = 0.01$,  mean FPR ranges from 0.75\% to 0.83\% across all three datasets. However, when $\alpha$ is calibrated to achieve 1\% FPR on one specific key, detection FPR ranges from 1.5--1.6\% on different keys. Therefore, we recommend calibrating $\alpha$ for each key individually. 
-
 We also test 1,000 keys on unwatermarked responses from WaterBench, GSM8K and AlpacaFarm to investigate the detector's false positives. With a significance threshold of $\alpha = 0.01$, mean FPR ranges from 0.75\% to 0.83\% across all three datasets. However, when the detection threshold is calibrated to achieve 1\% FPR on one specific key, mean detection FPR ranges from 1.5--1.6\% on different keys. Therefore, we recommend calibrating the detection threshold for each key individually.
 
 {\def\editcolor{black}\jolttable{16}{keys}{TPR and $\Delta \log \text{PPL}$ for three watermark keys. We use the same prompts and settings as in Table~\ref{tab:matched_quality} and calibrate the detection threshold separately for each key.}}
@@ -41,9 +39,9 @@ We also test 1,000 keys on unwatermarked responses from WaterBench, GSM8K and Al
 The 200 prompts in Table~\ref{tab:matched_quality} are used to select hyperparameter settings that achieve the highest TPR under each $\Delta \log \text{PPL}$ budget for JOLT and JOLT-token on LLaDA-8B at \(T=0.5\). Both watermarks are then tested on 405 unique prompts
 from long-form QA, finance QA, and AlpacaFarm.
 
-At 300 generation steps, JOLT's TPR is 4.3 and 4.6 percentage points lower than JOLT-token's when $\Delta \log \text{PPL} $ is constrained under budgets of 0.05 and 0.10, respectively (Table~\ref{tab:order_test}). At a limit of 0.25, JOLT-token's TPR improvement over JOLT is not statistically significant. When log perplexity is not constrained, JOLT's TPR beats JOLT-token's by 2.3 percentage points, but its log perplexity is also 0.226 higher. Meanwhile, at 100 generation steps, there is no significant difference in TPR between the two watermarks. These results indicate that JOLT-token performs better with a low perplexity budget, but JOLT can achieve higher TPR as the perplexity constraint becomes less tight
+At 300 generation steps, JOLT's TPR is 4.3 and 4.6 percentage points lower than JOLT-token's when $\Delta \log \text{PPL} $ is constrained under budgets of 0.05 and 0.10, respectively (Table~\ref{tab:order_test}). At a limit of 0.25, JOLT-token's TPR improvement over JOLT is not statistically significant. When log perplexity is not constrained, JOLT's TPR beats JOLT-token's by 2.3 percentage points, but its log perplexity is also 0.226 higher. Meanwhile, at 100 generation steps, there is no significant difference in TPR between the two watermarks. These results indicate that JOLT-token performs better with a low perplexity budget, but JOLT can achieve higher TPR as the perplexity constraint becomes less tight.
 
-In addition, we evaluate how random remasking during generation affects text quality. At 300 generation steps, DLM-KGW ($\delta=6$) increases log perplexity by 0.699 on the same 405 test promptsm tested for JOLT and JOLT-token.We found that remasking alone accounted for a log perplexity increase of 0.560, which accounts for most of the total increase. 
+In addition, we evaluate how random remasking during generation affects text quality. At 300 generation steps, DLM-KGW ($\delta=6$) increases log perplexity by 0.699 on the same 405 test prompts tested for JOLT and JOLT-token. We found that remasking alone accounted for 0.560 of this increase, which is most of it. 
 
 
 
@@ -51,7 +49,7 @@ In addition, we evaluate how random remasking during generation affects text qua
 
 \subsection{One-Step Lookahead}
 \label{sec:lookahead}
-We test whether a one-step lookahead improves JOLT-token, drawing from the ideas of the lookahead in dgMARK. At each step, we form up to three candidate commits and keep one using $J$, which is the expected number of green pairs above chance in teh block after the commit. The proposal lookahead draws the tokens three times, lets each draw commit its most confident positions, and keeps the candidate with the highest $J$. The position lookahead draws the tokens once, varies the last committed position, and keeps the candidate with the highest sum of confidence and $J$. We use 80 prompts at $T=0.5$
+We test whether a one-step lookahead improves JOLT-token, drawing on the idea of lookahead in dgMARK. At each step, we form up to three candidate commits and keep one using $J$, which is the expected number of green pairs above chance in the block after the commit. The proposal lookahead draws the tokens three times, lets each draw commit its most confident positions, and keeps the candidate with the highest $J$. The position lookahead draws the tokens once, varies the last committed position, and keeps the candidate with the highest sum of confidence and $J$. We use 80 prompts at $T=0.5$.
 
 At 300 steps and equal $\delta$, both lookaheads raise TPR, often at a higher perplexity cost as shown in Table~\ref{tab:lookahead}. We compare each with JOLT-token using one pass at the same mean detection score. Proposal lookahead lowers $\Delta\log\mathrm{PPL}$ clearly only at $\delta=6$. Position lookahead does so at $\delta=2$ and $3$, but uses 2.9 times as many forward passes.
 
@@ -78,6 +76,6 @@ $\delta$ & TPR & $\Delta$ & TPR & $\Delta$ & Matched difference & TPR & $\Delta$
 
 \end{table}
 
-We also compare with best of 3, which generates three JOLT-token responses (900 passes) and keeps the one with the highest detection score. At matched TPR, none of the lookaheads differ clearly from best of 3 in $\Delta\log\mathrm{PPL}$. The proposal lookahead uses under 40\% as many passes, since the same candidates are evaluated once. 
+We also compare with best of 3, which generates three JOLT-token responses (900 passes) and keeps the one with the highest detection score. At matched TPR, none of the lookaheads differs clearly from best of 3 in $\Delta\log\mathrm{PPL}$. The proposal lookahead uses under 40\% as many passes, since the same candidates are evaluated once. 
 
 At 100 steps, lookahead often has lower perplexity than best of 3. Repetitive text receives low perplexity, so this is not necessarily a quality gain.

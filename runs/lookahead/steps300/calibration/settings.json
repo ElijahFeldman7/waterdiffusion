@@ -1,0 +1,13 @@
+{
+  "steps": 300,
+  "gen_length": 300,
+  "block_length": 25,
+  "temperature": 0.5,
+  "seed": 0,
+  "beam": 3,
+  "price": 1.0,
+  "num_shards": 8,
+  "methods": [
+    "none"
+  ]
+}

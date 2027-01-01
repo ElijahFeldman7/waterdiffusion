@@ -100,7 +100,7 @@
 \newlabel{fig:fixed_cohort}{{6}{15}{\add {Prefix detection on LLaDA-8B with $T=0.5$ for JOLT $(\delta ,\lambda )=(4,2)$ and 5-beam dgMARK across 140 prompts of length 200 tokens or more.}}{figure.caption.20}{}}
 \newlabel{sec:temperature_sensitivity}{{D.3}{15}{AI Disclosure Statement}{subsection.D.3}{}}
 \newlabel{fig:temperature_sensitivity}{{7}{16}{\add {Effect of sampling temperature on detectability across 80 LLaDA-8B responses. (a) TPR, (b) paired difference in TPR between JOLT and JOLT-token, and (c) fraction of unmasking choices changed by the order bias. Error bars show 95\% confidence intervals.}}{figure.caption.21}{}}
-\newlabel{tab:temperature_cost}{{12}{16}{\add {Mean $\Delta \log \mathrm {PPL}$ and 95\% confidence intervals relative to unwatermarked responses.}}{table.caption.22}{}}
+\newlabel{tab:temperature_cost}{{12}{16}{\add {Mean $\Delta \log \mathrm {PPL}$ relative to unwatermarked responses, $\pm $ half the width of the 95\% confidence interval.}}{table.caption.22}{}}
 \newlabel{sec:ablations}{{E}{16}{AI Disclosure Statement}{appendix.E}{}}
 \newlabel{sec:scheduler_ablation}{{E.1}{16}{AI Disclosure Statement}{subsection.E.1}{}}
 \newlabel{fig:scheduler_prefix}{{8}{16}{\add {LLaDA-8B on 80 pilot prompts at $T=0.5$ and $\delta =2$. Guided and shuffled schedules use $\lambda =2$.}}{figure.caption.23}{}}
@@ -113,17 +113,19 @@
 \newlabel{sec:variance_theory}{{E.4}{18}{AI Disclosure Statement}{subsection.E.4}{}}
 \newlabel{fig:variance_theory}{{11}{19}{\add {Gain and log confidence lost relative to confidence alone ($\lambda =2$, $\tau =0.5$). Each quintile contains 9,600 LLaDA-8B states (80 prompts, $T=0.5$, $\delta \in \{0,2\}$). Bands show 95\% bootstrap intervals over trajectories.}}{figure.caption.28}{}}
 \newlabel{sec:robustness}{{F}{19}{AI Disclosure Statement}{appendix.F}{}}
-\newlabel{tab:robustness_baselines}{{15}{20}{\add {TPR (\%) after attacks on LLaDA-8B at $T=0.5$ ($n=150$) for JOLT $(10,1)$, JOLT-token ($\delta =10$), and 5-beam dgMARK with its standard and edit-robust detectors. $\Delta \log \mathrm {PPL}$ is 0.314, 0.305, and 0.227 for JOLT, JOLT-token, and dgMARK, respectively. Word edits use 300-token responses. The last column is JOLT minus JOLT-token in percentage points with a 95\% paired bootstrap interval; bold intervals exclude zero.}}{table.caption.29}{}}
+\newlabel{tab:robustness_baselines}{{15}{20}{\add {TPR (\%) after attacks on LLaDA-8B at $T=0.5$ ($n=150$) for JOLT $(10,1)$, JOLT-token ($\delta =10$), and 5-beam dgMARK with its standard and edit-robust detectors. $\Delta \log \mathrm {PPL}$ is 0.314, 0.305, and 0.227 for JOLT, JOLT-token, and dgMARK, respectively. Word edits use 300-token responses. The last column is JOLT minus JOLT-token in percentage points $\pm $ half the width of its 95\% paired bootstrap interval; bold marks intervals that exclude zero.}}{table.caption.29}{}}
 \newlabel{sec:additional_tests}{{G}{20}{AI Disclosure Statement}{appendix.G}{}}
 \newlabel{sec:matched_quality}{{G.1}{20}{AI Disclosure Statement}{subsection.G.1}{}}
 \newlabel{tab:matched_quality}{{16}{20}{\add {Text quality on LLaDA-8B at $T=0.5$ for 200 prompts. \emph {Judge change} is the change in the mean rating for style, consistency and accuracy relative to unwatermarked responses.}}{table.caption.30}{}}
 \newlabel{sec:keys}{{G.2}{21}{AI Disclosure Statement}{subsection.G.2}{}}
 \newlabel{tab:keys}{{17}{21}{\add {TPR and $\Delta \log \text {PPL}$ for three watermark keys. We use the same prompts and settings as in Table~\ref {tab:matched_quality} and calibrate the detection threshold separately for each key.}}{table.caption.31}{}}
 \newlabel{sec:order_test}{{G.3}{21}{AI Disclosure Statement}{subsection.G.3}{}}
-\newlabel{tab:order_test}{{18}{22}{\add {JOLT and JOLT-token on 405 test prompts. Differences are JOLT minus JOLT-token, with 95\% confidence intervals for TPR differences, constructed from resampling prompts. }}{table.caption.32}{}}
+\newlabel{tab:order_test}{{18}{22}{\add {JOLT and JOLT-token on 405 test prompts. Differences are JOLT minus JOLT-token, $\pm $ half the width of the 95\% confidence interval for TPR differences, constructed from resampling prompts.}}{table.caption.32}{}}
+\newlabel{sec:lookahead}{{G.4}{22}{AI Disclosure Statement}{subsection.G.4}{}}
+\newlabel{tab:lookahead}{{19}{22}{Lookahead at 300 Steps. TPR (\%) at 1\% FPR and $\Delta \log \mathrm {PPL}$ ($\Delta $). The matched difference is $\Delta $ minus that of one-pass JOLT-token at the same mean detection score, $\pm $ half the width of the 95\% bootstrap confidence interval}{table.caption.33}{}}
 \newlabel{sec:proofs}{{H}{22}{AI Disclosure Statement}{appendix.H}{}}
 \newlabel{sec:proof_power}{{H.1}{22}{AI Disclosure Statement}{subsection.H.1}{}}
-\newlabel{sec:proof_trajectory}{{H.2}{22}{AI Disclosure Statement}{subsection.H.2}{}}
+\newlabel{sec:proof_trajectory}{{H.2}{23}{AI Disclosure Statement}{subsection.H.2}{}}
 \newlabel{sec:proof_tilts}{{H.3}{23}{AI Disclosure Statement}{subsection.H.3}{}}
 \newlabel{sec:proof_value}{{H.4}{24}{AI Disclosure Statement}{subsection.H.4}{}}
-\gdef \@abspage@last{24}
+\gdef \@abspage@last{25}

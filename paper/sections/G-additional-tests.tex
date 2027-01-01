@@ -47,4 +47,37 @@ In addition, we evaluate how random remasking during generation affects text qua
 
 
 
-{\def\editcolor{black}\jolttable{17}{order_test}{JOLT and JOLT-token on 405 test prompts. Differences are JOLT minus JOLT-token, with 95\% confidence intervals for TPR differences, constructed from resampling prompts. }}
+{\def\editcolor{black}\jolttable{17}{order_test}{JOLT and JOLT-token on 405 test prompts. Differences are JOLT minus JOLT-token, $\pm$ half the width of the 95\% confidence interval for TPR differences, constructed from resampling prompts.}}
+
+\subsection{One-Step Lookahead}
+\label{sec:lookahead}
+We test whether a one-step lookahead improves JOLT-token, drawing from the ideas of the lookahead in dgMARK. At each step, we form up to three candidate commits and keep one using $J$, which is the expected number of green pairs above chance in teh block after the commit. The proposal lookahead draws the tokens three times, lets each draw commit its most confident positions, and keeps the candidate with the highest $J$. The position lookahead draws the tokens once, varies the last committed position, and keeps the candidate with the highest sum of confidence and $J$. We use 80 prompts at $T=0.5$
+
+At 300 steps and equal $\delta$, both lookaheads raise TPR, often at a higher perplexity cost as shown in Table~\ref{tab:lookahead}. We compare each with JOLT-token using one pass at the same mean detection score. Proposal lookahead lowers $\Delta\log\mathrm{PPL}$ clearly only at $\delta=6$. Position lookahead does so at $\delta=2$ and $3$, but uses 2.9 times as many forward passes.
+
+\begin{table}[H]
+\centering
+\caption{Lookahead at 300 Steps. TPR (\%) at 1\% FPR and $\Delta\log\mathrm{PPL}$ ($\Delta$). The matched difference is $\Delta$ minus that of one-pass JOLT-token at the same mean detection score, $\pm$ half the width of the 95\% bootstrap confidence interval.}
+\label{tab:lookahead}
+\small
+\begin{tabular}{@{}crrrrlrrl@{}}
+\toprule
+ & \multicolumn{2}{c}{One pass} & \multicolumn{3}{c}{Proposal} & \multicolumn{3}{c}{Position} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-9}
+$\delta$ & TPR & $\Delta$ & TPR & $\Delta$ & Matched difference & TPR & $\Delta$ & Matched difference \\
+\midrule
+0 & 2.5 & 0.000 & 20.0 & 0.023 & $0.011 \pm 0.049$ & 60.0 & 0.054 & $0.001 \pm 0.064$ \\
+2 & 13.8 & 0.007 & 61.3 & 0.036 & $-0.005 \pm 0.049$ & 90.0 & 0.091 & $-0.088 \pm 0.045$ \\
+3 & 40.0 & 0.060 & 70.0 & 0.042 & $-0.025 \pm 0.049$ & 95.0 & 0.146 & $-0.089 \pm 0.057$ \\
+4 & 58.8 & 0.040 & 80.0 & 0.096 & $-0.024 \pm 0.049$ & 97.5 & 0.134 & $-0.134 \pm 0.066$ \\
+6 & 85.0 & 0.139 & 96.3 & 0.139 & $-0.111 \pm 0.050$ & 97.5 & 0.272 & $-0.017 \pm 0.074$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+
+\end{table}
+
+We also compare with best of 3, which generates three JOLT-token responses (900 passes) and keeps the one with the highest detection score. At matched TPR, none of the lookaheads differ clearly from best of 3 in $\Delta\log\mathrm{PPL}$. The proposal lookahead uses under 40\% as many passes, since the same candidates are evaluated once. 
+
+At 100 steps, lookahead often has lower perplexity than best of 3. Repetitive text receives low perplexity, so this is not necessarily a quality gain.

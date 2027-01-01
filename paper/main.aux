@@ -14,7 +14,7 @@
 \citation{nie2025large}
 \citation{google2025gemini}
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:overview}{{1}{2}{Overview of the watermark. (a) Token prediction during a denoising step. (b) Watermark embedding through biases in token selection and unmasking order. (c) Watermark detection using a binomial test on the number of green tokens}{figure.caption.1}{}}
+\newlabel{fig:overview}{{1}{2}{Overview of the watermark. (a) Token prediction during a denoising step. (b) Watermark embedding through biases in token selection and unmasking order. (c) Watermark detection using a binomial test on the number of green tokens. \add {Experiments calibrate thresholds (Appendix~\ref {sec:experimental_details}).}}{figure.caption.1}{}}
 \citation{kirchenbauer2023watermark}
 \citation{kirchenbauer2023watermark}
 \citation{gloaguen2025dlm}
@@ -43,7 +43,7 @@
 \newlabel{tab:scheduler_effect}{{2}{7}{Guided and shuffled scheduling at $T=0.5$ ($n=80$). Replay reports the shared override rate and the guided minus shuffled green-energy gain per commit}{table.caption.4}{}}
 \newlabel{fig:robustness}{{3}{8}{Robustness of JOLT $(10,1)$ on LLaDA-8B at $T=0.5$ ($n=150$). (a) Fraction of words edited in 300-token responses. (b) Rewriting by response length. Bands are 95\% confidence intervals (setup in Appendix~\ref {sec:robustness})}{figure.caption.6}{}}
 \newlabel{tab:inference_comparison}{{3}{8}{Inference cost at $T{=}0.5$ ($n{=}200$). All methods use 300 denoising steps; JOLT uses one forward pass per step}{table.caption.5}{}}
-\newlabel{tab:dream_sweep}{{4}{8}{Dream-7B at $T=0.5$ ($n=100$). $\Delta $ is the change in log PPL and $B$ is beam width (setup in Appendix~\ref {sec:dream_min_length}). All $\delta $ values, including those of DLM-KGW, are added after temperature scaling. DLM-KGW $\delta =6$ therefore equals our $\delta =3$}{table.caption.7}{}}
+\newlabel{tab:dream_sweep}{{4}{8}{Dream-7B at $T=0.5$ ($n=100$). $\Delta $ is the change in log PPL and $B$ is beam width (setup in Appendix~\ref {sec:dream_min_length}). All $\delta $ values, including those of DLM-KGW, are added after temperature scaling. DLM-KGW $\delta =6$ here corresponds to $\delta =3$ in its original convention}{table.caption.7}{}}
 \bibdata{references}
 \bibcite{aaronson2023watermarking}{{1}{2023}{{Aaronson}}{{}}}
 \bibcite{arabi2026tango}{{2}{2026}{{Arabi et~al.}}{{Arabi, Weinberger, Goldblum, and Cohen}}}

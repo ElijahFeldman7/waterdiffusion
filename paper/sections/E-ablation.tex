@@ -43,7 +43,7 @@ $$V_{\text{ord}} = \mathrm{Var}_{\pi_{0,\tau}}(\Delta) = \sum_t \pi_{0,\tau}(t)\
 
 It measures how much the green gains differ among the positions that you could plausibly commit.
 
-We took 80 prompts with 300 steps and 2 values of $\delta$, which gave 48000 states. We sorted them by $V_{ord}$ into five groups. In each group, we averaged the gain and confidence lost relative to confidence alone without perturbations. We omit Q1, where variance and gain are near zero. The gain is concentrated at Q5, which is just a fifth of the states, supplies nearly $70\%$ of the total. At high variance, taking it means picking less confident tokens, so the cost rises as well.
+We took 80 prompts with 300 steps and 2 values of $\delta$, which gave 48000 states. We sorted them by $V_{ord}$ into five groups. In each group, we averaged the gain and confidence lost relative to confidence alone without perturbations. We omit Q1, where variance and gain are near zero. The gain is concentrated at Q5 as this fifth of the states is responsible for nearly $70\%$ of the total. At high variance, taking it means picking less confident tokens, so the cost rises as well.
 
 However, the exchange rate of confidence sacrifice for green gain is highest at Q5, so in these scenarios confidence perturbation is most efficient.
 

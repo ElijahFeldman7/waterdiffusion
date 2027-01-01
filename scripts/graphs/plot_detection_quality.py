@@ -1,6 +1,6 @@
 from paper_style import *
 
-HIGH_DELTA = ROOT / "runs/2026-12-19/high_tpr/llada-300-topk/dev"
+HIGH_DELTA = ROOT / "runs/figure2_highdelta/quality/dev"
 
 def plot(full=False):
     fig, axes = plt.subplots(1,2,figsize=(6.4,2.8),sharey=True,layout="constrained")
@@ -8,10 +8,10 @@ def plot(full=False):
         df = pd.read_csv(QUALITY/temp/"summary.csv")
         token = df[(df.family=="zurich") & (df.remasking=="low_confidence")]
         if temp == "T0.5":
-            # Add the higher-delta token-only runs (separate 100-prompt dev set) as ordinary points.
+            # Higher-delta JOLT-token runs on the same 200 prompts and thresholds as the main sweep.
             hi = pd.read_csv(HIGH_DELTA/temp/"summary.csv")
             token = pd.concat([token, hi[(hi.family=="zurich") & (hi.remasking=="low_confidence") & (hi.delta >= 7)]])
-        families = [(token, BLUE, "o", "Token-only (confidence)"),
+        families = [(token, BLUE, "o", "JOLT-token (confidence)"),
                     (df[df.family=="joint"], ORANGE, "D", "JOLT")]
         families.append((df[(df.family=="zurich") & (df.remasking=="random")], GRAY, "s", "DLM-KGW (random)"))
         for group,color,marker,label in families:

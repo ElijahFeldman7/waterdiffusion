@@ -59,7 +59,7 @@ def main():
 
         ax = axes[0, col]
         ax.axvspan(*ZOOM, color=".965", zorder=0, lw=0)
-        for group, color, marker, ls, label in [(token, BLUE, "o", "-", "Token-only (confidence)"),
+        for group, color, marker, ls, label in [(token, BLUE, "o", "-", "JOLT-token (confidence)"),
                                                 (joint, ORANGE, "D", "-", "JOLT"),
                                                 (random, GRAY, "s", "--", "DLM-KGW (random)")]:
             f = frontier(group)

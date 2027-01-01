@@ -72,7 +72,7 @@ def main():
     zurich = [r for r in rows if r["family"] == "zurich"]
     series = [
         ("Joint (ours)", "#3268B2", "o", "-", [r for r in rows if r["family"] == "joint"]),
-        ("Token-only (confidence)", "#E28142", "s", "-", [r for r in zurich if r.get("remasking") != "random"]),
+        ("JOLT-token (confidence)", "#E28142", "s", "-", [r for r in zurich if r.get("remasking") != "random"]),
         ("Zurich (random remasking)", "#AA8249", "v", "--", [r for r in zurich if r.get("remasking") == "random"]),
         ("Order-only (ours)", "#438B63", "^", "-", [r for r in rows if r["family"] == "order"]),
         ("dgMARK", "#805AB0", "D", "-", [r for r in rows if r["family"] == "dgmark"]),
